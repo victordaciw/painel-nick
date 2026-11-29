@@ -52,6 +52,8 @@
   var num = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // capas salvas antes (img/....jpg ou .png) passam a usar a versão .webp, mais leve
+  function leve(s) { return /^img\/[\w\/-]+\.(jpe?g|png)$/i.test(s || '') && s.indexOf('icone-') < 0 ? s.replace(/\.(jpe?g|png)$/i, '.webp') : s; }
   function dois(n) { return String(n).padStart(2, '0'); }
   function iso(d) { return d.getFullYear() + '-' + dois(d.getMonth() + 1) + '-' + dois(d.getDate()); }
   function hoje() { return iso(new Date()); }
@@ -104,6 +106,9 @@
     document.documentElement.setAttribute('data-theme', novo);
     localStorage.setItem('nick-tema', novo);
   }
+  var seloTocado = null, emTransicao = false;
+  var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function podeTransicao() { return !!document.startViewTransition && !semMovimento.matches; }
   function logado() { return localStorage.getItem('nick-sessao') === '1'; }
   function entrar() { localStorage.setItem('nick-sessao', '1'); rota(); }
   function sair() { localStorage.removeItem('nick-sessao'); fecharCofre(); location.hash = ''; rota(); }
@@ -130,15 +135,12 @@
   }
   function abrirWhatsVi(texto) {
     var n = (Dados.estado.config.whatsappVi || '').replace(/\D/g, '');
-    if (!n) { toast('Cadastre o WhatsApp do Vi em Ajustes'); location.hash = '#/ajustes'; return; }
-    if (n.length <= 11) n = '55' + n;
+    if (n && n.length <= 11) n = '55' + n;
+    // sem número salvo: o WhatsApp abre com a mensagem pronta e ela escolhe o contato
     window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   }
   function abrirWhats(texto) {
-    if (!(Dados.estado.config.whatsapp || '').replace(/\D/g, '')) {
-      toast('Cadastre o número do WhatsApp em Ajustes');
-      location.hash = '#/ajustes'; return;
-    }
+    // sem número salvo, linkWhats() gera wa.me/?text=…: o WhatsApp abre com a mensagem pronta e ela escolhe o contato
     window.open(linkWhats(texto), '_blank', 'noopener');
   }
   function resumoDoDia() {
@@ -428,8 +430,8 @@
       cartao('tarefas', 'Tarefas de <em>hoje</em>', wTarefas + '<div style="margin-top:auto;padding-top:10px"><button class="btn btn--peq" type="button" data-acao="whats-resumo">' + I.zap + 'Mandar resumo no WhatsApp</button></div>', 'w-5') +
       cartao('faculdade', 'Faculdade · <em>prazos</em>', wPrazos, 'w-7') +
       cartao('semana', 'Minha <em>semana</em>', wSemana, 'w-7') +
-      cartao('devocional', 'Devocional', wDevo, 'w-5', 'url(img/devocional.jpg), url(img/devocional-abraco.jpg), linear-gradient(170deg, #F3D3D6, #E7B8BC 60%, #D8A0A6)') +
-      cartao('livros', 'Lendo <em>agora</em>', wLivro, 'w-5', livro && livro.capa ? 'url(\'' + esc(livro.capa) + '\'), url(img/leitura.jpg), url(img/petalas.jpg), linear-gradient(170deg, #F7E4E2, #EDC8C6)' : 'url(img/leitura.jpg), url(img/petalas.jpg), linear-gradient(170deg, #F7E4E2, #EDC8C6)') +
+      cartao('devocional', 'Devocional', wDevo, 'w-5', 'url(img/devocional.webp), linear-gradient(170deg, #F3D3D6, #E7B8BC 60%, #D8A0A6)') +
+      cartao('livros', 'Lendo <em>agora</em>', wLivro, 'w-5', livro && livro.capa ? 'url(\'' + esc(leve(livro.capa)) + '\'), linear-gradient(170deg, #F7E4E2, #EDC8C6)' : 'url(img/leitura.webp), linear-gradient(170deg, #F7E4E2, #EDC8C6)') +
       cartao('listas', 'Listas', wListas, 'w-7') +
       '</section>';
   }
@@ -442,12 +444,12 @@
      · foto EM PÉ ou quase quadrada: composição de revista, foto inteira à direita,
        frase e título à esquerda. Nada de corte, nada de fundo borrado, nada de texto por cima. */
   var DIMS = {
-    'img/facul/lawyer.jpg': [1400, 786], 'img/facul/martelo.jpg': [1050, 1400], 'img/facul/degree.jpg': [1400, 1396],
-    'img/facul/beauty-brains.jpg': [1400, 1050], 'img/facul/colagem-aprovado.jpg': [787, 1400], 'img/tecido.jpg': [1065, 1600],
-    'img/facul/diva-academica.jpg': [1400, 932], 'img/vale.jpg': [1600, 1171], 'img/bale.jpg': [1073, 1600],
-    'img/leitura.jpg': [675, 1200], 'img/cervo.jpg': [1068, 1600], 'img/devocional.jpg': [428, 788],
-    'img/devocional-abraco.jpg': [1178, 1600], 'img/petalas.jpg': [1278, 1600], 'img/lanternas.jpg': [900, 1600],
-    'img/tulipas.jpg': [1600, 1111]
+    'img/facul/lawyer.webp': [1400, 786], 'img/facul/martelo.webp': [1050, 1400], 'img/facul/degree.webp': [1400, 1396],
+    'img/facul/beauty-brains.webp': [1400, 1050], 'img/facul/colagem-aprovado.webp': [787, 1400], 'img/tecido.webp': [1065, 1600],
+    'img/facul/diva-academica.webp': [1400, 932], 'img/vale.webp': [1600, 1171], 'img/bale.webp': [1073, 1600],
+    'img/leitura.webp': [675, 1200], 'img/cervo.webp': [1068, 1600], 'img/devocional.webp': [428, 788],
+    'img/devocional-abraco.webp': [1178, 1600], 'img/petalas.webp': [1278, 1600], 'img/lanternas.webp': [900, 1600],
+    'img/tulipas.webp': [1600, 1111]
   };
   function heroi(imgs, frase) {
     var lista = imgs.filter(Boolean), d = DIMS[lista[0]] || [4, 5];
@@ -480,16 +482,16 @@
     var btn = { prazos: botaoNovo('prazos', 'Novo prazo'), agenda: botaoNovo('aulas', 'Nova aula'), trabalhos: botaoNovo('trabalhos', 'Novo trabalho'), documentos: botaoNovo('documentos', 'Novo documento'), boletim: botaoNovo('disciplinas', 'Nova disciplina') }[aba] || '';
     // cada aba com a imagem que conversa com ela (as que já têm texto na própria imagem ficam sem frase por cima)
     var FAIXA = {
-      prazos: ['img/facul/lawyer.jpg', ''],                          // capa: lawYER e a Justiça
-      agenda: ['img/facul/martelo.jpg', 'Aula por aula, ela chega lá.'],
-      trabalhos: ['img/facul/degree.jpg', 'Entregar antes do prazo também é autocuidado.'],
-      documentos: ['img/facul/beauty-brains.jpg', 'Doutrina organizada é meia prova feita.'],
-      boletim: ['img/facul/colagem-aprovado.jpg', 'Aprovada é uma palavra que combina com você.'],
-      senhas: ['img/tecido.jpg', 'Tudo guardadinho, só seu.'],
-      conectar: ['img/facul/diva-academica.jpg', '']                 // computadores, portais
-    }[aba] || ['img/facul/lawyer.jpg', ''];
+      prazos: ['img/facul/lawyer.webp', ''],                          // capa: lawYER e a Justiça
+      agenda: ['img/facul/martelo.webp', 'Aula por aula, ela chega lá.'],
+      trabalhos: ['img/facul/degree.webp', 'Entregar antes do prazo também é autocuidado.'],
+      documentos: ['img/facul/beauty-brains.webp', 'Doutrina organizada é meia prova feita.'],
+      boletim: ['img/facul/colagem-aprovado.webp', 'Aprovada é uma palavra que combina com você.'],
+      senhas: ['img/tecido.webp', 'Tudo guardadinho, só seu.'],
+      conectar: ['img/facul/diva-academica.webp', '']                 // computadores, portais
+    }[aba] || ['img/facul/lawyer.webp', ''];
     var mural = '<a class="diva-chamada" href="#/diva">' +
-      '<span class="diva-chamada__fotos"><img src="img/facul/elle-tribunal.jpg" alt="" /><img src="img/facul/diva-academica.jpg" alt="" /><img src="img/facul/degree.jpg" alt="" /></span>' +
+      '<span class="diva-chamada__fotos"><img src="img/facul/elle-tribunal.webp" alt="" /><img src="img/facul/diva-academica.webp" alt="" /><img src="img/facul/degree.webp" alt="" /></span>' +
       '<span class="diva-chamada__texto"><small>Edição especial</small><b>A Era da <em>Dra. Nicolly</em></b><span>Manifesto, provas documentais, súmulas do Vi e a contagem até a OAB. Toque para abrir a revista →</span></span></a>';
     return '<section class="pag">' +
       heroi([FAIXA[0]], FAIXA[1]) +
@@ -670,7 +672,7 @@
     }
     var di = dataDe(seg), df = dataDe(fimS);
     var titulo = di.getDate() + (di.getMonth() !== df.getMonth() ? ' de ' + meses[di.getMonth()] : '') + ' a ' + df.getDate() + ' de ' + meses[df.getMonth()];
-    return '<section class="pag">' + heroi(['img/vale.jpg'], 'Cada dia com o seu cuidado.') + cabecalho('Agenda <em>semanal</em>', titulo,
+    return '<section class="pag">' + heroi(['img/vale.webp'], 'Cada dia com o seu cuidado.') + cabecalho('Agenda <em>semanal</em>', titulo,
       '<div class="semana-nav"><button class="btn btn--icone btn--sem-beam" type="button" data-semana="-7" aria-label="Semana anterior">‹</button>' +
       '<button class="btn btn--peq btn--sem-beam" type="button" data-semana="0">Hoje</button>' +
       '<button class="btn btn--icone btn--sem-beam" type="button" data-semana="7" aria-label="Próxima semana">›</button>' +
@@ -793,7 +795,7 @@
     }
     var feitas = ts.filter(function (t) { return t.feita; }).length;
     var rot = dia === hoje() ? 'Hoje' : quando(dia).replace(/^./, function (c) { return c.toUpperCase(); });
-    return '<section class="pag">' + heroi(['img/bale.jpg'], 'Uma coisa de cada vez, com leveza.') + cabecalho('Tarefas do <em>dia</em>', rot + ' · ' + dataBonita(dia) + (ts.length ? ' · ' + feitas + '/' + ts.length + ' feitas' : ''),
+    return '<section class="pag">' + heroi(['img/bale.webp'], 'Uma coisa de cada vez, com leveza.') + cabecalho('Tarefas do <em>dia</em>', rot + ' · ' + dataBonita(dia) + (ts.length ? ' · ' + feitas + '/' + ts.length + ' feitas' : ''),
       '<div class="semana-nav"><button class="btn btn--icone btn--sem-beam" type="button" data-dia="-1" aria-label="Dia anterior">‹</button>' +
       '<button class="btn btn--peq btn--sem-beam" type="button" data-dia="0">Hoje</button>' +
       '<button class="btn btn--icone btn--sem-beam" type="button" data-dia="1" aria-label="Próximo dia">›</button></div>') +
@@ -806,7 +808,7 @@
   /* ---------- LIVROS ---------- */
   function telaLivros() {
     var ls = Dados.lista('livros').slice().sort(function (a, b) { var o = { 'Lendo': 0, 'Quero ler': 1, 'Lido': 2 }; return (o[a.status] || 0) - (o[b.status] || 0); });
-    return '<section class="pag">' + heroi(['img/leitura.jpg', 'img/cervo.jpg'], 'Ler é descansar a alma.') + cabecalho('Livros que meu <em>amor</em> está lendo', ls.filter(function (l) { return l.status === 'Lido'; }).length + ' lido(s) · ' + ls.length + ' na estante', botaoNovo('livros', 'Novo livro')) +
+    return '<section class="pag">' + heroi(['img/leitura.webp', 'img/cervo.webp'], 'Ler é descansar a alma.') + cabecalho('Livros que meu <em>amor</em> está lendo', ls.filter(function (l) { return l.status === 'Lido'; }).length + ' lido(s) · ' + ls.length + ' na estante', botaoNovo('livros', 'Novo livro')) +
       (ls.length ? '<div class="livros">' + ls.map(function (l) {
         var p = progressoLivro(l);
         return '<div class="livro">' + (l.capa ? '<img class="livro__capa" src="' + esc(l.capa) + '" alt=""/>' : '<div class="livro__capa">' + esc((l.titulo || '?')[0]) + '</div>') +
@@ -830,7 +832,7 @@
   }
 
   /* ---------- DEVOCIONAL ---------- */
-  var CAPAS = [['img/vitral.jpg', 'Vitral'], ['img/cervo.jpg', 'Descanso'], ['img/devocional-abraco.jpg', 'Abraço'], ['img/peonias.jpg', 'Peônias'], ['img/petalas.jpg', 'Pétalas'], ['img/bale.jpg', 'Sapatilha'], ['img/devocional.jpg', 'Bom Pastor'], ['img/tecido.jpg', 'Tecido'], ['img/lirio.jpg', 'Lírio'], ['img/lirios-luz.jpg', 'Lírios'], ['img/vale.jpg', 'Vale'], ['img/lanternas.jpg', 'Lanternas'], ['img/tulipas.jpg', 'Tulipas'], ['img/monograma.jpg', 'Monograma']];
+  var CAPAS = [['img/vitral.webp', 'Vitral'], ['img/cervo.webp', 'Descanso'], ['img/devocional-abraco.webp', 'Abraço'], ['img/peonias.webp', 'Peônias'], ['img/petalas.webp', 'Pétalas'], ['img/bale.webp', 'Sapatilha'], ['img/devocional.webp', 'Bom Pastor'], ['img/tecido.webp', 'Tecido'], ['img/lirio.webp', 'Lírio'], ['img/lirios-luz.webp', 'Lírios'], ['img/vale.webp', 'Vale'], ['img/lanternas.webp', 'Lanternas'], ['img/tulipas.webp', 'Tulipas'], ['img/monograma.webp', 'Monograma']];
 
   function biblioteca() {
     return (window.DEVOCIONAIS_PRONTOS || []).map(function (d) { return Object.assign({ pronto: true }, d); })
@@ -841,7 +843,7 @@
   function capa(d, classe) {
     var lido = Dados.lista('lidos').indexOf(d.id) >= 0;
     return '<a class="capa ' + (classe || '') + '" href="#/devocional/ler/' + encodeURIComponent(d.id) + '">' +
-      '<span class="capa__img" style="background-image:url(\'' + esc(d.capa || 'img/petalas.jpg') + '\')' + (d.capaReserva ? ', url(\'' + esc(d.capaReserva) + '\')' : '') + ', linear-gradient(170deg, #F3D3D6, #D8A0A6)"></span>' +
+      '<span class="capa__img" style="background-image:url(\'' + esc(leve(d.capa) || 'img/petalas.webp') + '\'), linear-gradient(170deg, #F3D3D6, #D8A0A6)"></span>' +
       '<span class="capa__texto"><span class="capa__ref">' + esc(d.referencia || 'Devocional') + (d.minutos ? ' · ' + d.minutos + ' min' : '') + '</span>' +
       '<span class="capa__titulo">' + esc(d.titulo) + '</span>' +
       (d.subtitulo ? '<span class="capa__sub">' + esc(d.subtitulo) + '</span>' : '') +
@@ -865,7 +867,7 @@
     if (!d) return '<section class="pag">' + cabecalho('Devocional', '') + vazio('Devocional não encontrado', '') + '</section>';
     var lido = Dados.lista('lidos').indexOf(d.id) >= 0;
     return '<article class="leitor">' +
-      '<div class="leitor__capa" style="background-image:url(\'' + esc(d.capa || 'img/petalas.jpg') + '\')' + (d.capaReserva ? ', url(\'' + esc(d.capaReserva) + '\')' : '') + ', linear-gradient(170deg, #F3D3D6, #D8A0A6)">' +
+      '<div class="leitor__capa" style="background-image:url(\'' + esc(leve(d.capa) || 'img/petalas.webp') + '\'), linear-gradient(170deg, #F3D3D6, #D8A0A6)">' +
         '<a class="btn btn--icone btn--sem-beam leitor__voltar" href="#/devocional" aria-label="Voltar">' + I.voltar + '</a>' +
         '<div class="leitor__titulos"><span class="leitor__ref">' + esc(d.referencia || '') + (d.minutos ? ' · ' + d.minutos + ' min de leitura' : '') + '</span>' +
         '<h1>' + esc(d.titulo) + '</h1>' + (d.subtitulo ? '<p>' + esc(d.subtitulo) + '</p>' : '') + (d.autor ? '<p class="leitor__autor">por ' + esc(d.autor) + '</p>' : '') + '</div>' +
@@ -900,13 +902,13 @@
     if (!datas[d]) d = somaDias(d, -1);
     while (datas[d]) { seq++; d = somaDias(d, -1); }
     var bib = biblioteca();
-    return '<section class="pag">' + heroi(['img/devocional.jpg', 'img/devocional-abraco.jpg'], (fezHoje ? 'Hoje você já esteve com Ele. 🤍' : 'Separa um tempinho hoje. Ele quer falar com você.')) + cabecalho('Devocional', 'O que Deus falou com você', botaoNovo('devocionais', fezHoje ? 'Novo' : 'Escrever o de hoje')) +
+    return '<section class="pag">' + heroi(['img/devocional.webp', 'img/devocional-abraco.webp'], (fezHoje ? 'Hoje você já esteve com Ele. 🤍' : 'Separa um tempinho hoje. Ele quer falar com você.')) + cabecalho('Devocional', 'O que Deus falou com você', botaoNovo('devocionais', fezHoje ? 'Novo' : 'Escrever o de hoje')) +
       '<div class="blocos"><div class="bloco"><span>Dias seguidos</span><b>' + seq + '</b></div><div class="bloco"><span>Meus devocionais</span><b>' + ds.length + '</b></div>' +
       '<div class="bloco"><span>Leituras feitas</span><b>' + Dados.lista('lidos').length + '/' + bib.length + '</b></div></div>' +
       '<div class="pag__topo" style="margin:26px 0 12px"><h2 class="cartao__titulo">Para ler com <em>calma</em></h2>' +
       '<button class="btn" type="button" data-acao="importar-devo">' + I.mais + 'Importar devocional</button></div>' +
       '<div class="capas">' + bib.map(function (x) { return capa(x); }).join('') + '</div>' +
-      '<h2 class="cartao__titulo" style="margin:30px 0 12px">Meu caderno com <em>Deus</em></h2>' + '<figure class="pag-foto"><img src="img/lirios-luz.jpg" alt="" loading="lazy" /><figcaption>O que Ele falou com você fica guardado aqui.</figcaption></figure>' + 
+      '<h2 class="cartao__titulo" style="margin:30px 0 12px">Meu caderno com <em>Deus</em></h2>' + '<figure class="pag-foto"><img src="img/lirios-luz.webp" alt="" loading="lazy" /><figcaption>O que Ele falou com você fica guardado aqui.</figcaption></figure>' + 
       (ds.length ? '<div class="lista">' + ds.map(function (x) {
         return '<div class="devo" data-editar="devocionais:' + x.id + '"><div class="devo__data">' + dataBonita(x.data) + ' · ' + diasSemana[dataDe(x.data).getDay()].toLowerCase() + '</div>' +
           (x.titulo ? '<div class="devo__ref">' + esc(x.titulo) + '</div>' : '') +
@@ -917,7 +919,7 @@
   /* ---------- LISTAS ---------- */
   function telaListas() {
     var ls = Dados.lista('listas');
-    return '<section class="pag">' + heroi(['img/petalas.jpg'], 'Anotar também é um jeito de cuidar.') + cabecalho('Listas', 'Mercado, desejos, filmes, viagens…', '<button class="btn btn--cheio" type="button" data-acao="nova-lista">' + I.mais + '<span>Nova lista</span></button>') +
+    return '<section class="pag">' + heroi(['img/petalas.webp'], 'Anotar também é um jeito de cuidar.') + cabecalho('Listas', 'Mercado, desejos, filmes, viagens…', '<button class="btn btn--cheio" type="button" data-acao="nova-lista">' + I.mais + '<span>Nova lista</span></button>') +
       (ls.length ? '<div class="listas">' + ls.map(function (l) {
         return '<div class="lista-c"><div class="lista-c__cab"><span class="lista-c__nome">' + esc(l.nome) + '</span>' +
           '<button class="item__acao item__acao--perigo" type="button" data-apagar-lista="' + l.id + '" aria-label="Apagar lista">' + I.lixo + '</button></div>' +
@@ -933,13 +935,13 @@
      Arquivos em img/selos/selo-1.png … selo-6.png (figurinhas recortadas, fundo transparente).
      Sem o arquivo, o selo mostra um desenho próprio (pegadinha/coração). */
   var FOTO_SELO = {
-    1: ['img/nos-1.jpg', '50% 28%'],                 // Gênio: o gênio (de óculos) e a dona da lâmpada
-    2: ['img/nos-2.jpg', '42% 38%'],                 // Nós: a careta
-    3: ['img/devocional.jpg', '52% 40%'],            // Devocional: Jesus com as ovelhas
-    4: ['img/facul/lawyer.jpg', '50% 30%'],          // Facul: a Justiça do lawYER
-    5: ['img/leitura.jpg', '50% 52%'],               // Livros: a moça lendo na janela
-    6: ['img/peonias.jpg', '50% 40%'],               // Listas: peônias
-    7: ['img/facul/elle-tribunal.jpg', '45% 26%']    // Dra. Nick: rosa no tribunal
+    1: ['img/nos-1.webp', '50% 28%'],                 // Gênio: o gênio (de óculos) e a dona da lâmpada
+    2: ['img/nos-2.webp', '42% 38%'],                 // Nós: a careta
+    3: ['img/devocional.webp', '52% 40%'],            // Devocional: Jesus com as ovelhas
+    4: ['img/facul/lawyer.webp', '50% 30%'],          // Facul: a Justiça do lawYER
+    5: ['img/leitura.webp', '50% 52%'],               // Livros: a moça lendo na janela
+    6: ['img/peonias.webp', '50% 40%'],               // Listas: peônias
+    7: ['img/facul/elle-tribunal.webp', '45% 26%']    // Dra. Nick: rosa no tribunal
   };
   function carimbo() {
     var d = new Date(), txt = 'FLORIANÓPOLIS · ' + d.getDate() + ' ' + meses[d.getMonth()].slice(0, 3).toUpperCase() + ' ' + d.getFullYear();
@@ -995,7 +997,7 @@
           '<div class="genio-acoes"><button class="btn btn--cheio" type="button" data-novo="desejos">' + I.mais + 'Esfregar a lâmpada</button>' + selo('nos', 'Nós', 2, 'coracao', 'selo--mini') + '</div>' +
           '<div class="genio-placar"><span><b>' + abertos + '</b> esperando o gênio</span><span><b>' + concedidos + '</b> concedidos ✨</span></div>' +
         '</div>' +
-        '<figure class="genio-imagem"><img src="img/dama-vagabundo.jpg" alt="" onerror="this.onerror=null;this.src=\'img/nos-1.jpg\';this.classList.add(\'genio-polaroide\')" />' +
+        '<figure class="genio-imagem"><img src="img/dama-vagabundo.webp" alt="" onerror="this.onerror=null;this.src=\'img/nos-1.webp\';this.classList.add(\'genio-polaroide\')" />' +
           '<figcaption class="genio-legenda">O gênio (de óculos) e a dona da lâmpada.</figcaption>' +
           '<span class="genio-vela genio-vela--1" aria-hidden="true">' + DECOR.vela + '</span>' +
           '<span class="genio-prato" aria-hidden="true">' + DECOR.prato + '</span>' +
@@ -1022,18 +1024,18 @@
   /* ---------- MAIS (celular) e AJUSTES ---------- */
   function telaMais() {
     function l(r, ic, t, s) { return '<a class="item" href="#/' + r + '" style="text-decoration:none">' + ic + '<div class="item__info"><div class="item__titulo">' + t + '</div><div class="item__meta">' + s + '</div></div></a>'; }
-    return '<section class="pag">' + heroi(['img/lanternas.jpg'], 'Tudo o que é seu, num lugar só.') + cabecalho('Mais', '') + '<div class="lista">' +
+    return '<section class="pag">' + heroi(['img/lanternas.webp'], 'Tudo o que é seu, num lugar só.') + cabecalho('Mais', '') + '<div class="lista">' +
       l('semana', I.cal, 'Agenda semanal', 'Aulas, prazos e compromissos') + l('genio', I.coracao, 'Gênio da Lâmpada', 'Seus pedidos pro Vi') + l('livros', I.livro, 'Livros', 'O que você está lendo') + l('listas', I.lista, 'Listas', 'Mercado, desejos, filmes…') +
       l('ajustes', I.zap, 'WhatsApp e ajustes', 'Lembretes, notas mínimas, backup') + '</div></section>';
   }
 
   function telaAjustes() {
     var c = Dados.estado.config;
-    return '<section class="pag">' + heroi(['img/tulipas.jpg'], 'Os detalhes também são cuidado.') + cabecalho('Ajustes', 'WhatsApp, faculdade e backup') +
+    return '<section class="pag">' + heroi(['img/tulipas.webp'], 'Os detalhes também são cuidado.') + cabecalho('Ajustes', 'WhatsApp, faculdade e backup') +
       '<form class="form" id="form-ajustes" style="max-width:560px">' +
       '<h2 class="modal__titulo" style="margin-top:6px">Lembretes no WhatsApp</h2>' +
-      '<div class="aviso">' + I.info + '<span><b>Agora:</b> os botões ' + I.zap + ' abrem o WhatsApp com a mensagem pronta. <b>Próxima etapa:</b> envio automático no horário certo pela API oficial do WhatsApp (precisa de um número dedicado e do servidor, ver FLUXO.md).</span></div>' +
-      campoHtml({ k: 'whatsapp', r: 'Seu WhatsApp, para os lembretes (com DDD)', ph: '48 99999-9999' }, c.whatsapp) +
+      '<div class="aviso">' + I.info + '<span><b>Agora:</b> os botões ' + I.zap + ' abrem o WhatsApp com a mensagem pronta. Sem número salvo aqui, você escolhe o contato na hora. <b>Próxima etapa:</b> envio automático no horário certo pela API oficial do WhatsApp (precisa de um número dedicado e do servidor, ver FLUXO.md).</span></div>' +
+      campoHtml({ k: 'whatsapp', r: 'Seu WhatsApp, para os lembretes (opcional, com DDD)', ph: '48 99999-9999' }, c.whatsapp) +
       campoHtml({ k: 'emailVi', r: 'E-mail do Vi, para os pedidos do Gênio da Lâmpada', ph: 'nome@gmail.com' }, c.emailVi) +
       campoHtml({ k: 'whatsappVi', r: 'WhatsApp do Vi (opcional)', ph: '48 99999-9999' }, c.whatsappVi) +
       '<h2 class="modal__titulo" style="margin-top:10px">Google Agenda</h2>' +
@@ -1064,7 +1066,7 @@
     if (partes[1] !== 'senhas') fecharCofre();
     var telas = { '': telaInicio, faculdade: function () { return telaFaculdade(partes[1]); }, semana: telaSemana, tarefas: telaTarefas, livros: telaLivros, devocional: function () { return telaDevocional(partes[1], partes[2]); }, listas: telaListas, genio: telaGenio, nos: telaNos, diva: function () { return window.Diva ? Diva.render() : ''; }, mais: telaMais, ajustes: telaAjustes };
     var c = $('#conteudo');
-    c.classList.toggle('sem-entrada', semRolar === true);
+    c.classList.toggle('sem-entrada', semRolar === true || emTransicao);
     if (semRolar !== true) fecharModal();
     c.innerHTML = (telas[r] || telaInicio)();
     $('#nav').innerHTML = NAV.map(function (n) { return '<a href="#/' + n[0] + '" class="' + (n[0] === r ? 'ativo' : '') + '">' + n[1] + '</a>'; }).join('');
@@ -1093,7 +1095,9 @@
     if ((alvo = t.closest('[data-selo]'))) {
       ev.preventDefault();
       var destino = alvo.getAttribute('href');
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { location.hash = destino; return; }
+      if (location.hash === destino) return;
+      if (podeTransicao()) { seloTocado = alvo.querySelector('.selo__arte img'); location.hash = destino; return; }
+      if (semMovimento.matches) { location.hash = destino; return; }
       alvo.classList.add('abrindo');
       setTimeout(function () { location.hash = destino; }, 520);
       return;
@@ -1253,7 +1257,7 @@
     }
     if (f.id === 'form-importar-devo') {
       var palavras = f.texto.value.trim().split(/\s+/).length;
-      var capaSel = (f.querySelector('input[name="capa"]:checked') || {}).value || 'img/petalas.jpg';
+      var capaSel = (f.querySelector('input[name="capa"]:checked') || {}).value || 'img/petalas.webp';
       var novo = Dados.gravar('biblioteca', { titulo: f.titulo.value.trim(), autor: f.autor.value.trim(), referencia: f.referencia.value.trim(), capa: capaSel, texto: f.texto.value.trim(), minutos: Math.max(1, Math.round(palavras / 200)) });
       fecharModal(); toast('Devocional importado'); location.hash = '#/devocional/ler/' + novo.id; return;
     }
@@ -1312,7 +1316,57 @@
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
-  window.addEventListener('hashchange', function () { rota(); });
+  /* =========================================================
+     TRANSIÇÃO ENTRE PÁGINAS (View Transitions, nativo do navegador)
+     Toda troca de página dissolve suave; ao tocar num selo, a foto dele
+     sai do papel, cresce e vira a capa da página que abre.
+     Sem suporte (iPhone antes do iOS 18) ou com "reduzir movimento": troca na hora, como antes.
+     ========================================================= */
+  function esperaImagem(img, ms) {
+    if (!img || (img.complete && img.naturalWidth)) return Promise.resolve();
+    var carregou = img.decode ? img.decode().catch(function () {}) : new Promise(function (r) { img.addEventListener('load', r); img.addEventListener('error', r); });
+    return Promise.race([carregou, new Promise(function (r) { setTimeout(r, ms); })]);
+  }
+  // onde a foto do selo pode pousar, em ordem: capa da página, a mesma foto, a primeira foto da tela
+  function capasDaPagina(src) {
+    var c = $('#conteudo'), fotos = $$('img', c);
+    return [$('.pag-faixa', c), $('.diva-capa__foto', c), $('.genio-imagem', c)]
+      .concat(fotos.filter(function (i) { return src && i.getAttribute('src') === src; }), fotos.slice(0, 3))
+      .filter(Boolean);
+  }
+  function navegar() {
+    var origem = seloTocado; seloTocado = null;
+    // nada de nome antigo sobrando: duas "capas" ao mesmo tempo cancelam a animação
+    $$('[style*="view-transition-name"]').forEach(function (el) { el.style.viewTransitionName = ''; });
+    if (!podeTransicao() || !logado()) { rota(); return; }
+    if (origem && document.contains(origem) && origem.naturalWidth) origem.style.viewTransitionName = 'capa'; else origem = null;
+    var alvo = null, mexidos = [], encerrada = false;
+    var t = document.startViewTransition(function () {
+      emTransicao = !!origem; rota(); emTransicao = false;
+      if (!origem) return;
+      var cands = capasDaPagina(origem.getAttribute('src')), prazo = Date.now() + 450;
+      return (function tenta(i) {
+        var el = cands[i];
+        if (!el) return;
+        if (el.classList.contains('revela')) { el.style.transition = 'none'; el.classList.add('visivel'); mexidos.push(el); }
+        return esperaImagem(el.tagName === 'IMG' ? el : el.querySelector('img'), Math.max(0, prazo - Date.now())).then(function () {
+          if (encerrada) return; // a transição já acabou (foi cancelada): não deixa nome pendurado
+          var r = el.getBoundingClientRect();
+          // só pousa onde dá para ver: voar para fora da tela fica feio
+          if (r.height > 24 && r.bottom > 0 && r.top < window.innerHeight * 0.85) { alvo = el; el.style.viewTransitionName = 'capa'; return; }
+          return tenta(i + 1);
+        });
+      })(0);
+    });
+    function limpar() {
+      encerrada = true;
+      if (alvo) alvo.style.viewTransitionName = '';
+      mexidos.forEach(function (el) { el.style.transition = ''; });
+    }
+    t.ready.catch(function () {}); // tocar rápido em outra página cancela a anterior: normal, não é erro
+    t.finished.then(limpar, limpar);
+  }
+  window.addEventListener('hashchange', navegar);
 
   // imagem do topo das páginas: dissolve e afunda levemente conforme rola
   var pedidoRolagem = 0;

@@ -17,6 +17,12 @@ cd ~/painel-nick && python3 -m http.server 8770
 
 ## Imagens (coloque na pasta `img/` com estes nomes)
 
+O painel carrega a versão `.webp` de cada foto (cerca de 65% mais leve que o .jpg). Trocou ou acrescentou uma foto? Coloque o `.jpg`/`.png` em `img/` e rode:
+
+```bash
+python3 scripts/webp.py
+```
+
 | Arquivo | Onde aparece |
 |---|---|
 | `perfil.png` | símbolo de perfil dela, a Dama (topo e login) |

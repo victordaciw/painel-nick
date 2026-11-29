@@ -1220,3 +1220,12 @@ html, body { overflow-x: clip; }
 }
 /* a regra antiga do selo único (top: 40vh) vazava para a fileira no celular e jogava os selos em cima do formulário */
 .login__selos .login__selo { top: auto; }
+
+/* =========================================================
+   TRANSIÇÃO ENTRE PÁGINAS (View Transitions)
+   a página dissolve; a foto do selo tocado ("capa") voa até a capa da página nova.
+   As durações são variáveis (dá para ver em câmera lenta mudando --vt-capa).
+   ========================================================= */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--vt-pagina, .32s); }
+::view-transition-group(capa) { animation-duration: var(--vt-capa, .6s); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(capa), ::view-transition-new(capa) { height: 100%; object-fit: cover; animation-duration: var(--vt-capa, .6s); }

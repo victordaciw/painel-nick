@@ -10,7 +10,7 @@ window.DEVOCIONAIS_PRONTOS = [
     subtitulo: 'Ana, o choro no templo e o Deus que ouve',
     referencia: '1 Samuel 1.1–20',
     leitura: '1 Samuel 1',
-    capa: 'img/capa-cordeiro.jpg', capaReserva: 'img/vitral.jpg',
+    capa: 'img/capa-cordeiro.webp', capaReserva: 'img/vitral.webp',
     minutos: 6,
     texto: [
       'Antes de qualquer coisa, abra a Bíblia em 1 Samuel 1 e leia o capítulo inteiro. Não pule esse passo. O devocional serve ao texto, e não o contrário.',
@@ -37,7 +37,7 @@ window.DEVOCIONAIS_PRONTOS = [
     subtitulo: 'Quem dorme no barco é o mesmo que manda no mar',
     referencia: 'Marcos 4.35–41',
     leitura: 'Marcos 4',
-    capa: 'img/capa-leao.jpg', capaReserva: 'img/cervo.jpg',
+    capa: 'img/capa-leao.webp', capaReserva: 'img/cervo.webp',
     minutos: 6,
     texto: [
       'Leia Marcos 4.35–41 com calma. Repare em quem deu a ordem para atravessar o mar.',
@@ -65,7 +65,7 @@ window.DEVOCIONAIS_PRONTOS = [
     subtitulo: 'O refúgio que não fica longe',
     referencia: 'Salmo 46',
     leitura: 'Salmos 46',
-    capa: 'img/capa-quarto.jpg', capaReserva: 'img/devocional-abraco.jpg',
+    capa: 'img/capa-quarto.webp', capaReserva: 'img/devocional-abraco.webp',
     minutos: 5,
     texto: [
       'Leia o Salmo 46 em voz alta, se puder. Ele foi feito para ser cantado.',
@@ -95,7 +95,7 @@ window.DEVOCIONAIS_PRONTOS = [
     subtitulo: 'O retrato de Provérbios 31 e o temor que vale mais que a beleza',
     referencia: 'Provérbios 31.10–31',
     leitura: 'Provérbios 31',
-    capa: 'img/capa-sol.jpg', capaReserva: 'img/peonias.jpg',
+    capa: 'img/capa-sol.webp', capaReserva: 'img/peonias.webp',
     minutos: 7,
     texto: [
       'Leia Provérbios 31.10–31. Talvez você já conheça o texto; leia como se fosse a primeira vez.',

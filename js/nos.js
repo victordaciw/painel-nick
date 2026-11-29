@@ -12,14 +12,14 @@ window.Nos = (function () {
 
   // [arquivo, legenda, proporção]  (3/4 = foto em pé · 4/3 = foto deitada)
   var FOTOS = {
-    capa:    ['img/nos-1.jpg', 'Foto oficial do casal. Ele sorri como quem ganhou na loteria. Ganhou.', '3/4'],
-    careta:  ['img/nos-2.jpg', 'Flagrante: a redação nega que tenha havido ensaio para esta careta.', '4/3'],
-    praia:   ['img/nos-3.jpg', 'Praia, noite, flores. A fotógrafa pediu “só mais uma”. Foram doze.', '3/4'],
-    cachorro:['img/nos-4.jpg', 'Cachorro desconhecido escolhe a Nick em 4 segundos. Especialistas: “normal”.', '3/4'],
-    cao2:    ['img/nos-5.jpg', 'Segundo cachorro, mesma noite. A fila já tinha senha.', '3/4'],
-    lingua:  ['img/nos-6.jpg', 'Imagem tremida por motivo de excesso de felicidade.', '3/4']
+    capa:    ['img/nos-1.webp', 'Foto oficial do casal. Ele sorri como quem ganhou na loteria. Ganhou.', '3/4'],
+    careta:  ['img/nos-2.webp', 'Flagrante: a redação nega que tenha havido ensaio para esta careta.', '4/3'],
+    praia:   ['img/nos-3.webp', 'Praia, noite, flores. A fotógrafa pediu “só mais uma”. Foram doze.', '3/4'],
+    cachorro:['img/nos-4.webp', 'Cachorro desconhecido escolhe a Nick em 4 segundos. Especialistas: “normal”.', '3/4'],
+    cao2:    ['img/nos-5.webp', 'Segundo cachorro, mesma noite. A fila já tinha senha.', '3/4'],
+    lingua:  ['img/nos-6.webp', 'Imagem tremida por motivo de excesso de felicidade.', '3/4']
   };
-  var FLORES = ['img/peonias.jpg', 'img/petalas.jpg', 'img/leitura.jpg', 'img/devocional.jpg'];
+  var FLORES = ['img/peonias.webp', 'img/petalas.webp', 'img/leitura.webp', 'img/devocional.webp'];
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 

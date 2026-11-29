@@ -10,7 +10,7 @@ window.Diva = (function () {
   function estado() { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } }
   function salvar(s) { localStorage.setItem(CHAVE, JSON.stringify(s)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function f(nome) { return 'img/facul/' + nome + '.jpg'; }
+  function f(nome) { return 'img/facul/' + nome + '.webp'; }
 
   var MANIFESTO = [
     'Eu leio a doutrina. A doutrina não me lê.',
