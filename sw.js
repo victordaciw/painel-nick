@@ -1,6 +1,6 @@
 /* Service worker: guarda o "esqueleto" do app para abrir rápido e offline. */
-var VERSAO = 'nick-v14';
-var ARQUIVOS = ['./', 'index.html', 'css/style.css?v=14', 'js/cofre.js?v=14', 'js/ics.js?v=14', 'js/nos.js?v=14', 'js/devocionais.js?v=2', 'js/diva.js?v=3', 'js/app.js?v=14', 'manifest.webmanifest'];
+var VERSAO = 'nick-v15';
+var ARQUIVOS = ['./', 'index.html', 'css/style.css?v=15', 'js/cofre.js?v=15', 'js/ics.js?v=15', 'js/nos.js?v=15', 'js/devocionais.js?v=2', 'js/diva.js?v=3', 'js/app.js?v=15', 'manifest.webmanifest'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSAO).then(function (c) { return c.addAll(ARQUIVOS); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSAO; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 /* rede primeiro (sempre a versão mais nova), cache se estiver sem internet */

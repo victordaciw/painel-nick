@@ -930,10 +930,29 @@
   /* ---------- SELOS (figurinhas em moldura de selo postal) ----------
      Arquivos em img/selos/selo-1.png … selo-6.png (figurinhas recortadas, fundo transparente).
      Sem o arquivo, o selo mostra um desenho próprio (pegadinha/coração). */
+  var FOTO_SELO = {
+    1: ['img/nos-1.jpg', '50% 28%'],                 // Gênio: o gênio (de óculos) e a dona da lâmpada
+    2: ['img/nos-2.jpg', '42% 38%'],                 // Nós: a careta
+    3: ['img/devocional.jpg', '52% 40%'],            // Devocional: Jesus com as ovelhas
+    4: ['img/facul/lawyer.jpg', '50% 30%'],          // Facul: a Justiça do lawYER
+    5: ['img/leitura.jpg', '50% 52%'],               // Livros: a moça lendo na janela
+    6: ['img/peonias.jpg', '50% 40%'],               // Listas: peônias
+    7: ['img/facul/elle-tribunal.jpg', '45% 26%']    // Dra. Nick: rosa no tribunal
+  };
+  function carimbo() {
+    var d = new Date(), txt = 'FLORIANÓPOLIS · ' + d.getDate() + ' ' + meses[d.getMonth()].slice(0, 3).toUpperCase() + ' ' + d.getFullYear();
+    return '<svg class="selo__carimbo" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="arco-carimbo" d="M60 60 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0"/></defs>' +
+      '<circle cx="60" cy="60" r="50" fill="none" stroke="#5C4033" stroke-width="2.4"/><circle cx="60" cy="60" r="34" fill="none" stroke="#5C4033" stroke-width="1.6"/>' +
+      '<text font-size="10.5" letter-spacing="2" fill="#5C4033" font-family="Avenir Next, Helvetica, Arial, sans-serif"><textPath href="#arco-carimbo">' + txt + '</textPath></text>' +
+      '<text x="60" y="66" text-anchor="middle" font-size="16" fill="#5C4033" font-family="Didot, Georgia, serif" font-style="italic">Nick</text>' +
+      '<path d="M2 96 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 M2 106 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#5C4033" stroke-width="1.8"/></svg>';
+  }
   function selo(rota, rotulo, n, icone, classe) {
-    return '<a class="selo ' + (classe || '') + '" href="#/' + rota + '" data-selo style="--gira:' + (((n * 37) % 9) - 4) + 'deg">' +
+    var foto = FOTO_SELO[n];
+    return '<a class="selo ' + (foto ? 'selo--foto ' : '') + (classe || '') + '" href="#/' + rota + '" data-selo style="--gira:' + (((n * 37) % 9) - 4) + 'deg">' +
+      (n === 1 && !classe ? carimbo() : '') +
       '<span class="selo__papel"><span class="selo__miolo"><span class="selo__arte">' +
-      '<img src="img/selos/selo-' + n + '.png" alt="" onerror="this.remove()" />' +
+      (foto ? '<img src="' + foto[0] + '" alt="" loading="lazy" style="object-position:' + foto[1] + '" onerror="this.remove()" />' : '<img src="img/selos/selo-' + n + '.png" alt="" onerror="this.remove()" />') +
       '<span class="selo__reserva" aria-hidden="true">' + (DECOR[icone] || DECOR.pata) + '</span></span>' +
       '<span class="selo__valor">' + esc(rotulo) + '</span></span></span></a>';
   }
@@ -974,7 +993,8 @@
           '<div class="genio-acoes"><button class="btn btn--cheio" type="button" data-novo="desejos">' + I.mais + 'Esfregar a lâmpada</button>' + selo('nos', 'Nós', 2, 'coracao', 'selo--mini') + '</div>' +
           '<div class="genio-placar"><span><b>' + abertos + '</b> esperando o gênio</span><span><b>' + concedidos + '</b> concedidos ✨</span></div>' +
         '</div>' +
-        '<figure class="genio-imagem"><img src="img/dama-vagabundo.jpg" alt="" onerror="this.style.display=\'none\'" />' +
+        '<figure class="genio-imagem"><img src="img/dama-vagabundo.jpg" alt="" onerror="this.onerror=null;this.src=\'img/nos-1.jpg\';this.classList.add(\'genio-polaroide\')" />' +
+          '<figcaption class="genio-legenda">O gênio (de óculos) e a dona da lâmpada.</figcaption>' +
           '<span class="genio-vela genio-vela--1" aria-hidden="true">' + DECOR.vela + '</span>' +
           '<span class="genio-prato" aria-hidden="true">' + DECOR.prato + '</span>' +
           '<span class="genio-vela genio-vela--2" aria-hidden="true">' + DECOR.vela + '</span>' +
