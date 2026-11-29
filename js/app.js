@@ -758,8 +758,10 @@
     }
     var BYDAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
     Dados.lista('aulas').forEach(function (a) {
-      var d = hoje(); while (String(dataDe(d).getDay()) !== String(a.dia)) d = somaDias(d, 1);
-      ev('aula-' + a.id, a.disciplina, d, a.inicio || '19:00', a.fim || '', ['RRULE:FREQ=WEEKLY;BYDAY=' + BYDAY[+a.dia] + ';COUNT=20', a.sala ? 'LOCATION:Sala ' + icsTexto(a.sala) : '']).toString();
+      var dia = parseInt(a.dia, 10);
+      if (!(dia >= 0 && dia <= 6)) return; // aula sem dia da semana válido não entra (e não trava a página)
+      var d = hoje(); for (var i = 0; i < 7 && dataDe(d).getDay() !== dia; i++) d = somaDias(d, 1);
+      ev('aula-' + a.id, a.disciplina, d, a.inicio || '19:00', a.fim || '', ['RRULE:FREQ=WEEKLY;BYDAY=' + BYDAY[dia] + ';COUNT=20', a.sala ? 'LOCATION:Sala ' + icsTexto(a.sala) : '']);
     });
     Dados.lista('prazos').filter(function (p) { return !p.feito && diasAte(p.data) >= 0; }).forEach(function (p) {
       ev('prazo-' + p.id, (p.tipo ? p.tipo + ': ' : '') + p.titulo, p.data, p.hora || '', '', ['BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsTexto(p.titulo), 'END:VALARM']);
@@ -1055,8 +1057,8 @@
 
   function rota(semRolar) {
     var login = $('#login'), painel = $('#painel');
-    if (!logado()) { painel.hidden = true; login.hidden = false; document.title = 'Nick · Entrar'; return; }
-    login.hidden = true; painel.hidden = false;
+    if (!logado()) { painel.hidden = true; login.hidden = false; $('#abas').hidden = true; document.title = 'Nick · Entrar'; return; }
+    login.hidden = true; painel.hidden = false; $('#abas').hidden = false;
     var partes = location.hash.replace(/^#\/?/, '').split('/'), r = partes[0] || '';
     if (r.indexOf('faculdade') !== 0 && r !== 'faculdade') fecharCofre();
     if (partes[1] !== 'senhas') fecharCofre();

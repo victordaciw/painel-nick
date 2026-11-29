@@ -1207,3 +1207,16 @@ html, body { overflow-x: clip; }
 .genio-legenda { display: none; }
 .genio-imagem img.genio-polaroide { mix-blend-mode: normal !important; max-width: 300px; max-height: 360px; object-fit: cover; aspect-ratio: 3 / 4; background: #fff; padding: 12px 12px 46px; border-radius: 3px; box-shadow: 0 30px 60px -30px rgba(58,42,35,.6); transform: rotate(-3deg); margin-bottom: 40px; }
 .genio-imagem:has(.genio-polaroide) .genio-legenda { display: block; position: absolute; bottom: 58px; left: 0; right: 0; text-align: center; z-index: 3; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 15px; color: #5C4033; transform: rotate(-3deg); }
+
+/* login: "Nicolly Kiemy" nunca passa por baixo da fileira de selos.
+   A foto ocupa 1,2/2,2 da largura (54,5vw); os selos invadem ~100px dela pela direita.
+   "Nicolly Kiemy" em Great Vibes mede ~6,3 vezes o tamanho da fonte. */
+@media (min-width: 761px) {
+  .login__titulo { padding: 0 112px 0 28px; }
+  .login__titulo h1 { font-size: clamp(40px, calc((54.5vw - 140px) / 6.5), 112px); }
+}
+@media (max-width: 760px) {
+  .login__titulo h1 { font-size: clamp(38px, 13.5vw, 56px); }
+}
+/* a regra antiga do selo único (top: 40vh) vazava para a fileira no celular e jogava os selos em cima do formulário */
+.login__selos .login__selo { top: auto; }
