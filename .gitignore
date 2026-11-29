@@ -1,0 +1,11 @@
+.DS_Store
+.claude/
+
+# Artes de personagens (Disney e similares): ficam só na versão local, não vão para o site público
+img/perfil.png
+img/dama-vagabundo.jpg
+img/selo-login.png
+img/selo-bela.png
+img/selo-dumbo.png
+img/selo-aristogatas.png
+img/facul/blindada.jpg

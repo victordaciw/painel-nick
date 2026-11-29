@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dia">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nick</title>
+  <meta name="theme-color" content="#F6F2EE" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Nick" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="img/icone-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="img/icone-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,800;0,6..96,900;1,6..96,400;1,6..96,500&family=Jost:wght@400;500;600&family=Playfair+Display:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,600;1,8..60,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=14" />
+  <script>
+    (function () {
+      var t = localStorage.getItem('nick-tema');
+      if (!t) { var h = new Date().getHours(); t = (h >= 6 && h < 19) ? 'dia' : 'noite'; }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ============ LOGIN ============ -->
+  <section id="login" class="login" hidden>
+    <div class="login__foto login__foto--capa" style="background-image: url('img/vale.jpg'), url('img/peonias.jpg'), linear-gradient(160deg, #F7E4E2, #EDC8C6 55%, #D9A9A6)">
+      <div class="login__titulo">
+        <h1>Nicolly Kiemy</h1>
+        <p>feito com amor, pelo seu vi</p>
+      </div>
+    </div>
+    <!-- fileira de selos "colando" a foto e o login (arquivos: img/selo-bela.png, img/selo-login.png) -->
+    <div class="login__selos">
+    <span class="login__selo login__selo--extra login__selo--gatos" aria-hidden="true">
+      <span class="login__selo-papel login__selo-papel--gatos"><img src="img/selo-aristogatas.png" alt="" onerror="this.closest('.login__selo').remove()" /></span>
+    </span>
+    <span class="login__selo login__selo--extra login__selo--topo" aria-hidden="true">
+      <span class="login__selo-papel login__selo-papel--dumbo"><img src="img/selo-dumbo.png" alt="" onerror="this.closest('.login__selo').remove()" /></span>
+    </span>
+    <span class="login__selo login__selo--extra" aria-hidden="true">
+      <span class="login__selo-papel login__selo-papel--bela"><img src="img/selo-bela.png" alt="" onerror="this.closest('.login__selo').remove()" /></span>
+    </span>
+    <button class="login__selo" type="button" aria-label="Me and You">
+      <span class="login__selo-papel"><img src="img/selo-login.png" alt="" onerror="this.closest('.login__selo').remove()" /></span>
+      <span class="login__seta login__seta--me" aria-hidden="true">
+        <svg viewBox="0 0 90 70"><path d="M84 8C60 6 34 14 22 40" /><path d="M14 30l8 12 12-6" /></svg>
+        <b>Me</b>
+      </span>
+      <span class="login__seta login__seta--you" aria-hidden="true">
+        <svg viewBox="0 0 90 70"><path d="M6 8c24-2 50 6 62 32" /><path d="M76 30l-8 12-12-6" /></svg>
+        <b>&amp; You</b>
+      </span>
+    </button>
+    </div>
+
+    <div class="login__lado">
+      <div class="login__topo">
+        <button class="tema-btn" data-acao="tema" type="button" aria-label="Alternar tema dia/noite"><span data-op="dia">Dia</span><span data-op="noite">Noite</span></button>
+      </div>
+      <form class="login__form" id="form-login" autocomplete="off">
+        <img class="avatar avatar--grande" src="img/perfil.png" alt="" onerror="this.onerror=null;this.src='img/monograma.jpg'" />
+        <div class="marca marca--grande"><span class="marca__nome">Nicolly</span><span class="marca__sub">Planner da Nick</span></div>
+        <p class="login__ola">Oi, amor. Bem-vinda de volta.</p>
+        <button class="btn btn--cheio btn--largo" type="submit">Entrar</button>
+        <p class="login__nota">Seus dados ficam salvos neste aparelho.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ PAINEL ============ -->
+  <section id="painel" class="painel" hidden>
+    <header class="topo">
+      <a class="topo__marca" href="#/">
+        <img class="avatar" src="img/perfil.png" alt="" onerror="this.onerror=null;this.src='img/monograma.jpg'" />
+        <span class="marca"><span class="marca__nome">Nicolly</span><span class="marca__sub">Planner da Nick</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Seções"></nav>
+      <div class="topo__acoes">
+        <button class="tema-btn" data-acao="tema" type="button" aria-label="Alternar tema dia/noite"><span data-op="dia">Dia</span><span data-op="noite">Noite</span></button>
+        <a class="btn btn--icone btn--sem-beam" href="#/ajustes" aria-label="Ajustes"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></a>
+        <button class="btn btn--peq btn--sem-beam btn--sair" data-acao="sair" type="button">Sair</button>
+      </div>
+    </header>
+
+    <main id="conteudo"></main>
+
+    <footer class="rodape">
+      <span class="marca__nome">Nicolly</span>
+      <span>feito com amor pelo Vi · <span class="verde-detalhe">●</span> salvo neste aparelho</span>
+    </footer>
+  </section>
+
+  <nav class="abas" id="abas" aria-label="Navegação"></nav>
+
+  <script src="js/cofre.js?v=14"></script>
+  <script src="js/ics.js?v=14"></script>
+  <script src="js/nos.js?v=14"></script>
+  <script src="js/devocionais.js?v=2"></script>
+  <script src="js/diva.js?v=3"></script>
+  <script src="js/app.js?v=14"></script>
+</body>
+</html>

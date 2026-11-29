@@ -1,0 +1,1180 @@
+/* =========================================================
+   Painel da Nick · identidade "clean girl"
+   off-white · rosa unha · marrom · azul acinzentado · verde matcha (só detalhes)
+   Serifada: Bodoni Moda (títulos) · Jost (texto)
+   ========================================================= */
+
+:root,
+[data-theme="dia"] {
+  --fundo: #F6F2EE;          /* off-white */
+  --fundo-2: #EFE8E3;
+  --cartao: #FFFCFA;
+  --cartao-borda: #EADFD9;
+  --tinta: #3A2A23;          /* marrom escuro */
+  --tinta-2: #6B564C;
+  --tinta-3: #9C8A80;
+  --linha: #EEE4DE;
+  --rosa: #EDC8C6;           /* rosa das unhas */
+  --rosa-claro: #F7E4E2;
+  --rosa-forte: #C98F8D;
+  --marrom: #5C4033;
+  --azul: #6A7DAE;
+  --azul-claro: #DCE2F0;
+  --verde: #94A77A;          /* matcha: só detalhes */
+  --destaque: #5C4033;
+  --vazio: #F3DEDC;
+  --sombra: 0 1px 0 rgba(92, 64, 51, .04), 0 14px 34px -22px rgba(92, 64, 51, .35);
+  --veu-foto: linear-gradient(180deg, rgba(255, 252, 250, .15), rgba(255, 252, 250, .92) 70%);
+  --perigo: #B0524E;
+  color-scheme: light;
+}
+
+[data-theme="noite"] {
+  --fundo: #1E1816;
+  --fundo-2: #262019;
+  --cartao: #2A221F;
+  --cartao-borda: #3A2F2A;
+  --tinta: #F6ECE8;
+  --tinta-2: #D9C6BF;
+  --tinta-3: #A8958C;
+  --linha: #3A2F2A;
+  --rosa: #E3B5B3;
+  --rosa-claro: #3A2C2B;
+  --rosa-forte: #EDC8C6;
+  --marrom: #C9A391;
+  --azul: #9AAAD6;
+  --azul-claro: #2C3243;
+  --verde: #A9BC8E;
+  --destaque: #EDC8C6;
+  --vazio: #3E3230;
+  --sombra: 0 1px 0 rgba(0, 0, 0, .3), 0 18px 40px -22px rgba(0, 0, 0, .8);
+  --veu-foto: linear-gradient(180deg, rgba(42, 34, 31, .25), rgba(42, 34, 31, .94) 70%);
+  --perigo: #E28B86;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Jost', system-ui, sans-serif;
+  font-size: 15px; line-height: 1.5;
+  color: var(--tinta); background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
+  min-height: 100vh; min-height: 100dvh;
+  transition: background-color .4s, color .4s;
+}
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.serif { font-family: 'Bodoni Moda', 'Didot', Georgia, serif; }
+.caps { text-transform: uppercase; letter-spacing: .22em; font-size: 10.5px; font-weight: 500; }
+
+/* ---------- marca ---------- */
+.marca { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; }
+.marca__nome { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-weight: 500; font-size: 30px; letter-spacing: -.01em; }
+.marca__sub { text-transform: uppercase; letter-spacing: .34em; font-size: 9px; font-weight: 500; color: var(--tinta-2); margin-top: 5px; padding-left: 2px; }
+.marca--grande { align-items: center; text-align: center; }
+.marca--grande .marca__nome { font-size: 64px; }
+.marca--grande .marca__sub { font-size: 10.5px; margin-top: 10px; }
+
+/* ---------- botões (padrão com brilho na borda, como no DACIW) ---------- */
+@property --beam-angulo { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.btn {
+  --beam-1: var(--rosa); --beam-2: #fff;
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--cartao-borda); background: var(--cartao);
+  padding: 11px 20px; border-radius: 999px; cursor: pointer;
+  font-size: 13px; font-weight: 500; letter-spacing: .02em;
+  transition: background .2s, transform .1s, border-color .2s;
+  text-decoration: none;
+}
+.btn::before, .btn::after {
+  content: ""; position: absolute; inset: -2px; padding: 1.5px; border-radius: inherit;
+  background: conic-gradient(from var(--beam-angulo), transparent 0 60%, var(--beam-1) 76%, var(--beam-2) 86%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+  animation: beam-gira 4s linear infinite; pointer-events: none;
+}
+.btn::after { inset: -4px; padding: 3px; filter: blur(6px); opacity: .7; }
+.btn:hover { background: var(--rosa-claro); }
+.btn:active { transform: scale(.97); }
+.btn--cheio { background: var(--marrom); border-color: var(--marrom); color: #FFF8F5; --beam-1: var(--rosa); --beam-2: #fff; }
+.btn--cheio:hover { background: #4A3328; }
+[data-theme="noite"] .btn--cheio { background: var(--rosa); border-color: var(--rosa); color: #2A1E1A; }
+.btn--peq { padding: 7px 13px; font-size: 12px; }
+.btn--icone { padding: 9px; width: 38px; height: 38px; }
+.btn--sem-beam::before, .btn--sem-beam::after { display: none; }
+.btn--largo { width: 100%; }
+@keyframes beam-gira { to { --beam-angulo: 360deg; } }
+.ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.tema-btn { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--cartao-borda); background: var(--cartao); cursor: pointer; }
+.tema-btn span { padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 500; color: var(--tinta-3); transition: background .25s, color .25s; }
+[data-theme="dia"] .tema-btn [data-op="dia"], [data-theme="noite"] .tema-btn [data-op="noite"] { background: var(--tinta); color: var(--fundo); }
+
+/* ---------- campos ---------- */
+.campo { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.campo__rotulo { font-size: 11.5px; font-weight: 500; color: var(--tinta-2); letter-spacing: .02em; }
+.entrada, .campo input, .campo select, .campo textarea {
+  width: 100%; background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 12px;
+  padding: 11px 13px; outline: none; font-size: 16px; /* 16px evita zoom no iPhone */
+  transition: border-color .2s, box-shadow .2s;
+}
+.campo textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+.entrada:focus, .campo input:focus, .campo select:focus, .campo textarea:focus { border-color: var(--rosa-forte); box-shadow: 0 0 0 3px color-mix(in srgb, var(--rosa) 45%, transparent); }
+.campo input::placeholder, .campo textarea::placeholder, .entrada::placeholder { color: var(--tinta-3); }
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+.login { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1.2fr 1fr; }
+.login__foto { position: relative; background: var(--rosa) center / cover no-repeat; background-image: var(--img-login, linear-gradient(160deg, #F7E4E2, #EDC8C6 55%, #D9A9A6)); }
+.login__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(58, 42, 35, 0) 55%, rgba(58, 42, 35, .35)); }
+.login__frase { position: absolute; left: 32px; right: 32px; bottom: 30px; z-index: 1; color: #FFF8F5; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 20px; line-height: 1.35; text-shadow: 0 1px 12px rgba(0,0,0,.25); }
+.login__frase small { display: block; font-family: 'Jost', sans-serif; font-style: normal; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; margin-top: 8px; opacity: .9; }
+.login__lado { display: flex; flex-direction: column; padding: 24px 36px 36px; background: var(--fundo); }
+.login__topo { display: flex; justify-content: flex-end; }
+.login__form { margin: auto; width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 16px; }
+.login__ola { text-align: center; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 19px; color: var(--tinta-2); margin: 0 0 6px; }
+.login__nota { text-align: center; font-size: 12px; color: var(--tinta-3); margin: 0; }
+
+/* =========================================================
+   ESTRUTURA DO PAINEL
+   ========================================================= */
+.painel { max-width: 1200px; margin: 0 auto; padding: 20px 28px 48px; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--linha); }
+.nav { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.nav a { text-decoration: none; font-size: 13px; color: var(--tinta-2); padding: 7px 12px; border-radius: 999px; transition: background .2s, color .2s; }
+.nav a:hover { background: var(--rosa-claro); color: var(--tinta); }
+.nav a.ativo { background: var(--tinta); color: var(--fundo); }
+.topo__acoes { display: flex; gap: 8px; align-items: center; }
+
+/* barra inferior no celular */
+.abas { display: none; }
+
+#conteudo > * { animation: surge .5s cubic-bezier(.2, .8, .2, 1) both; }
+#conteudo.sem-entrada > * { animation: none; }
+@keyframes surge { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- cabeçalho do dia ---------- */
+.dia { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 30px 0 24px; flex-wrap: wrap; }
+.dia__ola { color: var(--tinta-2); font-size: 14px; margin-bottom: 4px; }
+.dia__data { font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(36px, 6vw, 64px); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.dia__data em { font-style: italic; color: var(--rosa-forte); }
+.resumo { display: flex; border: 1px solid var(--cartao-borda); border-radius: 18px; background: var(--cartao); overflow: hidden; }
+.resumo div { padding: 12px 18px; border-left: 1px solid var(--linha); min-width: 98px; }
+.resumo div:first-child { border-left: 0; }
+.resumo b { display: block; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 26px; line-height: 1.1; }
+.resumo span { font-size: 11px; color: var(--tinta-3); }
+
+/* ---------- grade de widgets ---------- */
+.grade { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+.w-6 { grid-column: span 6; } .w-4 { grid-column: span 4; } .w-8 { grid-column: span 8; } .w-12 { grid-column: span 12; } .w-5 { grid-column: span 5; } .w-7 { grid-column: span 7; }
+
+.cartao {
+  position: relative; overflow: hidden;
+  background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 22px;
+  padding: 20px 22px 22px; box-shadow: var(--sombra);
+  display: flex; flex-direction: column; min-width: 0;
+  transition: transform .25s ease, border-color .25s;
+}
+.cartao[data-rota] { cursor: pointer; }
+.cartao[data-rota]:hover { transform: translateY(-2px); border-color: var(--rosa); }
+.cartao:focus-visible { outline: 2px solid var(--rosa-forte); outline-offset: 3px; }
+.cartao > * { position: relative; z-index: 1; }
+.cartao__topo { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.cartao__titulo { font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 22px; margin: 0; letter-spacing: -.01em; }
+.cartao__titulo em { color: var(--rosa-forte); font-style: italic; }
+.cartao__ver { font-size: 12px; color: var(--tinta-3); text-decoration: none; white-space: nowrap; }
+.cartao[data-rota]:hover .cartao__ver { color: var(--marrom); }
+
+/* foto de fundo no cartão (livros, devocional) */
+.cartao--foto { color: var(--tinta); }
+.cartao > .cartao__foto {
+  position: absolute; inset: 0; z-index: 0;
+  background: var(--rosa-claro) center / cover no-repeat;
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+.cartao > .cartao__foto::after { content: ""; position: absolute; inset: 0; background: var(--veu-foto); }
+.cartao[data-rota]:hover > .cartao__foto { transform: scale(1.04); }
+
+/* listinha padrão dentro dos widgets */
+.mini { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.mini li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--linha); font-size: 14px; }
+.mini li:last-child { border-bottom: 0; }
+.mini .meta { margin-left: auto; font-size: 12px; color: var(--tinta-3); white-space: nowrap; }
+.mini .vazio { color: var(--tinta-3); border: 0; }
+.ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--cor, var(--rosa-forte)); flex: none; }
+.etiqueta { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--rosa-claro); color: var(--tinta-2); white-space: nowrap; }
+.etiqueta--azul { background: var(--azul-claro); color: var(--azul); }
+.etiqueta--verde { background: color-mix(in srgb, var(--verde) 22%, transparent); color: color-mix(in srgb, var(--verde) 70%, var(--tinta)); }
+.etiqueta--alerta { background: color-mix(in srgb, var(--perigo) 15%, transparent); color: var(--perigo); }
+
+/* checkbox redondinho */
+.check { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--rosa-forte); margin: 0; flex: none; cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+.check:checked { background: var(--rosa-forte); }
+.check:checked::after { content: ""; width: 6px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: translate(0, -1px) rotate(45deg); }
+.feita { text-decoration: line-through; color: var(--tinta-3); }
+
+/* livro: pizza */
+.livro-w { display: flex; gap: 18px; align-items: center; margin-top: auto; }
+.pizza { width: 104px; height: 104px; flex: none; }
+.livro-w__pct { font-family: 'Bodoni Moda', serif; font-size: 40px; line-height: 1; }
+.livro-w__titulo { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 17px; margin-top: 6px; }
+.livro-w__autor { font-size: 12.5px; color: var(--tinta-2); }
+
+/* devocional no widget */
+.devo-w { margin-top: auto; }
+.devo-w__ref { font-size: 12px; color: var(--tinta-2); }
+.devo-w__texto { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 19px; line-height: 1.35; margin: 6px 0 4px; }
+
+/* semana (mini) */
+.semana-mini { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.semana-mini__dia { border-radius: 14px; padding: 8px 6px; background: var(--fundo); text-align: center; min-height: 86px; }
+.semana-mini__dia.hoje { background: var(--rosa-claro); outline: 1.5px solid var(--rosa); }
+.semana-mini__nome { font-size: 10.5px; color: var(--tinta-3); text-transform: uppercase; letter-spacing: .12em; }
+.semana-mini__num { font-family: 'Bodoni Moda', serif; font-size: 20px; }
+.semana-mini__marcas { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-top: 6px; }
+
+/* =========================================================
+   PÁGINAS INTERNAS
+   ========================================================= */
+.pag { padding: 26px 0 10px; }
+.pag__topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.pag__cab { display: flex; align-items: center; gap: 12px; }
+.pag__titulo { font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(30px, 5vw, 44px); margin: 0; letter-spacing: -.02em; line-height: 1.05; }
+.pag__titulo em { color: var(--rosa-forte); }
+.pag__sub { color: var(--tinta-3); font-size: 13.5px; margin: 2px 0 0; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { text-decoration: none; white-space: nowrap; padding: 8px 14px; border-radius: 999px; font-size: 13px; border: 1px solid var(--cartao-borda); background: var(--cartao); color: var(--tinta-2); }
+.tabs a.ativo { background: var(--marrom); color: #FFF8F5; border-color: var(--marrom); }
+[data-theme="noite"] .tabs a.ativo { background: var(--rosa); color: #2A1E1A; border-color: var(--rosa); }
+
+.lista { display: flex; flex-direction: column; gap: 8px; }
+.item {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 18px;
+  padding: 14px 16px; transition: border-color .2s;
+}
+.item[data-editar] { cursor: pointer; }
+.item:hover { border-color: var(--rosa); }
+.item__info { flex: 1; min-width: 0; }
+.item__titulo { font-size: 15px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.item__meta { font-size: 12.5px; color: var(--tinta-3); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 2px; }
+.item__lado { display: flex; gap: 6px; align-items: center; flex: none; }
+.item__acao { border: 0; background: none; padding: 6px; border-radius: 10px; cursor: pointer; color: var(--tinta-3); display: inline-flex; }
+.item__acao:hover { background: var(--rosa-claro); color: var(--tinta); }
+.item__acao--perigo:hover { color: var(--perigo); }
+.vazio-grande { text-align: center; padding: 48px 20px; color: var(--tinta-3); border: 1.5px dashed var(--cartao-borda); border-radius: 22px; }
+.vazio-grande b { display: block; font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: 20px; color: var(--tinta-2); margin-bottom: 4px; }
+
+.blocos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.bloco { background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 18px; padding: 14px 16px; }
+.bloco span { font-size: 12px; color: var(--tinta-3); }
+.bloco b { display: block; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 24px; }
+.aviso { background: var(--azul-claro); color: var(--tinta); border-radius: 16px; padding: 12px 16px; font-size: 13.5px; margin-bottom: 14px; display: flex; gap: 10px; align-items: flex-start; }
+.aviso--rosa { background: var(--rosa-claro); }
+.aviso .ico { margin-top: 2px; color: var(--azul); }
+
+/* semana completa */
+.semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.semana__dia { background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 18px; padding: 12px; min-height: 180px; display: flex; flex-direction: column; gap: 8px; }
+.semana__dia.hoje { border-color: var(--rosa-forte); background: color-mix(in srgb, var(--rosa-claro) 60%, var(--cartao)); }
+.semana__cab { display: flex; justify-content: space-between; align-items: baseline; }
+.semana__cab b { font-family: 'Bodoni Moda', serif; font-size: 22px; font-weight: 500; }
+.semana__cab span { font-size: 11px; color: var(--tinta-3); text-transform: uppercase; letter-spacing: .12em; }
+.evento { border-left: 3px solid var(--cor, var(--rosa-forte)); background: var(--fundo); border-radius: 10px; padding: 6px 8px; font-size: 12.5px; cursor: pointer; }
+.evento b { display: block; font-weight: 500; }
+.evento span { color: var(--tinta-3); font-size: 11.5px; }
+.semana__mais { margin-top: auto; border: 1px dashed var(--cartao-borda); background: none; border-radius: 10px; padding: 6px; font-size: 12px; color: var(--tinta-3); cursor: pointer; }
+.semana__mais:hover { border-color: var(--rosa-forte); color: var(--tinta); }
+.semana-nav { display: flex; gap: 8px; align-items: center; }
+
+/* boletim */
+.boletim { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 18px; overflow: hidden; font-size: 14px; }
+.boletim th, .boletim td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--linha); }
+.boletim th { font-size: 11.5px; font-weight: 500; color: var(--tinta-3); background: var(--fundo); }
+.boletim tr:last-child td { border-bottom: 0; }
+.boletim tbody tr { cursor: pointer; }
+.boletim tbody tr:hover td { background: var(--rosa-claro); }
+.boletim .num { font-variant-numeric: tabular-nums; text-align: right; }
+.tabela-rolagem { overflow-x: auto; border-radius: 18px; }
+
+/* livros */
+.livros { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.livro { display: flex; gap: 14px; background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 18px; padding: 14px; }
+.livro__capa { width: 76px; height: 112px; border-radius: 8px; object-fit: cover; background: var(--rosa-claro); flex: none; box-shadow: 0 10px 24px -14px rgba(92,64,51,.6); display: grid; place-items: center; font-family: 'Bodoni Moda', serif; font-style: italic; color: var(--rosa-forte); font-size: 28px; }
+.livro__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.livro__titulo { font-family: 'Bodoni Moda', serif; font-size: 17px; line-height: 1.2; }
+.livro__autor { font-size: 12.5px; color: var(--tinta-3); }
+.barra { height: 6px; background: var(--vazio); border-radius: 6px; overflow: hidden; margin-top: auto; }
+.barra i { display: block; height: 100%; background: var(--rosa-forte); border-radius: 6px; }
+.livro__rodape { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--tinta-3); gap: 8px; }
+.livro__ler { display: flex; gap: 6px; margin-top: 6px; }
+.livro__ler input { flex: 1; min-width: 0; padding: 8px 10px; font-size: 16px; border-radius: 10px; border: 1px solid var(--cartao-borda); background: var(--fundo); }
+
+/* devocional */
+.devo { background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 20px; padding: 18px 20px; cursor: pointer; }
+.devo:hover { border-color: var(--rosa); }
+.devo__data { font-size: 12px; color: var(--tinta-3); }
+.devo__ref { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 18px; margin: 2px 0 6px; }
+.devo__texto { color: var(--tinta-2); font-size: 14.5px; white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.devo-capa { position: relative; border-radius: 24px; overflow: hidden; min-height: 210px; margin-bottom: 16px; display: flex; align-items: flex-end; padding: 22px; background: var(--rosa) center 30% / cover no-repeat; }
+.devo-capa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(58,42,35,0) 30%, rgba(58,42,35,.55)); }
+.devo-capa p { position: relative; z-index: 1; margin: 0; color: #FFF8F5; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 22px; line-height: 1.3; max-width: 34ch; text-shadow: 0 1px 10px rgba(0,0,0,.25); }
+
+/* listas */
+.listas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; align-items: start; }
+.lista-c { background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 20px; padding: 16px; }
+.lista-c__cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+.lista-c__nome { font-family: 'Bodoni Moda', serif; font-size: 19px; }
+.lista-c ul { list-style: none; margin: 0; padding: 0; }
+.lista-c li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--linha); font-size: 14px; }
+.lista-c li:last-child { border-bottom: 0; }
+.lista-c li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.lista-c form { display: flex; gap: 6px; margin-top: 8px; }
+.lista-c form input { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--cartao-borda); background: var(--fundo); font-size: 16px; }
+
+/* tarefas */
+.tarefa-nova { display: flex; gap: 8px; margin-bottom: 14px; }
+.tarefa-nova input { flex: 1; min-width: 0; }
+
+/* cofre */
+.cofre-trava { max-width: 400px; margin: 10px auto; text-align: center; display: flex; flex-direction: column; gap: 12px; }
+.cofre-trava .ico { width: 34px; height: 34px; margin: 0 auto; color: var(--rosa-forte); }
+.senha-oculta { font-family: ui-monospace, Menlo, monospace; letter-spacing: .1em; }
+
+/* conectar portais */
+.conectores { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.conector { background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.conector h3 { margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 18px; }
+.conector p { margin: 0; font-size: 13px; color: var(--tinta-2); flex: 1; }
+
+/* modal */
+.modal { position: fixed; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(58, 42, 35, .32); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: surge .35s ease-out both; }
+.modal__caixa { width: 100%; max-width: 500px; max-height: 88dvh; overflow-y: auto; background: var(--cartao); border-radius: 26px; padding: 22px; box-shadow: 0 30px 80px -24px rgba(58, 42, 35, .55); }
+.modal__topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.modal__titulo { margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 22px; }
+.form { display: flex; flex-direction: column; gap: 12px; }
+.form__par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form__acoes { display: flex; gap: 8px; justify-content: space-between; margin-top: 4px; }
+
+.toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 200; background: var(--tinta); color: var(--fundo); padding: 10px 16px; border-radius: 999px; font-size: 13.5px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.4); animation: surge .3s ease-out both; }
+
+.rodape { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--linha); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--tinta-3); flex-wrap: wrap; }
+.rodape .marca__nome { font-size: 20px; color: var(--tinta-2); }
+.verde-detalhe { color: var(--verde); }
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+@media (max-width: 1020px) {
+  .w-4, .w-5, .w-7, .w-8 { grid-column: span 6; }
+  .semana { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  .painel { padding: 14px 16px calc(92px + env(safe-area-inset-bottom)); }
+  .topo { border-bottom: 0; padding-bottom: 4px; }
+  .nav { display: none; }
+  .topo__acoes .btn--sair { display: none; }
+  .grade { gap: 14px; }
+  .w-4, .w-5, .w-6, .w-7, .w-8, .w-12 { grid-column: span 12; }
+  .dia { padding: 18px 0 16px; }
+  .resumo { width: 100%; }
+  .resumo div { flex: 1; min-width: 0; padding: 10px 12px; }
+  .blocos { grid-template-columns: 1fr 1fr; }
+  .blocos .bloco:last-child:nth-child(odd) { grid-column: span 2; }
+  .semana { grid-template-columns: 1fr; }
+  .semana__dia { min-height: 0; }
+  .form__par { grid-template-columns: 1fr; }
+  .login { grid-template-columns: 1fr; grid-template-rows: 40vh auto; }
+  .login__lado { padding: 18px 22px 30px; border-radius: 26px 26px 0 0; margin-top: -26px; position: relative; z-index: 2; }
+  .marca--grande .marca__nome { font-size: 52px; }
+  .modal { padding: 0; align-items: flex-end; }
+  .modal__caixa { max-width: none; border-radius: 26px 26px 0 0; max-height: 92dvh; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+  .abas {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 100;
+    background: color-mix(in srgb, var(--cartao) 88%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid var(--cartao-borda); border-radius: 22px; padding: 6px; box-shadow: var(--sombra);
+  }
+  .abas a { display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; font-size: 10px; color: var(--tinta-3); padding: 6px 2px; border-radius: 14px; }
+  .abas a .ico { width: 20px; height: 20px; }
+  .abas a.ativo { color: var(--tinta); background: var(--rosa-claro); }
+  .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- avatar ---------- */
+.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; background: var(--rosa); border: 2px solid var(--cartao); box-shadow: 0 0 0 1.5px var(--rosa-forte); display: grid; place-items: center; font-family: 'Bodoni Moda', serif; font-style: italic; color: #fff; font-size: 18px; }
+.avatar--grande { width: 92px; height: 92px; font-size: 40px; margin: 0 auto 4px; }
+.topo__marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+
+/* =========================================================
+   NÓS · "O Diário de Nós" (estilo jornal antigo, só nesta aba)
+   pergaminho · tinta · um único acento laranja
+   ========================================================= */
+.nos {
+  --perg: #E2DEDB; --osso: #CDC6BE; --tinta-n: #1D1D1B; --carvao: #69645F; --brasa: #C03F13;
+  --f-texto: 'Source Serif 4', Georgia, serif;
+  --f-display: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --f-meio: 'Playfair Display', Georgia, serif;
+  background: var(--perg); color: var(--tinta-n);
+  font-family: var(--f-texto); font-weight: 300; font-size: 17px; line-height: 1.27; letter-spacing: -.01em;
+  margin: 18px -28px 0; padding: 0 28px 40px;
+  border-radius: 11.52px;
+}
+.nos h2, .nos h3 { font-weight: 500; margin: 0; }
+.nos b { font-weight: 600; }
+.nos-barra { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--tinta-n); font-size: 15px; }
+.nos-barra span:nth-child(2) { text-align: center; }
+.nos-barra span:last-child { text-align: right; text-transform: capitalize; }
+.nos-faixa {
+  background: var(--tinta-n); color: var(--perg); margin: 18px -28px 0; overflow: hidden;
+  display: flex; justify-content: center; align-items: center; padding: 2vw 0 0;
+}
+.nos-faixa span {
+  font-family: var(--f-display); font-weight: 900; font-size: clamp(140px, 34vw, 440px);
+  line-height: .73; letter-spacing: -.07em; display: block; transform: translateY(6%);
+  animation: nos-sobe .9s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes nos-sobe { from { transform: translateY(40%); opacity: 0; } }
+.nos-linha-fina { border-bottom: 1px solid var(--tinta-n); padding: 10px 0; margin: 0 0 28px; font-size: 14px; color: var(--carvao); text-align: center; font-style: italic; }
+
+.nos-foto { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.nos-foto img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; background: var(--osso); flex: 1; min-height: 0; filter: saturate(.92) contrast(1.02); }
+.nos-foto img.flor { filter: saturate(.85); }
+.nos-foto figcaption { font-size: 13.5px; color: var(--carvao); line-height: 1.2; }
+.nos-foto { aspect-ratio: auto !important; }
+.nos-foto img { aspect-ratio: var(--ar, 3/4); }
+
+.nos-tres { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 28px; align-items: start; margin-bottom: 43px; }
+.nos-tres .nos-foto:last-child img { --ar: 4/3; }
+.nos-manchete { text-align: center; padding-top: 8px; }
+.nos-manchete h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, 6vw, 86px); line-height: .82; letter-spacing: -.05em; margin: 14px 0 18px; }
+.nos-manchete p { text-align: left; }
+.nos-byline { font-size: 14px; color: var(--carvao); font-style: italic; text-align: center !important; }
+.nos-selo { display: inline-block; background: var(--brasa); color: var(--perg); font-size: 12px; padding: 3px 8px; border-radius: 2.88px; letter-spacing: .04em; }
+
+.nos-colunas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 1px solid var(--tinta-n); padding-top: 22px; margin-bottom: 43px; }
+.nos-colunas > * + * { border-left: 1px solid color-mix(in srgb, var(--tinta-n) 25%, transparent); padding-left: 28px; }
+.nos-materia h3, .nos-classificados h3 { font-family: var(--f-meio); font-weight: 500; font-size: 28px; line-height: .98; letter-spacing: -.03em; margin-bottom: 12px; }
+.nos-materia p { margin: 0 0 10px; }
+.nos-materia + .nos-materia { margin-top: 26px; }
+.nos-capitular { float: left; font-family: var(--f-display); font-weight: 900; font-size: 92px; line-height: .78; margin: 4px 10px 0 0; letter-spacing: -.04em; }
+
+.nos-numeros { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--tinta-n); color: var(--perg); margin: 0 -28px 43px; }
+.nos-numeros div { padding: 22px 20px; border-left: 1px solid color-mix(in srgb, var(--perg) 22%, transparent); }
+.nos-numeros div:first-child { border-left: 0; }
+.nos-numeros b { display: block; font-family: var(--f-display); font-weight: 800; font-size: clamp(40px, 5vw, 72px); line-height: .85; letter-spacing: -.05em; }
+.nos-numeros span { font-size: 14px; opacity: .85; }
+
+.nos-dois { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; margin-bottom: 43px; align-items: start; }
+
+.nos-citacao { margin: 0 0 43px; padding: 34px 0; border-top: 1px solid var(--tinta-n); border-bottom: 1px solid var(--tinta-n); font-family: var(--f-display); font-weight: 500; font-style: italic; font-size: clamp(30px, 4.4vw, 58px); line-height: .98; letter-spacing: -.035em; text-align: center; }
+.nos-citacao cite { display: block; font-family: var(--f-texto); font-style: italic; font-weight: 300; font-size: 15px; color: var(--carvao); margin-top: 16px; letter-spacing: 0; }
+
+.nos-galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 43px; align-items: start; }
+
+.nos-classificados p { font-size: 15.5px; border-bottom: 1px dashed color-mix(in srgb, var(--tinta-n) 35%, transparent); padding-bottom: 10px; margin: 0 0 10px; }
+.nos-classificados b { font-family: var(--f-meio); letter-spacing: .04em; }
+.nos-fe { position: relative; }
+.nos-estrela { color: var(--brasa); font-size: 34px; line-height: 1; display: block; margin-bottom: 6px; }
+
+.nos-rodape { display: flex; align-items: center; gap: 24px; border-top: 1px solid var(--tinta-n); padding-top: 22px; }
+.nos-rodape p { margin: 0; color: var(--carvao); font-size: 15px; max-width: 52ch; }
+.nos-selo-postal {
+  flex: none; background: var(--perg); border-radius: 11.52px; padding: 14px 16px; font-size: 13px; line-height: 1.5;
+  outline: 2px dashed var(--tinta-n); outline-offset: -7px; box-shadow: rgba(29, 29, 27, .2) -4px 4px 6px 0;
+  transform: rotate(-3deg);
+}
+.nos-selo-postal small { font-size: 10px; letter-spacing: .14em; color: var(--carvao); margin-right: 6px; }
+.nos-sol { display: block; color: var(--brasa); font-size: 36px; line-height: 1; margin-bottom: 4px; }
+
+@media (max-width: 1020px) {
+  .nos-tres { grid-template-columns: 1fr 1fr; }
+  .nos-manchete { grid-column: span 2; order: -1; }
+  .nos-colunas { grid-template-columns: 1fr 1fr; }
+  .nos-colunas > :nth-child(3) { grid-column: span 2; border-left: 0; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--tinta-n) 25%, transparent); padding-top: 22px; }
+  .nos-numeros { grid-template-columns: 1fr 1fr; }
+  .nos-numeros div:nth-child(3) { border-left: 0; }
+  .nos-numeros div:nth-child(n+3) { border-top: 1px solid color-mix(in srgb, var(--perg) 22%, transparent); }
+}
+@media (max-width: 760px) {
+  .nos { margin: 10px -16px 0; padding: 0 16px 30px; font-size: 16.5px; border-radius: 0; }
+  .nos-barra { font-size: 12.5px; flex-wrap: wrap; justify-content: center; text-align: center; }
+  .nos-barra span:first-child, .nos-barra span:last-child { display: none; }
+  .nos-faixa { margin: 12px -16px 0; }
+  .nos-tres, .nos-dois, .nos-colunas, .nos-galeria { grid-template-columns: 1fr; gap: 22px; }
+  .nos-manchete { grid-column: auto; }
+  .nos-colunas > * + *, .nos-colunas > :nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--tinta-n) 25%, transparent); padding-top: 22px; grid-column: auto; }
+  .nos-numeros { margin: 0 -16px 34px; }
+  .nos-numeros div { padding: 16px; }
+  .nos-galeria { grid-template-columns: 1fr 1fr; }
+  .nos-galeria .nos-foto:first-child { grid-column: span 2; }
+  .nos-rodape { flex-direction: column; align-items: flex-start; }
+  .nos-materia h3, .nos-classificados h3 { font-size: 25px; }
+}
+
+/* =========================================================
+   SELOS · figurinhas em moldura de selo postal
+   ========================================================= */
+.selos { display: flex; gap: 14px; overflow-x: auto; padding: 6px 4px 18px; margin: -4px -4px 4px; scrollbar-width: none; }
+.selos::-webkit-scrollbar { display: none; }
+.selo { flex: none; text-decoration: none; color: var(--tinta); transform: rotate(var(--gira, 0deg)); transition: transform .3s cubic-bezier(.2, .8, .2, 1); perspective: 600px; }
+.selo:hover { transform: rotate(0deg) translateY(-3px) scale(1.04); }
+.selo__papel {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 92px; padding: 9px 9px 7px; background: #FFFCFA;
+  /* borda serrilhada de selo */
+  -webkit-mask: radial-gradient(circle 4px at 4px 4px, #0000 98%, #000) -4px -4px / 9px 9px;
+  mask: radial-gradient(circle 4px at 4px 4px, #0000 98%, #000) -4px -4px / 9px 9px;
+  filter: drop-shadow(0 6px 10px rgba(92, 64, 51, .18));
+  transform-origin: 50% 0; transition: transform .5s cubic-bezier(.3, .7, .2, 1), opacity .5s;
+}
+.selo__arte { position: relative; width: 74px; height: 74px; border-radius: 4px; background: var(--rosa-claro); display: grid; place-items: center; overflow: hidden; outline: 1px solid color-mix(in srgb, var(--rosa-forte) 40%, transparent); outline-offset: -4px; }
+.selo__arte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 4px; z-index: 1; }
+.selo__arte img + .selo__reserva { display: none; }
+.selo__reserva svg { width: 40px; height: 40px; fill: var(--rosa-forte); }
+.selo__valor { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 13px; color: var(--tinta-2); }
+[data-theme="noite"] .selo__papel { background: #F7ECE8; }
+[data-theme="noite"] .selo__valor { color: #5C4033; }
+/* efeito de "abrir o selo": descola e vira antes de trocar de página */
+.selo.abrindo .selo__papel { transform: rotateX(-70deg) translateY(-14px) scale(1.08); opacity: 0; }
+.selo--mini .selo__papel { width: 64px; padding: 6px 6px 5px; }
+.selo--mini .selo__arte { width: 50px; height: 50px; }
+.selo--mini .selo__reserva svg { width: 28px; height: 28px; }
+.selo--mini .selo__valor { font-size: 11px; }
+
+/* =========================================================
+   GÊNIO DA LÂMPADA · noite italiana (toalha xadrez, vela, espaguete)
+   ========================================================= */
+.genio {
+  --vermelho: #B4473F; --creme: #FBF4EC; --noite: #3A2A23;
+  position: relative; overflow: hidden; isolation: isolate;
+  margin: 14px -28px 0; padding: 18px 28px 44px; border-radius: 24px;
+  background: var(--creme); color: #3A2A23;
+}
+[data-theme="noite"] .genio { --creme: #2A211E; color: var(--tinta); }
+.genio-toalha {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 120px; z-index: -1; opacity: .9;
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--vermelho) 55%, transparent) 0 22px, transparent 22px 44px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--vermelho) 55%, transparent) 0 22px, transparent 22px 44px),
+    #FFF7F2;
+  -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%);
+}
+.genio-ceu { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.genio-flut { position: absolute; width: 22px; height: 22px; opacity: .18; transform: rotate(var(--r)); animation: genio-flutua 7s ease-in-out infinite; animation-delay: calc(var(--d) * -1); }
+.genio-flut svg { width: 100%; height: 100%; fill: var(--vermelho); }
+.genio-flut--coracao svg { fill: var(--rosa-forte); }
+@keyframes genio-flutua { 50% { transform: rotate(var(--r)) translateY(-10px); } }
+.genio-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.genio-noite { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 14px; color: var(--vermelho); }
+.genio-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: end; margin-bottom: 26px; }
+.genio-lampada svg { width: 74px; height: 46px; fill: #C9A15E; filter: drop-shadow(0 0 14px rgba(255, 200, 120, .65)); animation: genio-brilho 3s ease-in-out infinite; }
+@keyframes genio-brilho { 50% { filter: drop-shadow(0 0 26px rgba(255, 200, 120, .95)); } }
+.genio-texto h1 { font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(40px, 6.5vw, 72px); line-height: .95; letter-spacing: -.03em; margin: 6px 0 12px; }
+.genio-texto h1 em { color: var(--vermelho); }
+.genio-texto p { font-size: 16px; max-width: 44ch; color: inherit; opacity: .85; margin: 0 0 16px; }
+.genio-acoes { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.genio-placar { display: flex; gap: 16px; margin-top: 16px; font-size: 13.5px; opacity: .8; flex-wrap: wrap; }
+.genio-placar b { font-family: 'Bodoni Moda', serif; font-size: 22px; margin-right: 4px; }
+.genio-imagem { position: relative; margin: 0; min-height: 260px; display: flex; justify-content: center; align-items: flex-end; }
+.genio-imagem img { width: 100%; max-width: 340px; max-height: 420px; object-fit: contain; object-position: bottom; mix-blend-mode: multiply; position: relative; z-index: 1; }
+[data-theme="noite"] .genio-imagem img { mix-blend-mode: normal; border-radius: 18px; }
+.genio-prato { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); width: 130px; z-index: 2; }
+.genio-prato svg { width: 100%; fill: #fff; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .15)); }
+.genio-prato .claro { fill: #F6E9DD; }
+.genio-prato .massa { fill: none; stroke: #E8B95A; stroke-width: 2.2; stroke-linecap: round; }
+.genio-prato .almondega { fill: #8A4B33; }
+.genio-vela { position: absolute; bottom: 0; width: 20px; z-index: 2; }
+.genio-vela--1 { left: 8%; } .genio-vela--2 { right: 8%; }
+.genio-vela svg { width: 100%; fill: #FFF6E8; }
+.genio-vela .chama { fill: #F3B54A; transform-origin: 50% 100%; animation: chama 1.6s ease-in-out infinite; filter: drop-shadow(0 0 6px #F3B54A); }
+@keyframes chama { 50% { transform: scale(.85, 1.1) rotate(3deg); } }
+.genio-lista { display: flex; flex-direction: column; gap: 10px; position: relative; }
+.desejo { display: flex; gap: 14px; align-items: flex-start; background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 20px; padding: 16px; cursor: pointer; box-shadow: var(--sombra); }
+.desejo:hover { border-color: var(--rosa-forte); }
+.desejo--ok { opacity: .75; }
+.desejo__pata svg { width: 26px; height: 26px; fill: var(--vermelho); flex: none; }
+.desejo--ok .desejo__pata svg { fill: var(--rosa-forte); }
+.desejo__info { flex: 1; min-width: 0; }
+.desejo__titulo { font-family: 'Bodoni Moda', serif; font-size: 18px; line-height: 1.25; }
+.desejo--ok .desejo__titulo { text-decoration: line-through; text-decoration-color: var(--rosa-forte); }
+.desejo__det { font-size: 14px; color: var(--tinta-2); margin: 3px 0 6px; white-space: pre-wrap; }
+.desejo__acoes { display: flex; flex-direction: column; gap: 6px; align-items: stretch; flex: none; }
+.genio-vazio { text-align: center; padding: 34px 20px; border: 1.5px dashed color-mix(in srgb, var(--vermelho) 45%, transparent); border-radius: 22px; color: var(--tinta-2); background: color-mix(in srgb, var(--cartao) 75%, transparent); }
+.genio-vazio svg { width: 64px; height: 40px; fill: #C9A15E; display: block; margin: 0 auto 8px; }
+.genio-vazio b { display: block; font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: 21px; color: var(--tinta); margin-bottom: 4px; }
+@media (max-width: 760px) {
+  .genio { margin: 10px -16px 0; padding: 14px 16px 40px; border-radius: 0; }
+  .genio-hero { grid-template-columns: 1fr; }
+  .genio-imagem { min-height: 220px; order: -1; }
+  .genio-imagem img { max-height: 300px; }
+  .desejo { flex-wrap: wrap; }
+  .desejo__acoes { flex-direction: row; width: 100%; padding-left: 40px; }
+}
+
+/* ---------- selo "Me & You" na divisa do login ---------- */
+.login { position: relative; }
+.login__selo {
+  position: absolute; z-index: 5; left: calc(100% * 1.2 / 2.2); bottom: 34px;
+  transform: translateX(-50%) rotate(-4deg);
+  border: 0; padding: 0; background: none; cursor: pointer;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.login__selo-papel {
+  display: block; width: 132px; aspect-ratio: 735 / 894; overflow: hidden;
+  filter: drop-shadow(0 12px 18px rgba(58, 42, 35, .35));
+}
+/* recorta a margem preta da foto do selo, mantendo o serrilhado branco */
+.login__selo-papel img { width: 100%; height: 100%; object-fit: cover; display: block; clip-path: inset(2.6% 3.2% 2.4% 3.2%); transform: scale(1.06); }
+.login__selo:hover, .login__selo:focus-visible, .login__selo.ativo { transform: translateX(-50%) rotate(0deg) scale(1.06); outline: none; }
+
+.login__seta { position: absolute; top: -58px; display: flex; flex-direction: column; align-items: center; opacity: 0; transform: translateY(8px) scale(.9); transition: opacity .35s, transform .35s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.login__seta svg { width: 70px; height: 54px; fill: none; stroke: var(--marrom); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 160; stroke-dashoffset: 160; transition: stroke-dashoffset .7s ease .1s; }
+.login__seta b { font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 500; font-size: 22px; color: var(--marrom); order: -1; white-space: nowrap; }
+.login__seta--me { left: -50px; }
+.login__seta--you { right: -62px; }
+[data-theme="noite"] .login__seta svg { stroke: var(--rosa); }
+[data-theme="noite"] .login__seta b { color: var(--rosa); }
+.login__selo:hover .login__seta, .login__selo:focus-visible .login__seta, .login__selo.ativo .login__seta { opacity: 1; transform: none; }
+.login__selo:hover .login__seta svg, .login__selo:focus-visible .login__seta svg, .login__selo.ativo .login__seta svg { stroke-dashoffset: 0; }
+
+@media (max-width: 760px) {
+  .login__selo { left: 50%; bottom: auto; top: calc(40vh - 26px); transform: translate(-50%, -62%) rotate(-4deg); }
+  .login__selo:hover, .login__selo:focus-visible, .login__selo.ativo { transform: translate(-50%, -62%) rotate(0deg) scale(1.06); }
+  .login__selo-papel { width: 104px; }
+  .login__lado { padding-top: 70px; }
+  .login__seta { top: -54px; }
+}
+
+/* ---------- fileira de selos na divisa (substitui o posicionamento único) ---------- */
+.login__selos {
+  position: absolute; z-index: 5; left: calc(100% * 1.2 / 2.2); bottom: 30px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+}
+.login__selos .login__selo { position: relative; left: auto; bottom: auto; transform: rotate(-4deg); }
+.login__selos .login__selo:hover, .login__selos .login__selo:focus-visible, .login__selos .login__selo.ativo { transform: rotate(0deg) scale(1.06); }
+.login__selo--extra { display: block; margin-bottom: -16px; transform: rotate(5deg) !important; cursor: default; }
+.login__selo-papel--bela { width: 118px; aspect-ratio: 668 / 834; }
+.login__selo-papel--bela img { clip-path: inset(1.4% 1.6% 1.4% 1.6%); transform: scale(1.03); }
+/* flechas nas laterais do selo de baixo */
+.login__seta { top: 18%; }
+.login__seta--me { left: auto; right: calc(100% + 6px); }
+.login__seta--you { right: auto; left: calc(100% + 6px); }
+.login__seta--me svg { transform: scaleX(-1) rotate(-12deg); }
+.login__seta--you svg { transform: rotate(-12deg); }
+
+@media (max-width: 760px) {
+  .login__selos { left: 50%; bottom: auto; top: calc(40vh - 26px); transform: translate(-50%, -58%); flex-direction: row; align-items: flex-end; }
+  .login__selos .login__selo { transform: rotate(-4deg); }
+  .login__selos .login__selo:hover, .login__selos .login__selo.ativo { transform: rotate(0deg) scale(1.06); }
+  .login__selo--extra { margin: 0 -12px 0 0; }
+  .login__selo-papel--bela { width: 86px; }
+  .login__selo-papel { width: 92px; }
+  .login__seta { top: auto; bottom: calc(100% - 6px); }
+  .login__seta--me { right: auto; left: -40px; }
+  .login__seta--you { left: auto; right: -46px; }
+  .login__lado { padding-top: 96px; }
+}
+.login__selo--topo { transform: rotate(-6deg) !important; margin-bottom: -14px; }
+.login__selo-papel--dumbo { width: 112px; aspect-ratio: 1000 / 1212; }
+.login__selo-papel--dumbo img { clip-path: inset(3.8% 6.2% 3.6% 6.2%); transform: scale(1.12); }
+@media (max-width: 760px) {
+  .login__selo--topo { margin: 0 -12px 0 0; }
+  .login__selo-papel--dumbo { width: 80px; }
+}
+.login__selo--gatos { transform: rotate(4deg) !important; margin-bottom: -14px; }
+.login__selo-papel--gatos { width: 108px; aspect-ratio: 243 / 300; }
+.login__selo-papel--gatos img { clip-path: none; transform: none; }
+/* em telas baixas, os 4 selos ficam menores para caber na divisa */
+@media (min-width: 761px) and (max-height: 820px) {
+  .login__selos { transform: translateX(-50%) scale(.82); transform-origin: 50% 100%; }
+}
+@media (max-width: 760px) {
+  .login__selo--gatos { margin: 0 -12px 0 0; }
+  .login__selo-papel--gatos { width: 72px; }
+  .login__selo-papel--dumbo { width: 72px; }
+  .login__selo-papel--bela { width: 76px; }
+  .login__selo-papel { width: 84px; }
+}
+/* selo: furinhos só na moldura (corrige a máscara anterior) */
+.selo__papel {
+  -webkit-mask: none; mask: none;
+  padding: 5px; gap: 0;
+  background: radial-gradient(circle, transparent 3.2px, #FFFCFA 3.6px) -5px -5px / 10px 10px;
+}
+.selo__miolo { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #FFFCFA; padding: 5px 5px 3px; }
+[data-theme="noite"] .selo__papel { background: radial-gradient(circle, transparent 3.2px, #F7ECE8 3.6px) -5px -5px / 10px 10px; }
+[data-theme="noite"] .selo__miolo { background: #F7ECE8; }
+.selo--mini .selo__papel { padding: 4px; }
+.selo--mini .selo__miolo { padding: 3px 3px 2px; }
+.nos-foto img.vazia { visibility: hidden; }
+.nos-foto:has(img.vazia) { background: var(--osso); }
+.nos-foto img { aspect-ratio: var(--ar, 3/4); }
+
+/* ---------- faixas de imagem nas páginas ---------- */
+.pag-faixa { position: relative; height: 150px; border-radius: 22px; margin-bottom: 18px; background: var(--rosa-claro) center 40% / cover no-repeat; overflow: hidden; display: flex; align-items: flex-end; padding: 16px 20px; }
+.pag-faixa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(58,42,35,0) 40%, rgba(58,42,35,.45)); }
+.pag-faixa span { position: relative; z-index: 1; color: #FFF8F5; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 20px; text-shadow: 0 1px 8px rgba(0,0,0,.25); }
+.pag-faixa--baixa { height: 90px; }
+.pag-faixa--baixa::after { display: none; }
+
+/* ---------- capas dos devocionais ---------- */
+.capas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.capa { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; text-decoration: none; color: #FFF8F5; box-shadow: var(--sombra); isolation: isolate; }
+.capa__img { position: absolute; inset: 0; z-index: -2; background: center / cover no-repeat; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.capa::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(42,28,22,0) 30%, rgba(42,28,22,.78)); }
+.capa:hover .capa__img { transform: scale(1.05); }
+.capa__texto { display: flex; flex-direction: column; gap: 4px; padding: 18px; }
+.capa__ref { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+.capa__titulo { font-family: 'Bodoni Moda', serif; font-size: 24px; line-height: 1.08; letter-spacing: -.01em; }
+.capa__sub { font-size: 13.5px; opacity: .9; line-height: 1.3; }
+.capa__lido { align-self: flex-start; margin-top: 6px; font-size: 11px; padding: 3px 9px; border-radius: 999px; background: rgba(255, 248, 245, .9); color: var(--marrom); }
+.capa__lido--imp { background: rgba(220, 226, 240, .92); color: #4A5A85; }
+.devo__passagem { font-size: 12.5px; color: var(--azul); margin: -2px 0 6px; }
+
+.capas-escolha { display: flex; gap: 8px; flex-wrap: wrap; }
+.capa-op input { position: absolute; opacity: 0; }
+.capa-op span { display: block; width: 52px; height: 68px; border-radius: 10px; background: center / cover; cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .2s; }
+.capa-op input:checked + span { outline-color: var(--rosa-forte); }
+.capa-op input:focus-visible + span { outline-color: var(--azul); }
+
+/* ---------- leitor de devocional ---------- */
+.leitor { max-width: 760px; margin: 14px auto 0; }
+.leitor__capa { position: relative; min-height: 380px; border-radius: 26px; overflow: hidden; background: center 30% / cover no-repeat; display: flex; align-items: flex-end; padding: 26px; isolation: isolate; }
+.leitor__capa::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(42,28,22,.05) 25%, rgba(42,28,22,.8)); }
+.leitor__voltar { position: absolute; top: 16px; left: 16px; }
+.leitor__titulos { color: #FFF8F5; }
+.leitor__ref { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .9; }
+.leitor__titulos h1 { font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(32px, 5.4vw, 52px); line-height: 1.02; letter-spacing: -.02em; margin: 8px 0 8px; }
+.leitor__titulos p { margin: 0; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 18px; opacity: .95; }
+.leitor__autor { font-family: 'Jost', sans-serif !important; font-style: normal !important; font-size: 13px !important; margin-top: 6px !important; }
+.leitor__corpo { padding: 26px 6px 8px; font-size: 17.5px; line-height: 1.7; color: var(--tinta); }
+.leitor__corpo p { margin: 0 0 16px; }
+.leitor__corpo p:first-child { font-family: 'Bodoni Moda', serif; font-style: italic; color: var(--tinta-2); font-size: 18px; }
+.leitor__corpo h3 { font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 24px; letter-spacing: -.01em; margin: 30px 0 10px; color: var(--marrom); }
+[data-theme="noite"] .leitor__corpo h3 { color: var(--rosa); }
+.leitor__corpo ul { margin: 0 0 16px; padding-left: 0; list-style: none; }
+.leitor__corpo li { padding: 8px 0 8px 26px; position: relative; border-bottom: 1px dashed var(--linha); }
+.leitor__corpo li::before { content: "✿"; position: absolute; left: 2px; color: var(--rosa-forte); }
+.leitor__corpo h3:last-of-type + p { background: var(--rosa-claro); border-radius: 18px; padding: 18px 20px; font-family: 'Bodoni Moda', serif; font-style: italic; }
+.leitor__acoes { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 6px 0; }
+@media (max-width: 760px) {
+  .capas { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .capa__titulo { font-size: 18px; }
+  .capa__sub { display: none; }
+  .capa__texto { padding: 12px; }
+  .leitor { margin: 6px -16px 0; }
+  .leitor__capa { border-radius: 0; min-height: 320px; padding: 20px 18px; }
+  .leitor__corpo { padding: 22px 4px 8px; font-size: 17px; }
+  .leitor__acoes .btn { flex: 1 1 100%; }
+  .pag-faixa { height: 120px; }
+}
+.pag-faixa--media { height: 120px; }
+
+/* ---------- capa do login: "Nicolly Kiemy" ---------- */
+.login__foto--capa { background-position: center 45%; }
+.login__foto--capa::after { background: radial-gradient(ellipse at 50% 52%, rgba(255, 250, 225, .18), rgba(0, 0, 0, 0) 60%), linear-gradient(180deg, rgba(58,42,35,0) 60%, rgba(58,42,35,.25)); }
+.login__titulo { position: absolute; z-index: 1; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; padding: 0 24px; pointer-events: none; }
+.login__titulo h1 {
+  margin: 0; font-family: 'Great Vibes', 'Pinyon Script', cursive; font-weight: 400;
+  font-size: clamp(54px, 8.4vw, 118px); line-height: 1.05; color: #F6F0B4;
+  text-shadow: 0 0 18px rgba(255, 246, 200, .55), 0 2px 10px rgba(60, 50, 20, .35);
+  animation: titulo-surge 1.6s cubic-bezier(.2, .8, .2, 1) both;
+}
+.login__titulo p {
+  margin: 10px 0 0; font-family: 'Lucida Console', 'Lucida Sans Typewriter', Monaco, Menlo, monospace;
+  font-size: 13.5px; letter-spacing: .06em; color: #FFFBEA; text-shadow: 0 1px 8px rgba(40, 30, 10, .55);
+  animation: titulo-surge 1.6s .5s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes titulo-surge { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } }
+@media (max-width: 760px) {
+  .login__titulo { top: 44%; }
+  .login__titulo h1 { font-size: 56px; }
+  .login__titulo p { font-size: 12px; }
+}
+
+/* ---------- faculdade: faixas por aba e mural ---------- */
+.pag-faixa--facul { height: 170px; background-position: center 35%; }
+.mural { display: flex; gap: 14px; overflow-x: auto; padding: 8px 4px 18px; margin: 0 -4px 6px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.mural::-webkit-scrollbar { display: none; }
+.mural__foto { flex: none; width: 150px; margin: 0; padding: 8px 8px 10px; background: #FFFCFA; border-radius: 6px; box-shadow: 0 10px 22px -14px rgba(58, 42, 35, .55); transform: rotate(var(--gira)); scroll-snap-align: start; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.mural__foto:hover { transform: rotate(0deg) translateY(-3px) scale(1.03); }
+.mural__foto img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 3px; background: var(--rosa-claro); }
+.mural__foto figcaption { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 12.5px; color: #5C4033; text-align: center; margin-top: 6px; line-height: 1.2; }
+@media (max-width: 760px) { .mural__foto { width: 128px; } .pag-faixa--facul { height: 130px; } }
+/* fundo do login: vale (texto em cima da névoa) */
+.login__foto--capa { background-position: 58% 50%; }
+.login__foto--capa::after { background: radial-gradient(ellipse 70% 38% at 50% 48%, rgba(40, 34, 20, .38), rgba(40, 34, 20, 0) 75%), linear-gradient(180deg, rgba(58,42,35,0) 62%, rgba(58,42,35,.3)); }
+
+/* =========================================================
+   IMAGEM GRANDE NO TOPO DAS PÁGINAS
+   mostra a foto inteira (ou quase) e se dissolve no fundo; some ao rolar
+   ========================================================= */
+.pag-faixa, .pag-faixa--media, .pag-faixa--baixa, .pag-faixa--facul {
+  position: relative; z-index: 0;
+  height: min(74vh, 720px);
+  margin: -20px -28px -150px;
+  border-radius: 0; padding: 0; overflow: visible;
+  display: block;
+  background-color: transparent; background-size: cover; background-position: center 30%; background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0,0,0,.55) 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0,0,0,.55) 68%, transparent 100%);
+  opacity: calc(1 - var(--r, 0) * .85);
+  transform: translateY(calc(var(--r, 0) * 70px)) scale(calc(1 + var(--r, 0) * .05));
+  transform-origin: 50% 0;
+  will-change: opacity, transform;
+}
+.pag-faixa::after { display: none; }
+.pag-faixa span {
+  position: absolute; left: 32px; right: 32px; top: 40%; z-index: 1;
+  font-family: 'Bodoni Moda', serif; font-style: italic; font-size: clamp(26px, 3.4vw, 44px); line-height: 1.1;
+  color: #FFF8F5; text-shadow: 0 2px 18px rgba(40, 26, 20, .55), 0 0 2px rgba(40, 26, 20, .4);
+  max-width: 18ch;
+}
+/* tudo o que vem depois da imagem fica por cima do degradê */
+.pag > :not(.pag-faixa) { position: relative; z-index: 1; }
+.pag { padding-top: 20px; }
+
+/* imagem no meio da página (caderno do devocional): inteira, sem corte */
+.pag-foto { width: 100%; max-height: 420px; border-radius: 22px; background: var(--rosa-claro) center / cover no-repeat; margin-bottom: 18px; }
+
+@media (max-width: 760px) {
+  .pag-faixa, .pag-faixa--media, .pag-faixa--baixa, .pag-faixa--facul { height: 62vh; margin: -14px -16px -120px; }
+  .pag-faixa span { left: 20px; right: 20px; top: 36%; font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pag-faixa { opacity: 1; transform: none; }
+}
+
+/* =========================================================
+   A ERA DA DRA. NICOLLY · revista (moda + direito)
+   ========================================================= */
+.diva-chamada { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: center; text-decoration: none; color: var(--tinta); background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 24px; padding: 18px; margin-bottom: 18px; box-shadow: var(--sombra); transition: transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+.diva-chamada:hover { transform: translateY(-3px); border-color: var(--rosa-forte); }
+.diva-chamada__fotos { position: relative; height: 210px; }
+.diva-chamada__fotos img { position: absolute; width: 46%; height: 88%; object-fit: cover; border-radius: 8px; border: 6px solid #FFFCFA; box-shadow: 0 14px 28px -16px rgba(58,42,35,.6); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.diva-chamada__fotos img:nth-child(1) { left: 0; top: 6%; transform: rotate(-6deg); }
+.diva-chamada__fotos img:nth-child(2) { left: 27%; top: 0; transform: rotate(2deg); z-index: 1; }
+.diva-chamada__fotos img:nth-child(3) { left: 54%; top: 8%; transform: rotate(7deg); }
+.diva-chamada:hover .diva-chamada__fotos img:nth-child(1) { transform: rotate(-10deg) translateX(-8px); }
+.diva-chamada:hover .diva-chamada__fotos img:nth-child(3) { transform: rotate(11deg) translateX(8px); }
+.diva-chamada__texto { display: flex; flex-direction: column; gap: 6px; }
+.diva-chamada__texto small { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--rosa-forte); }
+.diva-chamada__texto b { font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 44px); line-height: 1; letter-spacing: -.02em; }
+.diva-chamada__texto b em { color: var(--rosa-forte); }
+.diva-chamada__texto span { color: var(--tinta-2); font-size: 14.5px; }
+
+.diva { --rosa-diva: #D6457A; --rosa-papel: #FCEFF2; margin: 6px 0 0; color: var(--tinta); }
+.diva h2 { font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(34px, 5.4vw, 64px); line-height: .98; letter-spacing: -.03em; margin: 4px 0 18px; }
+.diva-kicker { display: inline-block; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--rosa-diva); font-weight: 600; }
+.diva-sub { color: var(--tinta-2); margin: -8px 0 20px; }
+.diva img { display: block; width: 100%; height: auto; }
+
+/* revelar ao rolar */
+.revela { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--atraso, 0ms); }
+.revela.visivel { opacity: 1; transform: none; }
+
+/* capa */
+.diva-capa { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; min-height: 78vh; padding: 20px 0 50px; }
+.diva-edicao { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--tinta-3); }
+.diva-capa h1 { font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(54px, 8.6vw, 128px); line-height: .86; letter-spacing: -.045em; margin: 14px 0 18px; }
+.diva-capa h1 em { font-family: 'Great Vibes', cursive; font-weight: 400; color: var(--rosa-diva); letter-spacing: 0; font-size: .92em; }
+.diva-capa p { font-size: 17px; color: var(--tinta-2); max-width: 36ch; }
+.diva-rola { display: inline-block; margin-top: 18px; font-size: 13px; color: var(--rosa-diva); animation: diva-pulo 2s ease-in-out infinite; }
+@keyframes diva-pulo { 50% { transform: translateY(6px); } }
+.diva-capa__foto { margin: 0; border-radius: 6px; overflow: hidden; box-shadow: 0 40px 70px -40px rgba(58,42,35,.7); transform: rotate(1.5deg); }
+.diva-capa__foto.visivel { transform: rotate(1.5deg); }
+
+/* manifesto: colagem fixa à esquerda enquanto o texto rola */
+.diva-manifesto { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: start; background: #111; color: #F4EFEA; margin: 0 -28px; padding: 60px 28px; }
+.diva-manifesto__foto { margin: 0; position: sticky; top: 24px; }
+.diva-manifesto__foto img { border-radius: 4px; filter: grayscale(1) contrast(1.05); }
+.diva-manifesto h2 { color: #fff; }
+.diva-manifesto ol { list-style: none; counter-reset: m; margin: 0; padding: 0; }
+.diva-manifesto li { counter-increment: m; font-family: 'Bodoni Moda', serif; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.18; padding: 26px 0; border-top: 1px solid rgba(255,255,255,.16); }
+.diva-manifesto li::before { content: "§ " counter(m); display: block; font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: .2em; color: var(--rosa-diva); margin-bottom: 8px; }
+.diva-assina { font-family: 'Great Vibes', cursive; font-size: 30px; color: #F6C9D6; margin-top: 18px; }
+
+/* galeria de cartas que viram (imagem inteira, proporção certa) */
+.diva-galeria-sec { padding: 70px 0 30px; }
+.diva-galeria { columns: 3 280px; column-gap: 22px; }
+.diva-carta { display: block; width: 100%; break-inside: avoid; margin: 0 0 26px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1200px; text-align: left; font: inherit; color: inherit; transform: rotate(var(--gira)); }
+.diva-carta.visivel { transform: rotate(var(--gira)); }
+.diva-carta__frente, .diva-carta__verso { display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .7s cubic-bezier(.3,.7,.2,1); background: #FFFCFA; padding: 10px 10px 14px; border-radius: 6px; box-shadow: 0 18px 34px -20px rgba(58,42,35,.55); }
+.diva-carta__frente img { aspect-ratio: var(--ar); object-fit: contain; background: #F3EAE6; border-radius: 3px; }
+.diva-carta__titulo { display: block; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 19px; text-align: center; margin-top: 10px; color: #3A2A23; }
+.diva-carta { position: relative; }
+.diva-carta__verso { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 26px; background: var(--rosa-papel); color: #3A2A23; font-family: 'Bodoni Moda', serif; font-size: 19px; line-height: 1.35; }
+.diva-carta__verso small { font-family: 'Jost', sans-serif; font-size: 12px; color: #9C8A80; }
+.diva-carta__selo { align-self: flex-start; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: .2em; color: #fff; background: var(--rosa-diva); padding: 4px 9px; border-radius: 3px; }
+.diva-carta.virada .diva-carta__frente { transform: rotateY(180deg); }
+.diva-carta.virada .diva-carta__verso { transform: rotateY(360deg); }
+.diva-carta:hover .diva-carta__frente { box-shadow: 0 26px 44px -22px rgba(58,42,35,.65); }
+
+.diva-faixa { margin: 30px -28px; }
+.diva-faixa img { width: 100%; }
+
+/* súmulas */
+.diva-sumulas { padding: 50px 0; }
+.diva-sumulas__grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.diva-sumula { background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 18px; padding: 22px; border-top: 4px solid var(--rosa-diva); }
+.diva-sumula b { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--rosa-diva); }
+.diva-sumula p { font-family: 'Bodoni Moda', serif; font-size: 20px; line-height: 1.3; margin: 10px 0 0; }
+
+/* OAB + manifestações */
+.diva-painel { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; padding: 20px 0 50px; }
+.diva-oab, .diva-metas { background: var(--cartao); border: 1px solid var(--cartao-borda); border-radius: 24px; padding: 26px; box-shadow: var(--sombra); }
+.diva-oab { background: linear-gradient(160deg, var(--rosa-papel), var(--cartao)); text-align: center; }
+.diva-oab__numero { font-family: 'Bodoni Moda', serif; font-size: clamp(80px, 12vw, 150px); line-height: .9; color: var(--rosa-diva); margin-top: 14px; }
+.diva-oab__rot { color: var(--tinta-2); margin: 8px 0 18px; }
+.diva-oab__vazio { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 19px; color: var(--tinta-2); margin: 18px 0; }
+.diva-oab__form { display: flex; gap: 8px; align-items: flex-end; justify-content: center; text-align: left; }
+.diva-metas h3 { font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 28px; margin: 6px 0 10px; }
+.diva-metas__barra { height: 8px; border-radius: 8px; background: var(--vazio); overflow: hidden; margin-bottom: 12px; }
+.diva-metas__barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--rosa-forte), var(--rosa-diva)); border-radius: 8px; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+.diva-metas ul { list-style: none; margin: 0; padding: 0; }
+.diva-metas li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--linha); }
+.diva-metas label { display: flex; gap: 10px; align-items: center; cursor: pointer; font-size: 15.5px; }
+.diva-metas__nova { display: flex; gap: 8px; margin-top: 12px; }
+.diva-metas__nova input { flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--cartao-borda); background: var(--fundo); font-size: 16px; }
+
+/* final: martelo + certidão */
+.diva-final { display: grid; grid-template-columns: .8fr 1.2fr; gap: 34px; align-items: center; padding: 30px 0 50px; }
+.diva-final__foto { margin: 0; border-radius: 6px; overflow: hidden; }
+.diva-certidao { position: relative; background: #FFFDF8; color: #3A2A23; border: 1px solid #E6D9C8; outline: 1px solid #E6D9C8; outline-offset: -10px; padding: 40px 36px; border-radius: 6px; box-shadow: 0 30px 60px -36px rgba(58,42,35,.6); }
+.diva-certidao__brasao { display: block; text-align: center; font-size: 34px; color: var(--rosa-diva); }
+.diva-certidao h2 { text-align: center; font-size: clamp(30px, 4vw, 46px); }
+.diva-certidao p { font-family: 'Bodoni Moda', serif; font-size: 18px; line-height: 1.5; }
+.diva-certidao__assin { display: flex; flex-direction: column; align-items: flex-end; margin-top: 16px; }
+.diva-certidao__assin span:first-child { font-size: 13px; color: #9C8A80; }
+.diva-certidao__vi { font-family: 'Great Vibes', cursive; font-size: 48px; line-height: 1.1; color: var(--rosa-diva); }
+.diva-certidao__assin small { color: #9C8A80; }
+
+.diva-rodape { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; padding: 30px 0 10px; border-top: 1px solid var(--linha); }
+.diva-rodape img { border-radius: 6px; }
+.diva-rodape p { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 20px; color: var(--tinta-2); }
+
+/* pétalas ao manifestar */
+.petala { position: fixed; top: -20px; z-index: 300; width: 14px; height: 18px; border-radius: 70% 0 70% 0; background: linear-gradient(135deg, #F7C9D4, #E58FA8); pointer-events: none; animation: petala-cai var(--dur) linear forwards; }
+@keyframes petala-cai { to { transform: translate(var(--x), 105vh) rotate(540deg); opacity: .2; } }
+
+@media (max-width: 860px) {
+  .diva-capa, .diva-manifesto, .diva-painel, .diva-final, .diva-chamada { grid-template-columns: 1fr; }
+  .diva-capa { min-height: 0; gap: 22px; }
+  .diva-manifesto { margin: 0 -16px; padding: 40px 16px; }
+  .diva-manifesto__foto { position: relative; top: 0; }
+  .diva-sumulas__grade { grid-template-columns: 1fr; }
+  .diva-faixa { margin: 20px -16px; }
+  .diva-rodape { grid-template-columns: 1fr; }
+  .diva-chamada__fotos { height: 180px; }
+}
+@media (prefers-reduced-motion: reduce) { .revela { opacity: 1; transform: none; } }
+
+/* =========================================================
+   IMAGEM GRANDE DO TOPO · v2 (substitui as versões anteriores)
+   foto INTEIRA, centralizada, com ela mesma desfocada nas laterais;
+   dissolve no creme na parte de baixo e ao rolar
+   ========================================================= */
+.pag-faixa {
+  position: relative; z-index: 0;
+  height: auto !important; min-height: 0; padding: 0;
+  margin: -20px -28px -84px;
+  display: flex; justify-content: center; align-items: flex-start;
+  overflow: hidden; border-radius: 0;
+  background: none !important;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0,0,0,.55) 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0,0,0,.55) 82%, transparent 100%);
+  opacity: calc(1 - var(--r, 0) * .85);
+  transform: translateY(calc(var(--r, 0) * 60px));
+}
+.pag-faixa__fundo { position: absolute; inset: -70px; background: var(--rosa-claro) center / cover no-repeat; filter: blur(48px) saturate(1.2); opacity: .55; transform: scale(1.12); }
+.pag-faixa__img { position: relative; display: block; width: auto; height: auto; max-width: 100%; max-height: min(82vh, 780px); box-shadow: 0 30px 70px -40px rgba(58, 42, 35, .55); }
+.pag-faixa__frase { position: absolute; left: 32px; right: 32px; top: 42%; z-index: 1; max-width: 16ch;
+  font-family: 'Bodoni Moda', serif; font-style: italic; font-size: clamp(26px, 3.4vw, 46px); line-height: 1.08;
+  color: #FFF8F5; text-shadow: 0 2px 20px rgba(40, 26, 20, .6), 0 0 2px rgba(40, 26, 20, .45); }
+.pag-faixa--vazia { display: none; }
+.pag-foto { margin: 0 0 18px; position: relative; border-radius: 22px; overflow: hidden; max-height: none; background: none; }
+.pag-foto img { display: block; width: 100%; height: auto; }
+.pag-foto figcaption { position: absolute; left: 22px; bottom: 18px; color: #FFF8F5; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 20px; text-shadow: 0 2px 14px rgba(40,26,20,.55); }
+@media (max-width: 760px) {
+  .pag-faixa { margin: -14px -16px -60px; }
+  .pag-faixa__img { max-height: 72vh; }
+  .pag-faixa__frase { left: 20px; right: 20px; top: 38%; font-size: 28px; }
+}
+
+/* =========================================================
+   REVISTA "A ERA DA DRA. NICOLLY" · v2
+   ========================================================= */
+.diva { --rosa-diva: #C94F79; --rosa-papel: #FCEFF2; --papel: #FFFDF8; max-width: 1180px; margin: 0 auto; }
+.diva section { padding: 84px 0; }
+.diva-foto { margin: 0; position: relative; }
+.diva-foto img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.diva-foto figcaption { margin-top: 10px; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 14.5px; color: var(--tinta-3); }
+.diva-voltar { display: inline-block; margin-bottom: 22px; font-size: 13px; color: var(--tinta-3); text-decoration: none; }
+.diva-voltar:hover { color: var(--rosa-diva); }
+
+/* capa */
+.diva-capa { grid-template-columns: 1.05fr .95fr; gap: 56px; min-height: 84vh; padding: 30px 0 40px; }
+.diva-capa__foto { transform: translateY(var(--py, 0)) rotate(1.2deg); transition: transform .1s linear; }
+.diva-capa__foto.revela { opacity: 0; }
+.diva-capa__foto.visivel { opacity: 1; }
+.diva-capa__foto img { box-shadow: 0 50px 80px -46px rgba(58, 42, 35, .75); border-radius: 3px; }
+
+/* carta do editor */
+.diva-carta-editor { max-width: 680px; margin: 0 auto; padding: 40px 0 90px !important; text-align: left; }
+.diva-carta-editor p { font-family: 'Bodoni Moda', serif; font-size: 21px; line-height: 1.55; margin: 14px 0; }
+.diva-capitular span { float: left; font-size: 92px; line-height: .8; margin: 8px 12px 0 0; color: var(--rosa-diva); }
+.diva-assina-editor { font-family: 'Great Vibes', cursive !important; font-size: 52px !important; color: var(--rosa-diva); margin-top: 22px !important; line-height: 1 !important; }
+.diva-assina-editor small { display: block; font-family: 'Jost', sans-serif; font-size: 13px; color: var(--tinta-3); margin-top: 4px; }
+
+/* manifesto (fundo preto, colagem fixa enquanto o texto rola) */
+.diva-manifesto { margin: 0 calc(50% - 50vw) !important; padding: 100px max(28px, calc(50vw - 590px)) !important; grid-template-columns: .85fr 1.15fr; gap: 64px; }
+.diva-manifesto__foto { position: sticky; top: 28px; }
+.diva-manifesto__foto img { filter: grayscale(1) contrast(1.06); border-radius: 2px; }
+.diva-nota { margin-top: 30px; padding: 20px 22px; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; font-size: 16px; line-height: 1.6; color: #E9E1DB; }
+.diva-nota b { color: #F6C9D6; }
+
+/* a teia de Anacársis */
+.diva-teia__foto { margin: 0 calc(50% - 50vw) 50px; }
+.diva-teia__foto .diva-foto img { border-radius: 0; }
+.diva-teia__texto { max-width: 1080px; margin: 0 auto; }
+.diva-colunas { columns: 3 260px; column-gap: 40px; }
+.diva-colunas p { break-inside: avoid; margin: 0 0 18px; font-size: 17px; line-height: 1.7; color: var(--tinta-2); }
+.diva-destaque { margin: 40px auto 0; max-width: 820px; text-align: center; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.2; color: var(--rosa-diva); border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); padding: 30px 10px; }
+
+/* provas documentais: 2x2, imagem inteira, vira no toque */
+.diva-provas__grade { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; }
+.diva-cartao { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: inherit; perspective: 1400px; }
+.diva-cartao.revela { opacity: 0; transform: translateY(26px) rotate(var(--gira)); }
+.diva-cartao.visivel { opacity: 1; transform: rotate(var(--gira)); }
+.diva-cartao:hover { transform: rotate(0deg) translateY(-4px); }
+.diva-cartao__frente, .diva-cartao__verso { display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .8s cubic-bezier(.3,.7,.2,1); background: var(--papel); padding: 12px 12px 16px; border-radius: 6px; box-shadow: 0 24px 44px -26px rgba(58,42,35,.6); }
+.diva-cartao__frente img { display: block; width: 100%; aspect-ratio: var(--ar); object-fit: contain; background: #F1E8E3; border-radius: 3px; }
+.diva-cartao__titulo { display: block; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 21px; text-align: center; margin-top: 12px; color: #3A2A23; }
+.diva-cartao__dica { display: block; text-align: center; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--rosa-diva); margin-top: 4px; }
+.diva-cartao__verso { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 34px; background: var(--rosa-papel); color: #3A2A23; }
+.diva-cartao__texto { font-family: 'Bodoni Moda', serif; font-size: clamp(19px, 2vw, 25px); line-height: 1.35; }
+.diva-cartao__verso small { font-size: 12px; color: #9C8A80; }
+.diva-cartao__selo { align-self: flex-start; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #fff; background: var(--rosa-diva); padding: 5px 10px; border-radius: 3px; }
+.diva-cartao.virada .diva-cartao__frente { transform: rotateY(180deg); }
+.diva-cartao.virada .diva-cartao__verso { transform: rotateY(360deg); }
+
+/* orquídea */
+.diva-orquidea { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; }
+.diva-orquidea__texto p { font-family: 'Bodoni Moda', serif; font-size: 20px; line-height: 1.55; margin: 0 0 16px; }
+
+/* petição (sustentação oral) */
+.diva-sustentacao { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+.diva-sustentacao__foto { position: sticky; top: 28px; }
+.diva-peticao { position: relative; background: var(--papel); color: #3A2A23; padding: 48px 48px 44px 64px; border-radius: 4px; box-shadow: 0 34px 70px -40px rgba(58,42,35,.6);
+  background-image: linear-gradient(90deg, transparent 40px, rgba(201,79,121,.35) 40px, rgba(201,79,121,.35) 41px, transparent 41px), repeating-linear-gradient(180deg, transparent 0 33px, rgba(106,125,174,.12) 33px 34px); }
+.diva-peticao h2 { font-size: clamp(30px, 3.6vw, 44px) !important; margin-bottom: 20px !important; }
+.diva-peticao p, .diva-peticao li { font-family: 'Bodoni Moda', serif; font-size: 19px; line-height: 1.6; margin: 0 0 12px; }
+.diva-peticao h4 { font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--rosa-diva); margin: 22px 0 6px; }
+.diva-peticao ol { margin: 0 0 14px; padding-left: 22px; }
+.diva-peticao__assin { margin-top: 26px !important; text-align: right; }
+.diva-peticao__assin span { display: block; font-family: 'Great Vibes', cursive; font-size: 56px; line-height: 1.1; color: var(--rosa-diva); }
+.diva-peticao__assin small { display: block; font-family: 'Jost', sans-serif; font-size: 13px; color: #9C8A80; }
+
+.diva-metas__nota { margin: 14px 0 0; font-size: 13.5px; color: var(--tinta-3); font-style: italic; }
+.diva-oab { background-size: cover; background-position: center; }
+.diva-final { gap: 56px; }
+.diva-rodape { grid-template-columns: 180px 1fr; }
+.diva-rodape p { display: flex; flex-direction: column; gap: 10px; }
+.diva-rodape a { font-family: 'Jost', sans-serif; font-style: normal; font-size: 14px; color: var(--rosa-diva); text-decoration: none; }
+
+@media (max-width: 860px) {
+  .diva section { padding: 56px 0; }
+  .diva-capa { grid-template-columns: 1fr; gap: 28px; min-height: 0; }
+  .diva-capa__foto { transform: none; }
+  .diva-carta-editor p { font-size: 18.5px; }
+  .diva-manifesto { grid-template-columns: 1fr; gap: 30px; padding: 60px 16px !important; }
+  .diva-manifesto__foto, .diva-sustentacao__foto { position: relative; top: 0; }
+  .diva-provas__grade { grid-template-columns: 1fr; gap: 26px; }
+  .diva-orquidea, .diva-sustentacao { grid-template-columns: 1fr; gap: 28px; }
+  .diva-peticao { padding: 34px 22px 30px 44px; background-image: linear-gradient(90deg, transparent 28px, rgba(201,79,121,.35) 28px, rgba(201,79,121,.35) 29px, transparent 29px), repeating-linear-gradient(180deg, transparent 0 33px, rgba(106,125,174,.12) 33px 34px); }
+  .diva-peticao p, .diva-peticao li { font-size: 17.5px; }
+  .diva-rodape { grid-template-columns: 1fr; }
+}
+.diva-voltar { display: table; }
+html, body { overflow-x: clip; }
+@media (max-width: 760px) { .pag-faixa { margin-bottom: -22px; } }
+
+/* =========================================================
+   IMAGEM DO TOPO · v3 (substitui todas as anteriores)
+   panorama: largura toda + degradê · retrato: composição de revista
+   ========================================================= */
+.pag-faixa__fundo { display: none !important; }
+.pag-faixa__frase { display: none !important; }
+.pag-faixa {
+  position: relative; z-index: 0; overflow: visible !important;
+  height: auto !important; padding: 0 !important; border-radius: 0 !important;
+  background: none !important; display: block !important;
+  opacity: calc(1 - var(--r, 0) * .8);
+  transform: translateY(calc(var(--r, 0) * 40px));
+}
+.pag-faixa__img { display: block; height: auto; }
+.pag-frase {
+  position: relative; z-index: 1; margin: 0 0 10px;
+  font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 400;
+  font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; letter-spacing: -.01em; color: var(--marrom);
+  max-width: 22ch;
+}
+[data-theme="noite"] .pag-frase { color: var(--rosa); }
+
+/* deitada: largura toda, dissolve no fundo */
+.pag-faixa--panorama { margin: -20px -28px -40px !important;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0,0,0,.5) 84%, transparent 100%) !important;
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, rgba(0,0,0,.5) 84%, transparent 100%) !important; }
+.pag-faixa--panorama .pag-faixa__img { width: 100%; max-width: none; max-height: none; box-shadow: none; }
+
+/* em pé: revista, foto à direita, frase + título à esquerda */
+@media (min-width: 861px) {
+  .pag:has(> .pag-faixa--retrato) { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); column-gap: clamp(32px, 5vw, 80px); align-items: end; }
+  .pag:has(> .pag-faixa--retrato) > * { grid-column: 1 / -1; }
+  .pag > .pag-faixa--retrato { grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: start; margin: 8px 18px 46px 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  .pag > .pag-faixa--retrato + .pag-frase { grid-column: 1; grid-row: 1; align-self: end; margin-bottom: 18px; }
+  .pag:has(> .pag-faixa--retrato) > .pag__topo { grid-column: 1; grid-row: 2; align-self: start; margin-bottom: 46px; }
+  .pag:has(> .pag-faixa--retrato) > .pag__topo .pag__titulo { font-size: clamp(44px, 5.6vw, 76px); }
+  .pag-faixa--retrato .pag-faixa__img { width: auto; max-width: 100%; max-height: min(66vh, 620px); border-radius: 3px; box-shadow: 0 34px 60px -34px rgba(58, 42, 35, .6); position: relative; z-index: 1; }
+  /* moldura deslocada atrás da foto, como em revista */
+  .pag-faixa--retrato::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid color-mix(in srgb, var(--rosa-forte) 60%, transparent); border-radius: 3px; z-index: 0; }
+}
+/* pages sem :has (navegadores antigos) continuam bonitas: foto centralizada */
+.pag-faixa--retrato { text-align: center; }
+.pag-faixa--retrato .pag-faixa__img { display: inline-block; }
+
+@media (max-width: 860px) {
+  .pag-faixa--panorama { margin: -14px -16px -16px !important; }
+  .pag-faixa--retrato { margin: -14px -16px 14px !important; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%) !important; mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%) !important; }
+  .pag-faixa--retrato .pag-faixa__img { width: 100%; max-height: 74vh; object-fit: cover; object-position: center 30%; border-radius: 0; box-shadow: none; }
+  .pag-frase { font-size: 26px; margin: -34px 0 8px; }
+}
+@media (min-width: 861px) {
+  /* só o cabeçalho logo depois da imagem vai para a coluna da esquerda */
+  .pag:has(> .pag-faixa--retrato) > .pag__topo { grid-column: 1 / -1; grid-row: auto; align-self: auto; margin-bottom: 12px; }
+  .pag:has(> .pag-faixa--retrato) > .pag__topo .pag__titulo { font-size: clamp(30px, 5vw, 44px); }
+  .pag > .pag-faixa--retrato + .pag-frase + .pag__topo,
+  .pag > .pag-faixa--retrato + .pag__topo { grid-column: 1 !important; grid-row: 2 !important; align-self: start !important; margin-bottom: 46px !important; }
+  .pag > .pag-faixa--retrato + .pag-frase + .pag__topo .pag__titulo,
+  .pag > .pag-faixa--retrato + .pag__topo .pag__titulo { font-size: clamp(44px, 5.6vw, 76px); }
+}
+
+/* cartão da Unisul (Conectar portais) */
+.conector--unisul { margin-bottom: 14px; background: linear-gradient(160deg, var(--rosa-claro), var(--cartao)); border-color: var(--rosa); }
+.conector--unisul h3 { font-size: 24px; }
+.unisul-passos { margin: 4px 0 6px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--tinta-2); }
+.unisul-links { display: flex; gap: 8px; flex-wrap: wrap; }
