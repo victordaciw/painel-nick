@@ -46,11 +46,11 @@ Legenda: ✅ feito · ⚠️ feito em parte · ⏳ depende de você · ❌ não 
 | 28 | Seção Nós com textos da conversa, humor inteligente | ✅ |
 | 29 | Estilo de jornal (Miranda) só na aba Nós | ✅ |
 | 30 | Fotos de vocês na Nós, mescladas com as do Pinterest | ✅ recuperadas do histórico da conversa e colocadas na página Nós |
-| 31 | Símbolo de perfil dela (Dama) | ✅ na versão do Mac; no site público aparece o “N” dourado (arte de personagem não vai para site público) |
-| 32 | Gênio da Lâmpada: pedidos ao Vi, decorado com Dama e o Vagabundo | ✅ página; a imagem da Dama e o Vagabundo fica na versão do Mac, o site público usa a decoração própria |
+| 31 | Símbolo de perfil dela (Dama) | ✅ no site publicado (topo e login) |
+| 32 | Gênio da Lâmpada: pedidos ao Vi, decorado com Dama e o Vagabundo | ✅ no site publicado, com a imagem da Dama e o Vagabundo |
 | 33 | Pedidos do Gênio ligados ao seu e-mail | ✅ abre o e-mail dela já endereçado ao seu e-mail; ⏳ envio sem abrir o e-mail precisa de servidor |
 | 34 | Figurinhas como selos (abrir selo ao trocar de página, botões) | ❌ o arquivo das figurinhas chegou 100% transparente (vazio), não há o que recortar |
-| 35 | Selo "Me & You" entre as imagens do login + fileira (Bela e a Fera, Dumbo, Aristogatas) | ✅ na versão do Mac, recortados sem a margem preta; não vão para o site público |
+| 35 | Selo "Me & You" entre as imagens do login + fileira (Bela e a Fera, Dumbo, Aristogatas) | ✅ no site publicado, os selos que você mandou, recortados sem a margem preta |
 | 36 | Imagem de Jesus com as ovelhas no Devocional | ✅ |
 | 37 | Devocional com livro, capítulo, versículo e importação | ✅ |
 | 38 | 4 devocionais prontos com capa (estilo Augustus Nicodemus / Telmo Martinello) | ✅ textos e as 4 capas (sol, Jesus no quarto, cordeiro, leão) |
@@ -76,8 +76,8 @@ Legenda: ✅ feito · ⚠️ feito em parte · ⏳ depende de você · ❌ não 
 | "let's get this degree" | aba Trabalhos e Provas documentais | notebook + aflição de entrega |
 | "beauty and brains" (livros) | aba Documentos e Provas | pilha de livros = doutrina |
 | "academic diva era" | aba Conectar portais e Provas | computadores = portais |
-| "sou blindada por Deus" | Provas + Certidão de Blindagem | fé + humor |
-| martelo | aba Aulas e Certidão | o martelo assina a certidão |
+| "sou blindada por Deus" | Certidão de Blindagem | fé + humor |
+| martelo | aba Aulas | o martelo abre as aulas |
 | orquídeas (pôster, sem o anúncio) | "Orquídea não tem pressa" | paciência dos 5 anos de curso |
 | orquídea suave | fundo da contagem da OAB | delicadeza |
 | flatlay Vogue | rodapé da revista | fecha a revista |
@@ -90,6 +90,7 @@ Legenda: ✅ feito · ⚠️ feito em parte · ⏳ depende de você · ❌ não 
 | lírios na luz | caderno do Devocional | — |
 | lanternas | Mais | — |
 | tulipas | Ajustes | — |
-| "N" dourado | ícone do app e perfil | — |
+| "N" dourado | ícone do app | — |
+| Dama | perfil dela (topo e login) | — |
 | peônias, vitral, cervo, abraço | capas atuais dos devocionais | até chegarem as capas novas |
 | lírio rosa | opção de capa na importação | — |

@@ -34,19 +34,19 @@
         <p>feito com amor, pelo seu vi</p>
       </div>
     </div>
-    <!-- fileira de selos "colando" a foto e o login (arquivos: img/selo-bela.png, img/selo-login.png) -->
+    <!-- fileira de selos "colando" a foto e o login: Aristogatas, Dumbo, Bela e a Fera e, embaixo, Me & You -->
     <div class="login__selos">
     <span class="login__selo login__selo--extra login__selo--gatos" aria-hidden="true">
-      <span class="login__selo-papel login__selo-papel--gatos"><img src="img/selo-aristogatas.png" alt="" onerror="this.onerror=null;this.src='img/selos/floripa.svg'" /></span>
+      <span class="login__selo-papel login__selo-papel--gatos"><img src="img/selo-aristogatas.png" alt="" onerror="this.closest('.login__selo').remove()" /></span>
     </span>
     <span class="login__selo login__selo--extra login__selo--topo" aria-hidden="true">
-      <span class="login__selo-papel login__selo-papel--dumbo"><img src="img/selo-dumbo.png" alt="" onerror="this.onerror=null;this.src='img/selos/justica.svg'" /></span>
+      <span class="login__selo-papel login__selo-papel--dumbo"><img src="img/selo-dumbo.png" alt="" onerror="this.closest('.login__selo').remove()" /></span>
     </span>
     <span class="login__selo login__selo--extra" aria-hidden="true">
-      <span class="login__selo-papel login__selo-papel--bela"><img src="img/selo-bela.png" alt="" onerror="this.onerror=null;this.src='img/selos/fe.svg'" /></span>
+      <span class="login__selo-papel login__selo-papel--bela"><img src="img/selo-bela.png" alt="" onerror="this.closest('.login__selo').remove()" /></span>
     </span>
     <button class="login__selo" type="button" aria-label="Me and You">
-      <span class="login__selo-papel"><img src="img/selo-login.png" alt="" onerror="this.onerror=null;this.src='img/selos/me-you.svg'" /></span>
+      <span class="login__selo-papel"><img src="img/selo-login.png" alt="" onerror="this.closest('.login__selo').remove()" /></span>
       <span class="login__seta login__seta--me" aria-hidden="true">
         <svg viewBox="0 0 90 70"><path d="M84 8C60 6 34 14 22 40" /><path d="M14 30l8 12 12-6" /></svg>
         <b>Me</b>
@@ -101,7 +101,7 @@
   <script src="js/ics.js?v=15"></script>
   <script src="js/nos.js?v=15"></script>
   <script src="js/devocionais.js?v=2"></script>
-  <script src="js/diva.js?v=3"></script>
+  <script src="js/diva.js?v=4"></script>
   <script src="js/app.js?v=15"></script>
 </body>
 </html>

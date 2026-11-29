@@ -179,7 +179,7 @@ window.Diva = (function () {
 
       /* 10. CERTIDÃO */
       '<section class="diva-final">' +
-        '<div class="diva-final__foto revela">' + foto('martelo') + '</div>' +
+        '<div class="diva-final__foto revela">' + foto('blindada') + '</div>' +
         '<div class="diva-certidao revela">' +
           '<span class="diva-certidao__brasao">✦</span>' +
           '<h2>Certidão de Blindagem</h2>' +
