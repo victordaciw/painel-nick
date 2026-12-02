@@ -38,5 +38,13 @@ python3 scripts/webp.py
 
 Se um arquivo faltar, o painel mostra um degradê, um desenho ou um bloco liso no lugar, sem quebrar.
 
+## Tipografia e espaçamento
+
+Os tamanhos de letra são variáveis no começo de `css/style.css` (`--t-legenda` 11 px até `--t-gigante` 95 px): texto em 11 · 13 · 15 · 17 e títulos na razão 1,25 (20 · 25 · 31 · 39 · 49 · 61). Espaços de 12 px para cima usam múltiplos de 4 e 8. O logo e a página Nós (tokens do jornal) têm tamanhos próprios.
+
+## Revista em movimento
+
+A página "A Era da Dra. Nicolly" usa GSAP 3.15.1 (ScrollTrigger e SplitText) e Lenis 1.3.30, baixados do jsDelivr só quando a revista abre, com verificação de integridade (SRI). Para trocar de versão, mude o número e o hash `sha256-…` de cada arquivo em `js/diva-movimento.js` (os hashes estão em `https://data.jsdelivr.com/v1/packages/npm/gsap@VERSÃO?structure=flat`). Sem internet ou com "reduzir movimento" ligado, a revista funciona sem esses efeitos.
+
 ## Como funciona e próximos passos
 Veja [FLUXO.md](FLUXO.md).

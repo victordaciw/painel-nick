@@ -260,6 +260,7 @@
     fecharModal();
     var el = document.createElement('div');
     el.className = 'modal';
+    el.setAttribute('data-lenis-prevent', '');
     el.innerHTML = '<div class="modal__caixa" role="dialog" aria-modal="true" aria-label="' + esc(titulo) + '">' +
       '<div class="modal__topo"><h2 class="modal__titulo">' + esc(titulo) + '</h2>' +
       '<button class="btn btn--icone btn--sem-beam" type="button" data-acao="fechar-modal" aria-label="Fechar">' + I.fechar + '</button></div>' +
@@ -407,7 +408,7 @@
 
     // livro
     var wLivro = livro ? '<div class="livro-w">' + pizza(pl.pct, Math.round(pl.pct * 100) + '% lido') +
-      '<div><div class="livro-w__pct">' + Math.round(pl.pct * 100) + '<small style="font-size:18px">%</small></div>' +
+      '<div><div class="livro-w__pct">' + Math.round(pl.pct * 100) + '<small style="font-size:var(--t-destaque)">%</small></div>' +
       '<div class="livro-w__titulo">' + esc(livro.titulo) + '</div><div class="livro-w__autor">' + esc(livro.autor || '') + ' · ' + pl.lidas + '/' + livro.paginas + ' pág.</div></div></div>'
       : '<div class="devo-w"><p class="devo-w__texto">Qual livro você está lendo, amor?</p><span class="etiqueta">Toque para adicionar</span></div>';
 
@@ -640,7 +641,7 @@
       '<div class="conector"><h3>Calendário do portal (.ics)</h3><p>No AVA, procure “Exportar calendário” ou “Compartilhar calendário”, baixe o arquivo .ics e importe aqui. Os prazos entram sem duplicar.</p>' +
       '<label class="btn btn--cheio" style="cursor:pointer">' + I.cal + 'Importar arquivo .ics<input type="file" accept=".ics,text/calendar" id="arquivo-ics" hidden /></label></div>' +
       '<div class="conector"><h3>Link do calendário</h3><p>Se o portal der um link (webcal:// ou https://…ics), guarde aqui. A atualização automática a cada poucas horas chega com o servidor (próxima etapa).</p>' +
-      '<form id="form-link-ics" style="display:flex;gap:6px"><input class="entrada" name="link" placeholder="https://…/calendar.ics" required style="font-size:14px"/><button class="btn btn--peq" type="submit">Guardar</button></form>' +
+      '<form id="form-link-ics" style="display:flex;gap:6px"><input class="entrada" name="link" placeholder="https://…/calendar.ics" required style="font-size:var(--t-leitura)"/><button class="btn btn--peq" type="submit">Guardar</button></form>' +
       (Dados.estado.config.linksIcs.length ? '<p class="pag__sub">' + Dados.estado.config.linksIcs.length + ' link(s) guardado(s)</p>' : '') + '</div>' +
       '<div class="conector"><h3>Boletim: colar do portal</h3><p>Copie a tabela de notas do portal e cole aqui. Uma disciplina por linha, ex.: <i>Direito Civil; 8,5; 7; 9</i>.</p>' +
       '<button class="btn" type="button" data-acao="colar-boletim">' + I.lista + 'Colar notas</button></div>' +
@@ -1061,6 +1062,7 @@
     var login = $('#login'), painel = $('#painel');
     if (!logado()) { painel.hidden = true; login.hidden = false; $('#abas').hidden = true; document.title = 'Nick · Entrar'; return; }
     login.hidden = true; painel.hidden = false; $('#abas').hidden = false;
+    if (window.DivaMovimento) DivaMovimento.desligar();
     var partes = location.hash.replace(/^#\/?/, '').split('/'), r = partes[0] || '';
     if (r.indexOf('faculdade') !== 0 && r !== 'faculdade') fecharCofre();
     if (partes[1] !== 'senhas') fecharCofre();
@@ -1078,6 +1080,7 @@
     document.body.dataset.pagina = r || 'inicio';
     if (r === 'diva') document.title = 'Nick · A Era da Dra. Nicolly';
     if (r === 'diva' && window.Diva) Diva.iniciar($('#conteudo .diva'));
+    if (r === 'diva' && window.DivaMovimento) DivaMovimento.ligar($('#conteudo .diva'), semRolar === true);
     if (semRolar !== true) window.scrollTo(0, 0);
   }
 
@@ -1367,6 +1370,11 @@
     t.finished.then(limpar, limpar);
   }
   window.addEventListener('hashchange', navegar);
+  ['pointerdown', 'mouseover'].forEach(function (tipo) {
+    document.addEventListener(tipo, function (ev) {
+      if (window.DivaMovimento && ev.target.closest && ev.target.closest('a[href="#/diva"]')) DivaMovimento.preparar().catch(function () {});
+    }, { passive: true });
+  });
 
   // imagem do topo das páginas: dissolve e afunda levemente conforme rola
   var pedidoRolagem = 0;
