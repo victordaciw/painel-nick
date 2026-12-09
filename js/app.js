@@ -14,7 +14,7 @@
   var CHAVE = 'nick-dados-v1';
   var PADRAO = {
     prazos: [], aulas: [], trabalhos: [], documentos: [], disciplinas: [],
-    eventos: [], tarefas: [], livros: [], devocionais: [], listas: [], desejos: [], biblioteca: [], lidos: [],
+    eventos: [], tarefas: [], livros: [], devocionais: [], listas: [], desejos: [], biblioteca: [], lidos: [], listaNos: {},
     cofre: null,
     config: { whatsapp: '', whatsappVi: '', emailVi: ['victordaciw', 'gmail.com'].join('@'), googleClientId: '', mediaMinima: 7, freqMinima: 75, linksIcs: [] }
   };
@@ -1026,7 +1026,7 @@
   function telaMais() {
     function l(r, ic, t, s) { return '<a class="item" href="#/' + r + '" style="text-decoration:none">' + ic + '<div class="item__info"><div class="item__titulo">' + t + '</div><div class="item__meta">' + s + '</div></div></a>'; }
     return '<section class="pag">' + heroi(['img/lanternas.webp'], 'Tudo o que é seu, num lugar só.') + cabecalho('Mais', '') + '<div class="lista">' +
-      l('semana', I.cal, 'Agenda semanal', 'Aulas, prazos e compromissos') + l('genio', I.coracao, 'Gênio da Lâmpada', 'Seus pedidos pro Vi') + l('livros', I.livro, 'Livros', 'O que você está lendo') + l('listas', I.lista, 'Listas', 'Mercado, desejos, filmes…') +
+      l('semana', I.cal, 'Agenda semanal', 'Aulas, prazos e compromissos') + l('lista', I.coracao, 'Lista', '61 coisas para fazer juntos') + l('genio', I.coracao, 'Gênio da Lâmpada', 'Seus pedidos pro Vi') + l('livros', I.livro, 'Livros', 'O que você está lendo') + l('listas', I.lista, 'Listas', 'Mercado, desejos, filmes…') +
       l('ajustes', I.zap, 'WhatsApp e ajustes', 'Lembretes, notas mínimas, backup') + '</div></section>';
   }
 
@@ -1055,7 +1055,7 @@
      ========================================================= */
   var I_NOS = ico('<path d="M4 5h13v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M17 9h3v10a2 2 0 0 1-2 2M7.5 9h6M7.5 13h6M7.5 17h3"/>');
   var I_LAMP = ico('<path d="M3 15c3 0 5-2 8-2h6c2 0 3-2 5-4M11 13c0-2 1-3.5 2.5-3.5S16 11 16 13"/><path d="M8 19h10"/>');
-  var NAV = [['', 'Início', I.casa], ['faculdade', 'Faculdade', I.cap], ['semana', 'Semana', I.cal], ['tarefas', 'Tarefas', I.check], ['livros', 'Livros', I.livro], ['devocional', 'Devocional', I.coracao], ['listas', 'Listas', I.lista], ['genio', 'Gênio', I_LAMP], ['nos', 'Nós', I_NOS]];
+  var NAV = [['', 'Início', I.casa], ['faculdade', 'Faculdade', I.cap], ['semana', 'Semana', I.cal], ['tarefas', 'Tarefas', I.check], ['livros', 'Livros', I.livro], ['devocional', 'Devocional', I.coracao], ['listas', 'Listas', I.lista], ['genio', 'Gênio', I_LAMP], ['nos', 'Nós', I_NOS], ['lista', 'Lista', I.lista]];
   var ABAS_CEL = [['', 'Início', I.casa], ['faculdade', 'Facul', I.cap], ['tarefas', 'Tarefas', I.check], ['devocional', 'Devoção', I.coracao], ['nos', 'Nós', I_NOS], ['mais', 'Mais', I.pontos]];
 
   function rota(semRolar) {
@@ -1066,14 +1066,14 @@
     var partes = location.hash.replace(/^#\/?/, '').split('/'), r = partes[0] || '';
     if (r.indexOf('faculdade') !== 0 && r !== 'faculdade') fecharCofre();
     if (partes[1] !== 'senhas') fecharCofre();
-    var telas = { '': telaInicio, faculdade: function () { return telaFaculdade(partes[1]); }, semana: telaSemana, tarefas: telaTarefas, livros: telaLivros, devocional: function () { return telaDevocional(partes[1], partes[2]); }, listas: telaListas, genio: telaGenio, nos: telaNos, diva: function () { return window.Diva ? Diva.render() : ''; }, mais: telaMais, ajustes: telaAjustes };
+    var telas = { '': telaInicio, faculdade: function () { return telaFaculdade(partes[1]); }, semana: telaSemana, tarefas: telaTarefas, livros: telaLivros, devocional: function () { return telaDevocional(partes[1], partes[2]); }, listas: telaListas, genio: telaGenio, nos: telaNos, lista: function () { return window.Lista ? Lista.render(Dados.estado.listaNos) : ''; }, diva: function () { return window.Diva ? Diva.render() : ''; }, mais: telaMais, ajustes: telaAjustes };
     var c = $('#conteudo');
     c.classList.toggle('sem-entrada', semRolar === true || emTransicao);
     if (semRolar !== true) fecharModal();
     c.innerHTML = (telas[r] || telaInicio)();
     $('#nav').innerHTML = NAV.map(function (n) { return '<a href="#/' + n[0] + '" class="' + (n[0] === r ? 'ativo' : '') + '">' + n[1] + '</a>'; }).join('');
     $('#abas').innerHTML = ABAS_CEL.map(function (n) {
-      var ativo = n[0] === r || (n[0] === 'faculdade' && r === 'diva') || (n[0] === 'mais' && ['semana', 'livros', 'listas', 'genio', 'ajustes', 'mais'].indexOf(r) >= 0);
+      var ativo = n[0] === r || (n[0] === 'faculdade' && r === 'diva') || (n[0] === 'mais' && ['semana', 'livros', 'listas', 'genio', 'ajustes', 'mais', 'lista'].indexOf(r) >= 0);
       return '<a href="#/' + n[0] + '" class="' + (ativo ? 'ativo' : '') + '">' + n[2] + '<span>' + n[1] + '</span></a>';
     }).join('');
     document.title = 'Nick · ' + ((NAV.filter(function (n) { return n[0] === r; })[0] || [0, 'Início'])[1]);
@@ -1177,6 +1177,11 @@
     if ((alvo = t.closest('[data-apagar-leitura]'))) {
       var al = alvo.dataset.apagarLeitura.split(':'), lv = Dados.pegar('livros', al[0]);
       lv.historico = (lv.historico || []).filter(function (h) { return h.id !== al[1]; }); Dados.gravar('livros', lv); verHistorico(lv.id); rota(true); return;
+    }
+    if ((alvo = t.closest('[data-lista-item]'))) {
+      var ln = alvo.dataset.listaItem, lf = Dados.estado.listaNos || (Dados.estado.listaNos = {});
+      if (lf[ln]) delete lf[ln]; else lf[ln] = hoje();
+      Dados.salvar(); if (lf[ln]) toast('Item ' + ln + ' feito 🤍'); rota(true); return;
     }
     if ((alvo = t.closest('[data-apagar-lista]'))) { if (confirm('Apagar a lista inteira?')) { Dados.apagar('listas', alvo.dataset.apagarLista); rota(true); } return; }
     if ((alvo = t.closest('[data-tirar-item]'))) { var ti = alvo.dataset.tirarItem.split(':'), li = Dados.pegar('listas', ti[0]); li.itens.splice(+ti[1], 1); Dados.gravar('listas', li); rota(true); return; }

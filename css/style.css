@@ -1260,3 +1260,73 @@ html.lenis, html.lenis body { height: auto; }
 .lenis [data-lenis-prevent-vertical], .lenis [data-lenis-prevent-horizontal] { overscroll-behavior: contain; }
 .lenis.lenis-smooth iframe { pointer-events: none; }
 .lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
+
+/* =========================================================
+   LISTA · caderno especial do Diário de Nós
+   usa os tokens da .nos (pergaminho, tinta, brasa)
+   ========================================================= */
+.lista-faixa span { font-size: clamp(104px, 24vw, 300px); font-style: italic; letter-spacing: -.06em; }
+
+.lista-abertura { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 28px; align-items: start; margin-bottom: 43px; }
+.lista-abertura > * + * { border-left: 1px solid color-mix(in srgb, var(--tinta-n) 25%, transparent); padding-left: 28px; }
+.lista-manchete h2 { font-size: clamp(40px, 4.6vw, 68px); line-height: .86; }
+
+.lista-placar { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.lista-placar__n { font-family: var(--f-display); font-weight: 900 !important; font-size: clamp(96px, 11vw, 150px); line-height: .78; letter-spacing: -.06em; }
+.lista-placar__n small { font-size: .32em; font-weight: 500; letter-spacing: -.02em; color: var(--carvao); margin-left: 4px; }
+.lista-placar__leg { font-style: italic; color: var(--carvao); font-size: 15px; }
+.lista-regua { display: grid; grid-template-columns: repeat(31, 1fr); gap: 3px; width: 100%; margin-top: 6px; }
+.lista-regua i { display: block; height: 16px; background: color-mix(in srgb, var(--tinta-n) 14%, transparent); }
+.lista-regua i.ok { background: var(--brasa); }
+
+.lista-sumario h3 { font-family: var(--f-meio); font-size: 24px; letter-spacing: -.02em; margin-bottom: 10px; }
+.lista-sumario ol { list-style: none; margin: 0; padding: 0; }
+.lista-sumario li { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; border-bottom: 1px dashed color-mix(in srgb, var(--tinta-n) 30%, transparent); font-size: 15px; }
+.lista-sumario li span { font-family: var(--f-display); font-weight: 800; color: var(--brasa); font-size: 13px; min-width: 18px; }
+.lista-sumario li b { margin-left: auto; font-family: var(--f-display); font-weight: 600; }
+
+.lista-cadernos { columns: 3 300px; column-gap: 56px; column-rule: 1px solid color-mix(in srgb, var(--tinta-n) 25%, transparent); border-top: 1px solid var(--tinta-n); padding-top: 22px; margin-bottom: 43px; }
+.lista-caderno { break-inside: avoid; margin: 0 0 34px; }
+.lista-caderno__topo { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px double var(--tinta-n); padding-bottom: 6px; margin-bottom: 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.lista-caderno__num { color: var(--brasa); font-weight: 600; }
+.lista-caderno__conta { font-family: var(--f-display); font-weight: 600; letter-spacing: 0; font-size: 14px; }
+.lista-caderno h3 { font-family: var(--f-meio); font-weight: 500; font-size: 31px; line-height: .98; letter-spacing: -.03em; margin-bottom: 6px; }
+.lista-caderno__chamada { margin: 0 0 12px; font-style: italic; color: var(--carvao); font-size: 15px; }
+
+.lista-itens { list-style: none; margin: 0; padding: 0; }
+.lista-itens li + li { border-top: 1px solid color-mix(in srgb, var(--tinta-n) 14%, transparent); }
+.lista-item {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+  display: grid; grid-template-columns: 38px 1fr 22px; gap: 10px; align-items: start; padding: 10px 0;
+  font: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
+}
+.lista-item:focus-visible { outline: 2px solid var(--brasa); outline-offset: 2px; }
+.lista-item__n { font-family: var(--f-display); font-weight: 800; font-size: 26px; line-height: .9; letter-spacing: -.04em; text-align: right; }
+.lista-item__txt { line-height: 1.25; padding-top: 2px; }
+.lista-item__marca { width: 20px; height: 20px; margin-top: 2px; border: 1.5px solid var(--tinta-n); border-radius: 50%; position: relative; transition: background-color .2s, border-color .2s; }
+.lista-item:hover .lista-item__marca { border-color: var(--brasa); }
+.lista-item.feito .lista-item__n { color: var(--brasa); }
+.lista-item.feito .lista-item__txt { text-decoration: line-through; text-decoration-color: var(--brasa); text-decoration-thickness: 1.5px; color: var(--carvao); }
+.lista-item.feito .lista-item__marca { background: var(--brasa); border-color: var(--brasa); }
+.lista-item.feito .lista-item__marca::after { content: ''; position: absolute; left: 6px; top: 2.5px; width: 5px; height: 10px; border: solid var(--perg); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.lista-carimbo {
+  display: inline-block; margin-left: 8px; padding: 1px 6px; border: 1.5px solid var(--brasa); border-radius: 3px;
+  color: var(--brasa); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-style: normal;
+  transform: rotate(-4deg); vertical-align: 2px; white-space: nowrap;
+}
+.lista-item.feito .lista-carimbo { text-decoration: none; display: inline-block; }
+
+@media (max-width: 1020px) {
+  .lista-abertura { grid-template-columns: 1fr 1fr; }
+  .lista-manchete { grid-column: span 2; order: -1; border-left: 0 !important; padding-left: 0 !important; }
+  .lista-placar { border-left: 0 !important; padding-left: 0 !important; }
+}
+@media (max-width: 760px) {
+  .lista-faixa span { font-size: clamp(96px, 30vw, 200px); }
+  .lista-abertura { grid-template-columns: 1fr; gap: 22px; }
+  .lista-manchete { grid-column: auto; }
+  .lista-abertura > * + * { border-left: 0; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--tinta-n) 25%, transparent); padding-top: 22px; }
+  .lista-manchete { border-top: 0 !important; padding-top: 0 !important; }
+  .lista-cadernos { columns: 1; }
+  .lista-caderno h3 { font-size: 27px; }
+}
