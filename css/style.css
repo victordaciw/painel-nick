@@ -1286,7 +1286,10 @@ html.lenis, html.lenis body { height: auto; }
 .lista-sumario li b { margin-left: auto; font-family: var(--f-display); font-weight: 600; }
 
 .lista-cadernos { columns: 3 300px; column-gap: 56px; column-rule: 1px solid color-mix(in srgb, var(--tinta-n) 25%, transparent); border-top: 1px solid var(--tinta-n); padding-top: 22px; margin-bottom: 43px; }
-.lista-caderno { break-inside: avoid; margin: 0 0 34px; }
+.lista-caderno { margin: 0 0 34px; }
+.lista-caderno__topo, .lista-caderno h3, .lista-caderno__chamada { break-after: avoid; }
+.lista-caderno__topo { break-before: auto; }
+.lista-itens li { break-inside: avoid; }
 .lista-caderno__topo { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px double var(--tinta-n); padding-bottom: 6px; margin-bottom: 12px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
 .lista-caderno__num { color: var(--brasa); font-weight: 600; }
 .lista-caderno__conta { font-family: var(--f-display); font-weight: 600; letter-spacing: 0; font-size: 14px; }
