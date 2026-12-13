@@ -1026,7 +1026,7 @@
   function telaMais() {
     function l(r, ic, t, s) { return '<a class="item" href="#/' + r + '" style="text-decoration:none">' + ic + '<div class="item__info"><div class="item__titulo">' + t + '</div><div class="item__meta">' + s + '</div></div></a>'; }
     return '<section class="pag">' + heroi(['img/lanternas.webp'], 'Tudo o que é seu, num lugar só.') + cabecalho('Mais', '') + '<div class="lista">' +
-      l('semana', I.cal, 'Agenda semanal', 'Aulas, prazos e compromissos') + l('lista', I.coracao, 'Lista', '61 coisas para fazer juntos') + l('genio', I.coracao, 'Gênio da Lâmpada', 'Seus pedidos pro Vi') + l('livros', I.livro, 'Livros', 'O que você está lendo') + l('listas', I.lista, 'Listas', 'Mercado, desejos, filmes…') +
+      l('semana', I.cal, 'Agenda semanal', 'Aulas, prazos e compromissos') + l('lista', I.coracao, 'Lista', (window.Lista ? Lista.total + ' coisas' : 'Coisas') + ' para fazer juntos') + l('genio', I.coracao, 'Gênio da Lâmpada', 'Seus pedidos pro Vi') + l('livros', I.livro, 'Livros', 'O que você está lendo') + l('listas', I.lista, 'Listas', 'Mercado, desejos, filmes…') +
       l('ajustes', I.zap, 'WhatsApp e ajustes', 'Lembretes, notas mínimas, backup') + '</div></section>';
   }
 

@@ -69,7 +69,8 @@ window.Lista = (function () {
     58: 'Fazer o quadro das mãos carimbadas de tinta na tela',
     59: 'Levar a Nicolly pra andar de patinete, porque minha mulher tem medo',
     60: 'Ir nos Açores com meu amorrrrr',
-    61: 'Ir numa missa tridentina, de véu'
+    61: 'Ir numa missa tridentina, de véu',
+    62: 'Assistir Nárnia com ela'
   };
 
   // cadernos: [título, chamada, números]
@@ -78,7 +79,7 @@ window.Lista = (function () {
     ['Na cozinha', 'Receitas testadas com amor. A redação pede uma prova de cada.', [7, 11, 13, 14, 15, 29, 30, 46, 49, 56, 57]],
     ['Aventura por terra', 'Tênis no pé, mochila nas costas, mão dada o caminho todo.', [1, 2, 12, 23, 26, 31, 39, 40, 59]],
     ['Roteiro pela ilha (e arredores)', 'Lugares anotados. Reserva no nome do casal.', [3, 4, 16, 20, 21, 35, 36, 51]],
-    ['Telas e palcos', 'Pipoca, ingresso e alguém cantando alto do lado.', [5, 6, 9, 10, 17, 45, 47]],
+    ['Telas e palcos', 'Pipoca, ingresso e alguém cantando alto do lado.', [5, 6, 9, 10, 17, 45, 47, 62]],
     ['Aulas particulares', 'Professores apaixonados, alunos dedicados.', [19, 24, 48]],
     ['Fé', 'O Editor-chefe segue no comando.', [22, 37, 61]],
     ['Família, Natal e feito à mão', 'Para quem a gente ama e para a parede de casa.', [8, 42, 43, 44, 58]],
@@ -87,6 +88,16 @@ window.Lista = (function () {
   ];
 
   var TOTAL = Object.keys(ITENS).length;
+
+  // número por extenso no feminino ("coisas"), de 1 a 199, para a linha fina
+  var UNID = ['', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+  var DEZ = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+  function extenso(n) {
+    if (n >= 100) return n === 100 ? 'cem' : 'cento e ' + extenso(n - 100);
+    if (n < 20) return UNID[n];
+    return DEZ[Math.floor(n / 10)] + (n % 10 ? ' e ' + UNID[n % 10] : '');
+  }
+  function maiuscula(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function dois(n) { return (n < 10 ? '0' : '') + n; }
@@ -136,7 +147,7 @@ window.Lista = (function () {
       '<header class="nos-barra"><span>Florianópolis, SC</span><span>O Diário de <i>Nós</i> · caderno especial</span><span>' + esc(data) + '</span></header>' +
 
       '<div class="nos-faixa lista-faixa" aria-label="Lista"><span>Lista</span></div>' +
-      '<p class="nos-linha-fina">Sessenta e uma coisas para fazer juntos. Sem pressa, sem ordem, todas com você.</p>' +
+      '<p class="nos-linha-fina">' + maiuscula(extenso(TOTAL)) + ' coisas para fazer juntos. Sem pressa, sem ordem, todas com você.</p>' +
 
       /* abertura: placar · manchete · sumário */
       '<section class="lista-abertura">' +
