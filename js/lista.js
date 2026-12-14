@@ -70,7 +70,8 @@ window.Lista = (function () {
     59: 'Levar a Nicolly pra andar de patinete, porque minha mulher tem medo',
     60: 'Ir nos Açores com meu amorrrrr',
     61: 'Ir numa missa tridentina, de véu',
-    62: 'Assistir Nárnia com ela'
+    62: 'Assistir Nárnia com ela',
+    63: 'Ver The Office juntos'
   };
 
   // cadernos: [título, chamada, números]
@@ -79,7 +80,7 @@ window.Lista = (function () {
     ['Na cozinha', 'Receitas testadas com amor. A redação pede uma prova de cada.', [7, 11, 13, 14, 15, 29, 30, 46, 49, 56, 57]],
     ['Aventura por terra', 'Tênis no pé, mochila nas costas, mão dada o caminho todo.', [1, 2, 12, 23, 26, 31, 39, 40, 59]],
     ['Roteiro pela ilha (e arredores)', 'Lugares anotados. Reserva no nome do casal.', [3, 4, 16, 20, 21, 35, 36, 51]],
-    ['Telas e palcos', 'Pipoca, ingresso e alguém cantando alto do lado.', [5, 6, 9, 10, 17, 45, 47, 62]],
+    ['Telas e palcos', 'Pipoca, ingresso e alguém cantando alto do lado.', [5, 6, 9, 10, 17, 45, 47, 62, 63]],
     ['Aulas particulares', 'Professores apaixonados, alunos dedicados.', [19, 24, 48]],
     ['Fé', 'O Editor-chefe segue no comando.', [22, 37, 61]],
     ['Família, Natal e feito à mão', 'Para quem a gente ama e para a parede de casa.', [8, 42, 43, 44, 58]],
@@ -155,7 +156,7 @@ window.Lista = (function () {
           '<span class="nos-selo">Placar</span>' +
           '<b class="lista-placar__n">' + prontos + '<small>/' + TOTAL + '</small></b>' +
           '<span class="lista-placar__leg">' + (prontos === 0 ? 'nenhuma feita ainda. A temporada abre agora.' : prontos === TOTAL ? 'todas feitas. A redação prepara a lista dois.' : (prontos === 1 ? 'feita' : 'feitas') + ' · ' + falta + ' pela frente · ' + pct + '%') + '</span>' +
-          '<div class="lista-regua" aria-hidden="true">' + regua + '</div>' +
+          '<div class="lista-regua" aria-hidden="true" style="grid-template-columns:repeat(' + Math.ceil(TOTAL / 2) + ', 1fr)">' + regua + '</div>' +
         '</div>' +
         '<div class="nos-manchete lista-manchete">' +
           '<span class="nos-selo">Exclusivo</span>' +
