@@ -71,7 +71,8 @@ window.Lista = (function () {
     60: 'Ir nos Açores com meu amorrrrr',
     61: 'Ir numa missa tridentina, de véu',
     62: 'Assistir Nárnia com ela',
-    63: 'Ver The Office juntos'
+    63: 'Ver The Office juntos',
+    64: 'Ir na Freguesia, no canto da ilha'
   };
 
   // cadernos: [título, chamada, números]
@@ -79,7 +80,7 @@ window.Lista = (function () {
     ['Caderno de praia', 'Sal, prancha e protetor. A ilha inteira de testemunha.', [18, 25, 28, 38, 50, 52, 53, 54, 55]],
     ['Na cozinha', 'Receitas testadas com amor. A redação pede uma prova de cada.', [7, 11, 13, 14, 15, 29, 30, 46, 49, 56, 57]],
     ['Aventura por terra', 'Tênis no pé, mochila nas costas, mão dada o caminho todo.', [1, 2, 12, 23, 26, 31, 39, 40, 59]],
-    ['Roteiro pela ilha (e arredores)', 'Lugares anotados. Reserva no nome do casal.', [3, 4, 16, 20, 21, 35, 36, 51]],
+    ['Roteiro pela ilha (e arredores)', 'Lugares anotados. Reserva no nome do casal.', [3, 4, 16, 20, 21, 35, 36, 51, 64]],
     ['Telas e palcos', 'Pipoca, ingresso e alguém cantando alto do lado.', [5, 6, 9, 10, 17, 45, 47, 62, 63]],
     ['Aulas particulares', 'Professores apaixonados, alunos dedicados.', [19, 24, 48]],
     ['Fé', 'O Editor-chefe segue no comando.', [22, 37, 61]],
