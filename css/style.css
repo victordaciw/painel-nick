@@ -1217,9 +1217,6 @@ html, body { overflow-x: clip; }
 .login__selo-papel img { height: auto !important; object-fit: contain !important; clip-path: none !important; transform: none !important; }
 
 /* Gênio: polaroide de vocês quando a arte não está disponível */
-.genio-legenda { display: none; }
-.genio-imagem img.genio-polaroide { mix-blend-mode: normal !important; max-width: 300px; max-height: 360px; object-fit: cover; aspect-ratio: 3 / 4; background: #fff; padding: 12px 12px 48px; border-radius: 3px; box-shadow: 0 30px 60px -30px rgba(58,42,35,.6); transform: rotate(-3deg); margin-bottom: 40px; }
-.genio-imagem:has(.genio-polaroide) .genio-legenda { display: block; position: absolute; bottom: 58px; left: 0; right: 0; text-align: center; z-index: 3; font-family: 'Bodoni Moda', serif; font-style: italic; font-size: var(--t-texto); color: #5C4033; transform: rotate(-3deg); }
 
 /* login: "Nicolly Kiemy" nunca passa por baixo da fileira de selos.
    A foto ocupa 1,2/2,2 da largura (54,5vw); os selos invadem ~100px dela pela direita.
@@ -1333,3 +1330,33 @@ html.lenis, html.lenis body { height: auto; }
   .lista-cadernos { columns: 1; }
   .lista-caderno h3 { font-size: 27px; }
 }
+
+/* =========================================================
+   DIÁRIO COM SENHA · a porta (js/diario.js)
+   cupom recortável no meio de uma página de jornal sem texto, com os tokens da .nos
+   ========================================================= */
+.diario-porta { display: grid; grid-template-columns: 1fr minmax(340px, 460px) 1fr; gap: 28px; align-items: start; }
+.diario-prosa { display: grid; gap: 20px; -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent); mask-image: linear-gradient(180deg, #000 35%, transparent); }
+.diario-prosa i { display: block; height: 140px; background: repeating-linear-gradient(180deg, var(--osso) 0 8px, transparent 8px 20px); }
+.diario-prosa i.foto { height: 180px; background: var(--osso); }
+.diario-cupom { position: relative; margin-top: 8px; padding: 32px 28px 28px; border: 1.5px dashed var(--carvao); text-align: center; }
+.diario-cupom::before { content: '\2702\FE0E'; position: absolute; left: 24px; top: 0; transform: translateY(-54%); padding: 0 8px; background: var(--perg); color: var(--carvao); font-size: 22px; line-height: 1; }
+.diario-cupom h2 { font-family: var(--f-display); font-weight: 800 !important; font-size: clamp(40px, 4.4vw, 56px); line-height: .9; letter-spacing: -.045em; margin: 16px 0 !important; text-wrap: balance; }
+.diario-cupom > p { margin: 0 0 24px; }
+.diario-campo { display: block; text-align: left; font-size: 14px; color: var(--carvao); }
+.diario-linha { display: flex; align-items: center; gap: 12px; border-bottom: 1.5px solid var(--tinta-n); }
+.diario-linha input { flex: 1; min-width: 0; padding: 10px 0; border: 0; border-radius: 0; outline: none; background: none; font-size: 20px; }
+.diario-linha:focus-within { border-color: var(--brasa); box-shadow: 0 1.5px 0 var(--brasa); }
+.diario-cupom > .diario-erro { min-height: 1.3em; margin: 8px 0; color: var(--brasa); font-size: 15px; text-align: left; }
+.diario-lembrar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-size: 15px; text-align: left; cursor: pointer; }
+.diario-lembrar input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--tinta-n); }
+.diario-cupom .btn { background: transparent; border-color: var(--carvao); color: var(--tinta-n); font-family: 'Jost', sans-serif; letter-spacing: 0; }
+.diario-cupom .btn--cheio { width: 100%; justify-content: center; background: var(--tinta-n); border-color: var(--tinta-n); color: var(--perg); --beam-1: var(--brasa); --beam-2: var(--perg); }
+.diario-cupom .btn--cheio:disabled { opacity: .65; }
+.diario-espera { margin: 48px 0; text-align: center; font-style: italic; color: var(--carvao); }
+.diario-trancar { margin: 24px 0 0; text-align: center; }
+@media (max-width: 1000px) {
+  .diario-porta { grid-template-columns: minmax(0, 460px); justify-content: center; }
+  .diario-prosa { display: none; }
+}
+@media (max-width: 760px) { .diario-cupom { padding: 28px 20px 20px; } }

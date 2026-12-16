@@ -1,2 +1,5 @@
 .DS_Store
 .claude/
+
+# Fontes abertas do Diário de Nós e a chave dele: só neste Mac (scripts/diario.mjs)
+privado/

@@ -20,7 +20,7 @@ cd ~/painel-nick && python3 -m http.server 8770
 O painel carrega a versão `.webp` de cada foto (cerca de 65% mais leve que o .jpg). Trocou ou acrescentou uma foto? Coloque o `.jpg`/`.png` em `img/` e rode:
 
 ```bash
-python3 scripts/webp.py
+/usr/bin/python3 scripts/webp.py
 ```
 
 | Arquivo | Onde aparece |
@@ -45,6 +45,22 @@ Os tamanhos de letra são variáveis no começo de `css/style.css` (`--t-legenda
 ## Revista em movimento
 
 A página "A Era da Dra. Nicolly" usa GSAP 3.15.1 (ScrollTrigger e SplitText) e Lenis 1.3.30, baixados do jsDelivr só quando a revista abre, com verificação de integridade (SRI). Para trocar de versão, mude o número e o hash `sha256-…` de cada arquivo em `js/diva-movimento.js` (os hashes estão em `https://data.jsdelivr.com/v1/packages/npm/gsap@VERSÃO?structure=flat`). Sem internet ou com "reduzir movimento" ligado, a revista funciona sem esses efeitos.
+
+## O Diário de Nós com senha
+
+As abas Nós e Lista podem ficar cifradas no site. Uma senha só abre as duas, e cada aparelho pode lembrar dela. Sem a senha, os arquivos publicados (`nos/edicao.json` e `nos/*.bin`, AES-GCM 256) são ilegíveis.
+
+```bash
+node scripts/diario.mjs
+```
+
+- **Primeira vez:** pede a senha, cifra textos e fotos, confere abrindo de novo, tira as versões abertas do site e publica.
+- **Depois:** os textos e as fotos passam a morar em `privado/` (só no Mac, fora do git). Para mudar um texto, pôr um item na Lista ou trocar uma foto, edite `privado/nos.js`, `privado/lista.js` ou `privado/fotos/` e rode o mesmo comando. Ele não pede a senha.
+- `node scripts/diario.mjs senha` troca a senha (todos os aparelhos pedem a nova).
+- `node scripts/diario.mjs abrir` recupera `privado/` a partir do site, com a senha (Mac novo, por exemplo).
+- `node scripts/diario.mjs livre` tira a senha.
+
+A senha não fica salva em lugar nenhum: se for esquecida, dá para trocar (com `privado/` neste Mac), mas não para descobrir.
 
 ## Como funciona e próximos passos
 Veja [FLUXO.md](FLUXO.md).

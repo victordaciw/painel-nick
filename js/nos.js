@@ -26,7 +26,7 @@ window.Nos = (function () {
   function foto(chave, i, classe) {
     var f = FOTOS[chave], flor = FLORES[i % FLORES.length];
     return '<figure class="nos-foto ' + (classe || '') + '" style="aspect-ratio:' + f[2] + '">' +
-      '<img src="' + f[0] + '" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'' + flor + '\';this.classList.add(\'flor\')}else{this.onerror=null;this.removeAttribute(\'src\');this.classList.add(\'vazia\')}" />' +
+      '<img ' + (window.Diario ? Diario.origem(f[0]) : 'src="' + f[0] + '"') + ' alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'' + flor + '\';this.classList.add(\'flor\')}else{this.onerror=null;this.removeAttribute(\'src\');this.classList.add(\'vazia\')}" />' +
       '<figcaption>' + esc(f[1]) + '</figcaption></figure>';
   }
 

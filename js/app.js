@@ -111,7 +111,7 @@
   function podeTransicao() { return !!document.startViewTransition && !semMovimento.matches; }
   function logado() { return localStorage.getItem('nick-sessao') === '1'; }
   function entrar() { localStorage.setItem('nick-sessao', '1'); rota(); }
-  function sair() { localStorage.removeItem('nick-sessao'); fecharCofre(); location.hash = ''; rota(); }
+  function sair() { localStorage.removeItem('nick-sessao'); fecharCofre(); Diario.trancar(); $('#conteudo').innerHTML = ''; location.hash = ''; rota(); }
 
   /* =========================================================
      WHATSAPP (agora: abre a conversa com a mensagem pronta;
@@ -935,9 +935,10 @@
   /* ---------- SELOS (figurinhas em moldura de selo postal) ----------
      Arquivos em img/selos/selo-1.png … selo-6.png (figurinhas recortadas, fundo transparente).
      Sem o arquivo, o selo mostra um desenho próprio (pegadinha/coração). */
+  // [foto, enquadramento, e o que aparece em aparelho que ainda não abriu o Diário com a senha]
   var FOTO_SELO = {
-    1: ['img/nos-1.webp', '50% 28%'],                 // Gênio: o gênio (de óculos) e a dona da lâmpada
-    2: ['img/nos-2.webp', '42% 38%'],                 // Nós: a careta
+    1: ['img/nos-1.webp', '50% 28%', 'img/dama-vagabundo.webp', '50% 86%'],  // Gênio: o gênio (de óculos) e a dona da lâmpada
+    2: ['img/nos-2.webp', '42% 38%', 'img/vitral.webp', '50% 40%'],          // Nós: a careta
     3: ['img/devocional.webp', '52% 40%'],            // Devocional: Jesus com as ovelhas
     4: ['img/facul/lawyer.webp', '50% 30%'],          // Facul: a Justiça do lawYER
     5: ['img/leitura.webp', '50% 52%'],               // Livros: a moça lendo na janela
@@ -954,16 +955,19 @@
   }
   function selo(rota, rotulo, n, icone, classe) {
     var foto = FOTO_SELO[n];
+    if (foto && Diario.guarda(foto[0]) && !Diario.lembrado()) foto = foto.slice(2);
     return '<a class="selo ' + (foto ? 'selo--foto ' : '') + (classe || '') + '" href="#/' + rota + '" data-selo style="--gira:' + (((n * 37) % 9) - 4) + 'deg">' +
       (n === 1 && !classe ? carimbo() : '') +
       '<span class="selo__papel"><span class="selo__miolo"><span class="selo__arte">' +
-      (foto ? '<img src="' + foto[0] + '" alt="" loading="lazy" style="object-position:' + foto[1] + '" onerror="this.remove()" />' : '<img src="img/selos/selo-' + n + '.png" alt="" onerror="this.remove()" />') +
+      (foto ? '<img ' + Diario.origem(foto[0]) + ' alt="" loading="lazy" style="object-position:' + foto[1] + '" onerror="this.remove()" />' : '<img src="img/selos/selo-' + n + '.png" alt="" onerror="this.remove()" />') +
       '<span class="selo__reserva" aria-hidden="true">' + (DECOR[icone] || DECOR.pata) + '</span></span>' +
       '<span class="selo__valor">' + esc(rotulo) + '</span></span></span></a>';
   }
 
   /* ---------- NÓS ---------- */
-  function telaNos() { return window.Nos ? Nos.render() : ''; }
+  // com a senha ligada (js/diario.js), as duas páginas do jornal só existem depois de destrancar
+  function telaNos() { return window.Nos ? Nos.render() + Diario.rodape() : Diario.tela('nos'); }
+  function telaLista() { return window.Lista ? Lista.render(Dados.estado.listaNos) + Diario.rodape() : Diario.tela('lista'); }
 
   /* ---------- GÊNIO DA LÂMPADA ---------- */
   var DECOR = {
@@ -998,8 +1002,7 @@
           '<div class="genio-acoes"><button class="btn btn--cheio" type="button" data-novo="desejos">' + I.mais + 'Esfregar a lâmpada</button>' + selo('nos', 'Nós', 2, 'coracao', 'selo--mini') + '</div>' +
           '<div class="genio-placar"><span><b>' + abertos + '</b> esperando o gênio</span><span><b>' + concedidos + '</b> concedidos ✨</span></div>' +
         '</div>' +
-        '<figure class="genio-imagem"><img src="img/dama-vagabundo.webp" alt="" onerror="this.onerror=null;this.src=\'img/nos-1.webp\';this.classList.add(\'genio-polaroide\')" />' +
-          '<figcaption class="genio-legenda">O gênio (de óculos) e a dona da lâmpada.</figcaption>' +
+        '<figure class="genio-imagem"><img src="img/dama-vagabundo.webp" alt="" onerror="this.remove()" />' +
           '<span class="genio-vela genio-vela--1" aria-hidden="true">' + DECOR.vela + '</span>' +
           '<span class="genio-prato" aria-hidden="true">' + DECOR.prato + '</span>' +
           '<span class="genio-vela genio-vela--2" aria-hidden="true">' + DECOR.vela + '</span>' +
@@ -1066,11 +1069,12 @@
     var partes = location.hash.replace(/^#\/?/, '').split('/'), r = partes[0] || '';
     if (r.indexOf('faculdade') !== 0 && r !== 'faculdade') fecharCofre();
     if (partes[1] !== 'senhas') fecharCofre();
-    var telas = { '': telaInicio, faculdade: function () { return telaFaculdade(partes[1]); }, semana: telaSemana, tarefas: telaTarefas, livros: telaLivros, devocional: function () { return telaDevocional(partes[1], partes[2]); }, listas: telaListas, genio: telaGenio, nos: telaNos, lista: function () { return window.Lista ? Lista.render(Dados.estado.listaNos) : ''; }, diva: function () { return window.Diva ? Diva.render() : ''; }, mais: telaMais, ajustes: telaAjustes };
+    var telas = { '': telaInicio, faculdade: function () { return telaFaculdade(partes[1]); }, semana: telaSemana, tarefas: telaTarefas, livros: telaLivros, devocional: function () { return telaDevocional(partes[1], partes[2]); }, listas: telaListas, genio: telaGenio, nos: telaNos, lista: telaLista, diva: function () { return window.Diva ? Diva.render() : ''; }, mais: telaMais, ajustes: telaAjustes };
     var c = $('#conteudo');
     c.classList.toggle('sem-entrada', semRolar === true || emTransicao);
     if (semRolar !== true) fecharModal();
     c.innerHTML = (telas[r] || telaInicio)();
+    Diario.preencher(c);
     $('#nav').innerHTML = NAV.map(function (n) { return '<a href="#/' + n[0] + '" class="' + (n[0] === r ? 'ativo' : '') + '">' + n[1] + '</a>'; }).join('');
     $('#abas').innerHTML = ABAS_CEL.map(function (n) {
       var ativo = n[0] === r || (n[0] === 'faculdade' && r === 'diva') || (n[0] === 'mais' && ['semana', 'livros', 'listas', 'genio', 'ajustes', 'mais', 'lista'].indexOf(r) >= 0);
@@ -1090,6 +1094,7 @@
   document.addEventListener('click', async function (ev) {
     var t = ev.target, alvo;
     if ((alvo = t.closest('.login__selo'))) { alvo.classList.toggle('ativo'); return; }
+    if ((alvo = t.closest('[data-diario-ver]'))) { Diario.verSenha(alvo); return; }
     if (window.Diva && t.closest('.diva')) {
       var rd = Diva.clique(t);
       if (rd === 'redesenhar') { rota(true); Diva.iniciar($('#conteudo .diva')); return; }
@@ -1109,6 +1114,7 @@
       var a = alvo.dataset.acao;
       if (a === 'tema') alternarTema();
       else if (a === 'sair') sair();
+      else if (a === 'trancar-diario') { Diario.trancar(); rota(); toast('Diário trancado neste aparelho'); }
       else if (a === 'fechar-modal') fecharModal();
       else if (a === 'whats-resumo') abrirWhats(resumoDoDia());
       else if (a === 'trancar') { fecharCofre(); rota(true); }
@@ -1254,6 +1260,13 @@
     ev.preventDefault();
     if (window.Diva && f.closest('.diva') && Diva.enviou(f)) { rota(true); Diva.iniciar($('#conteudo .diva')); return; }
     if (f.id === 'form-login') { entrar(); return; }
+    if (f.id === 'form-diario') {
+      if (!(await Diario.enviar(f))) return;
+      if (!document.contains(f)) rota(true); // ela já foi para outra página enquanto abria
+      else if (podeTransicao()) document.startViewTransition(function () { rota(); }).ready.catch(function () {});
+      else rota();
+      return;
+    }
     if (f.dataset.form) { salvarForm(f); return; }
     if (f.id === 'form-tarefa') { Dados.gravar('tarefas', { texto: f.texto.value.trim(), data: diaTarefas || hoje(), feita: false }); rota(true); var i = $('#form-tarefa input'); if (i) i.focus(); return; }
     if (f.dataset.ler) {
@@ -1398,6 +1411,13 @@
 
   Dados.carregar();
   rota();
+  // aparelho que já abriu o Diário: o jornal abre sozinho e as fotos voltam para os selos
+  Diario.iniciar().then(function (r) {
+    if (!r) return;
+    var p = location.hash.replace(/^#\/?/, '').split('/')[0];
+    if (r !== 'aberta' || ['nos', 'lista', 'mais'].indexOf(p) >= 0) rota(true);
+    else Diario.preencher($('#conteudo'));
+  });
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
