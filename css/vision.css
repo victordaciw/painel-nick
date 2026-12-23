@@ -1,0 +1,187 @@
+/* =========================================================
+   VISION BOARD 2027 (js/vision.js)
+   Colagem borda com borda, sem cortar foto. Nesta aba o painel fica escuro nos dois temas, para as fotos acenderem.
+   Dentro do quadro tudo se mede em cqw/cqmin (largura do quadro ou da própria foto), então a colagem cresce inteira.
+   ========================================================= */
+body[data-pagina="vision"] {
+  --fundo: #0A0604; --fundo-2: #120C08; --cartao: #17100B; --cartao-borda: #35281C;
+  --tinta: #F8EBD5; --tinta-2: #D9C6A8; --tinta-3: #A8947A; --linha: #261B12;
+  --rosa: #EFC08A; --rosa-claro: #2A1D12; --rosa-forte: #F2B35E; --marrom: #F2B35E;
+  --azul: #9AAAD6; --destaque: #F2B35E; --sombra: 0 18px 40px -22px #000;
+  color-scheme: dark;
+}
+body[data-pagina="vision"] .tema-btn { visibility: hidden; }
+body[data-pagina="vision"] .btn--cheio { background: #F2B35E; border-color: #F2B35E; color: #1C0F05; --beam-1: #FFE9C2; --beam-2: #fff; }
+body[data-pagina="vision"] .btn--cheio:hover { background: #FFC878; }
+body[data-pagina="vision"] .topo { border-bottom-color: transparent; }
+body[data-pagina="vision"] .abas { background: rgba(23, 16, 11, .94); }
+
+.vb, .vb-sonho { --nata: #FBEBD0; --nata-2: #D8C4A4; --nata-3: #A8947A; --ouro: #F2B35E; --noite: #0A0604; --serifa: 'Bodoni Moda', Georgia, serif; --mao: 'Great Vibes', cursive; }
+.vb { position: relative; overflow: clip; margin: 0 calc(50% - 50vw); background: var(--noite); color: var(--nata);
+  --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .13 0 0 0 0 .08 0 0 0 .34 -.02'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.vb button { -webkit-tap-highlight-color: transparent; }
+.vb :focus-visible, .vb-sonho :focus-visible { outline: 3px solid var(--ouro); outline-offset: -3px; }
+.vb-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- o quadro ---------- */
+.vb-quadro { position: relative; container-type: inline-size; max-width: 1760px; margin: 0 auto; }
+.vb-peca { appearance: none; position: absolute; z-index: var(--z, 1); display: block; margin: 0; padding: 0; border: 0; border-radius: 0; background: #17100B; color: inherit; font: inherit; text-align: center;
+  container-type: size; overflow: hidden; box-shadow: 0 0 14px rgba(0, 0, 0, .55); }
+button.vb-peca { cursor: pointer; }
+.vb-peca > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* chega colando: cada peça cai no lugar, do casal para fora */
+.vb-quadro:not(.pronto) .vb-peca:not(.cai) { opacity: 0; }
+.vb-quadro:not(.pronto) .vb-peca.cai { animation: vb-cola .62s cubic-bezier(.2, .85, .25, 1) backwards; }
+.vb-quadro:not(.pronto) .vb-cima { animation: vb-carimba .5s 1.5s cubic-bezier(.2, .85, .25, 1) backwards; }
+@keyframes vb-cola { from { opacity: 0; transform: rotate(calc(var(--g) * 1.6deg)) scale(1.16); } 45% { opacity: 1; } }
+@keyframes vb-carimba { from { opacity: 0; transform: translate(-50%, -50%) rotate(calc(var(--gira) + 5deg)) scale(1.5); } }
+.vb-peca.nova { animation: vb-nova 1.1s cubic-bezier(.2, .85, .25, 1) !important; }
+@keyframes vb-nova { from { opacity: 0; transform: rotate(-5deg) scale(1.35); } }
+@media (hover: hover) {
+  .vb-peca { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+  button.vb-peca:hover { z-index: 30; transform: scale(1.035) rotate(calc(var(--g) * .22deg)); box-shadow: 0 18px 44px rgba(0, 0, 0, .7); }
+  .vb-peca--heroi:hover { transform: none !important; }
+}
+
+/* o que vai escrito em cima da foto */
+.vb-dito { position: absolute; left: 7cqw; right: 7cqw; color: #FFF9EE; font-size: max(12px, calc(var(--t) * 1cqw)); line-height: 1.1; text-wrap: balance; text-shadow: 0 0 .12em rgba(0, 0, 0, .35), 0 .05em .7em rgba(0, 0, 0, .75); pointer-events: none; }
+.vb-dito--serifa { font-family: var(--serifa); font-style: italic; font-weight: 500; }
+.vb-dito--sans { font-weight: 600; letter-spacing: .01em; }
+.vb-dito--mao { font-family: var(--mao); line-height: .92; }
+.vb-dito.t, .vb-dito.te { top: 6cqw; } .vb-dito.b, .vb-dito.be, .vb-dito.bd { bottom: 7cqw; } .vb-dito.e { top: 42%; }
+.vb-dito.te, .vb-dito.be, .vb-dito.e { text-align: left; right: 34cqw; } .vb-dito.e { right: 20cqw; } .vb-dito.bd { text-align: right; left: 34cqw; }
+.vb-dito--mao.te, .vb-dito--mao.be { left: 12cqw; right: 26cqw; } /* a volta do j e do a sai para a esquerda da letra */
+
+/* foto que ela colou: o título vai numa tirinha de papel, que se lê em cima de qualquer foto */
+.vb-etiqueta { position: absolute; left: 0; right: 14cqw; bottom: 6cqw; text-align: left; pointer-events: none; }
+.vb-etiqueta span { -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: .12em .5em .16em 5cqw; background: #F6EDDD; color: #24160D; font-family: var(--serifa); font-style: italic; font-weight: 500; font-size: max(12px, 9.5cqw); line-height: 1.42; }
+
+/* sonho vivido: ganha a estrela dourada da professora */
+.vb-peca.viva::before { content: ''; position: absolute; z-index: 1; inset: 0; box-shadow: inset 0 0 0 max(2px, .9cqw) var(--ouro); pointer-events: none; }
+.vb-peca.viva::after { content: ''; position: absolute; z-index: 2; right: 4cqw; bottom: 4cqw; width: clamp(26px, 24cqw, 62px); aspect-ratio: 1; rotate: -9deg; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='o' x1='.1' y1='0' x2='.8' y2='1'%3E%3Cstop stop-color='%23FFE9A8'/%3E%3Cstop offset='.45' stop-color='%23F3B73E'/%3E%3Cstop offset='1' stop-color='%23C9821C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 9 61.5 36.5 91 39 68.500 58.500 75.500 87.500 50 72 24.500 87.500 31.500 58.500 9 39 38.500 36.500Z' fill='url(%23o)' stroke='url(%23o)' stroke-width='9' stroke-linejoin='round'/%3E%3Cpath d='M50 16 58 38 34 60Z' fill='%23fff' opacity='.28'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .55)); }
+
+/* ---------- papéis ---------- */
+.vb-papel { display: grid; place-items: center; background: var(--grao), var(--p, #EDE1CB); color: var(--c, #2A1910); }
+.vb-papel__miolo { box-sizing: border-box; width: 100%; padding: 7cqmin 8cqw; font-size: 16px; }
+.vb-papel p { margin: 0; line-height: 1.12; text-wrap: balance; }
+.vb-papel--dormir p, .vb-papel--mar p, .vb-papel--sujo p, .vb-papel--nosso p, .vb-papel--palavra p:not(.acesa) { white-space: nowrap; }
+.vb-papel small { display: block; margin-top: .7em; font-family: 'Jost', sans-serif; font-style: normal; font-weight: 400; font-size: max(11px, .44em); line-height: 1.2; letter-spacing: 0; opacity: .8; }
+.vb-papel--casa { --p: #EDE1CB; --c: #2A1910; } .vb-papel--casa p { font-family: var(--serifa); font-style: italic; font-weight: 500; }
+.vb-papel--reino { --p: #5B1522; --c: #F7E4D0; } .vb-papel--reino p { font-family: var(--serifa); font-weight: 400; } .vb-papel--reino em { display: block; font-family: var(--mao); font-style: normal; font-size: 1.75em; line-height: .95; }
+.vb-papel--cordao { --p: #C6A67F; --c: #21130A; } .vb-papel--cordao p { font-family: var(--serifa); font-weight: 500; }
+.vb-papel--doutora { --p: #ECD0CB; --c: #6B1A2B; } .vb-papel--doutora p { font-family: var(--mao); line-height: 1; white-space: nowrap; }
+.vb-papel--dormir { --p: #3A4434; --c: #F0E7D3; } .vb-papel--dormir p { font-weight: 300; letter-spacing: -.01em; }
+.vb-papel--mar { --p: #DCCBA6; --c: #1D4A50; } .vb-papel--mar p { font-family: var(--serifa); font-style: italic; font-weight: 500; }
+.vb-papel--sujo { --p: #F6F1E7; --c: #1B1512; } .vb-papel--sujo p { font-weight: 500; letter-spacing: -.01em; }
+.vb-papel--nosso { --p: #0F2147; --c: #F4E8D2; } .vb-papel--nosso p { font-family: var(--serifa); font-weight: 400; text-transform: uppercase; letter-spacing: .04em; line-height: 1.24; }
+.vb-papel--palavra { --p: #1B100A; --c: #F4DDB8; } .vb-papel--palavra p { font-family: var(--serifa); font-style: italic; font-weight: 500; }
+.vb-papel--palavra::before { content: ''; position: absolute; inset: 5cqmin; border: 1.5px dashed rgba(242, 179, 94, .6); pointer-events: none; }
+.vb-papel--palavra:has(.acesa)::before { display: none; }
+.vb-papel--palavra:has(.acesa) .vb-papel__miolo { padding-inline: 11cqw; }
+.vb-papel--palavra:has(.acesa) small { font-size: max(11px, .2em); margin-top: .1em; }
+.vb-papel--palavra p.acesa { font-family: var(--mao); font-style: normal; font-weight: 400; line-height: 1.15; color: #FFF6E6; text-shadow: 0 0 .04em #FFE3B8, 0 0 .14em #FFB058, 0 0 .36em #FF8534, 0 0 .9em rgba(255, 110, 40, .8); animation: vb-liga 1.3s linear both; }
+
+/* ---------- por cima: título e ingressos ---------- */
+.vb-cima { position: absolute; z-index: 20; transform: translate(-50%, -50%) rotate(var(--gira)); pointer-events: none; }
+.vb-titulo span { position: relative; display: block; padding: .32em .72em .36em; font-family: var(--serifa); font-weight: 500; font-size: calc(var(--w) * .118cqw); line-height: 1; letter-spacing: .02em; white-space: nowrap; color: #1D120B; }
+.vb-titulo svg { position: absolute; z-index: -1; inset: -.08em -.1em; width: calc(100% + .2em); height: calc(100% + .16em); overflow: visible; filter: drop-shadow(0 .05em .16em rgba(0, 0, 0, .7)); }
+.vb-ingresso span { display: flex; align-items: baseline; gap: .3em; padding: .3em .8em .34em; font-weight: 500; font-size: max(12px, calc(var(--w) * .075cqw)); line-height: 1.1; white-space: nowrap; color: #5B1522;
+  background: #F8EEDC; -webkit-mask: radial-gradient(circle at 0 50%, transparent .26em, #000 .3em) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent .26em, #000 .3em) right / 51% 100% no-repeat; mask: radial-gradient(circle at 0 50%, transparent .26em, #000 .3em) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent .26em, #000 .3em) right / 51% 100% no-repeat; }
+.vb-ingresso { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .55)); }
+.vb-ingresso b { font-weight: 600; font-size: 1.25em; }
+
+/* letreiro de néon, no escuro em cima da janela */
+.vb-neon { position: absolute; z-index: 1; top: 3.6%; left: 50%; width: 80%; height: auto; transform: translateX(-50%); overflow: visible; pointer-events: none; }
+.vb-neon path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.vb-neon .vidro path { stroke: #3B2616; stroke-width: 7; }
+.vb-neon .halo path { stroke: #FF7F32; stroke-width: 17; opacity: .8; }
+.vb-neon .brilho path { stroke: #FFAE5C; stroke-width: 9; }
+.vb-neon .fio path { stroke: #FFF4E0; stroke-width: 4.6; }
+.vb-neon .luz { animation: vb-liga 1.5s linear both; }
+.vb-neon .t1 .luz { animation-delay: .6s; } .vb-neon .t2 .luz { animation-delay: .9s; } .vb-neon .t3 .luz { animation-delay: .75s; } .vb-neon .t4 .luz { animation-delay: 1.15s; }
+@keyframes vb-liga { 0%, 7%, 13%, 24%, 31% { opacity: 0; } 4%, 10%, 18%, 27%, 36%, 100% { opacity: 1; } }
+/* até a virada: o 6 pisca, morre, e o 7 acende no lugar */
+.vb-neon--vira .velho .luz { animation: vb-morre 2.9s .6s linear both; }
+.vb-neon--vira .velho .vidro { animation: vb-some .5s 3.3s both; }
+.vb-neon--vira .t4 .vidro { animation: vb-some .5s 3.3s reverse both; }
+.vb-neon--vira .t4 .luz { animation-delay: 3.6s; }
+@keyframes vb-morre { 0%, 3% { opacity: 0; } 5%, 44%, 50%, 60%, 66%, 74%, 80%, 86% { opacity: 1; } 47%, 63%, 77%, 83%, 90%, 100% { opacity: 0; } }
+@keyframes vb-some { to { opacity: 0; } }
+/* quadro remontado (foto nova, tela virada): o letreiro já fica aceso */
+.pronto .vb-neon .luz, .pronto .vb-neon .vidro { animation: none; }
+.pronto .vb-neon .velho { display: none; }
+/* a luz da janela respira */
+.vb-peca--heroi > img { animation: vb-vela 7s ease-in-out infinite; }
+@keyframes vb-vela { 0%, 100% { filter: brightness(1.06); } 38% { filter: brightness(1.2); } 52% { filter: brightness(1.04); } 70% { filter: brightness(1.15); } }
+
+/* ---------- embaixo do quadro ---------- */
+/* o botão de colar acompanha a tela enquanto o quadro passa, no canto, sem tampar o título */
+.vb-colar { position: sticky; z-index: 40; bottom: 24px; display: flex; align-items: flex-end; height: 0; padding-left: 24px; pointer-events: none; animation: vb-sobe .6s 1.9s cubic-bezier(.2, .85, .25, 1) backwards; }
+.vb-colar .btn { flex: none; pointer-events: auto; display: inline-flex; align-items: center; gap: 7px; background: rgba(22, 14, 9, .74); border-color: rgba(251, 235, 208, .34); color: var(--nata); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 30px -8px #000; }
+.vb-colar .btn:hover { background: rgba(48, 31, 19, .9); }
+.vb-colar span { margin-left: -3px; }
+.vb-colar svg { width: 18px; height: 18px; fill: none; stroke: var(--ouro); stroke-width: 2.2; stroke-linecap: round; }
+@keyframes vb-sobe { from { opacity: 0; transform: translateY(16px); } }
+@media (max-width: 760px) { .vb-colar { bottom: calc(98px + env(safe-area-inset-bottom)); padding-left: 10px; } .vb-colar .btn { padding: 11px 15px 11px 12px; } .vb-colar span { display: none; } }
+.vb-pe { display: grid; justify-items: center; gap: 20px; padding: clamp(40px, 6vw, 72px) 20px 0; text-align: center; }
+.vb-pe p { margin: 0; max-width: 34ch; font-size: 17px; line-height: 1.5; color: var(--nata-2); text-wrap: balance; }
+.vb-pe b { font-weight: 500; color: var(--nata); }
+.vb-datas { max-width: 760px; margin: 0 auto; padding: clamp(48px, 7vw, 88px) 20px clamp(56px, 8vw, 104px); }
+.vb-datas h2 { margin: 0 0 20px; font-family: var(--serifa); font-style: italic; font-weight: 500; font-size: clamp(31px, 4.6vw, 49px); line-height: 1; letter-spacing: -.015em; }
+.vb-datas ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(251, 235, 208, .2); }
+.vb-datas button { appearance: none; display: grid; grid-template-columns: 92px 1fr auto; align-items: baseline; gap: 12px; width: 100%; padding: 15px 0 14px; border: 0; border-bottom: 1px solid rgba(251, 235, 208, .14); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.vb-datas time { display: flex; align-items: baseline; gap: 7px; font-size: 13px; color: var(--nata-3); }
+.vb-datas time b { min-width: 1.15em; font-family: var(--serifa); font-style: italic; font-weight: 500; font-size: 39px; line-height: .9; color: var(--ouro); text-align: right; }
+.vb-datas span { font-size: 17px; line-height: 1.25; }
+.vb-datas em { font-style: normal; font-size: 13px; color: var(--nata-3); text-align: right; }
+@media (hover: hover) { .vb-datas button:hover { background: linear-gradient(90deg, transparent, rgba(242, 179, 94, .08), transparent); } }
+
+/* colar uma foto */
+.vb-escolher { display: grid; place-items: center; min-height: 180px; border: 1.5px dashed var(--rosa-forte); border-radius: 12px; cursor: pointer; overflow: hidden; color: var(--tinta-2); }
+.vb-escolher input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.vb-escolher:focus-within { outline: 2px solid var(--rosa-forte); outline-offset: 3px; }
+.vb-escolher img { display: block; max-height: 260px; max-width: 100%; }
+
+/* ---------- o sonho aberto ---------- */
+html.vb-trancada { overflow: hidden; }
+.vb-sonho { position: fixed; inset: 0; z-index: 300; isolation: isolate; overflow: hidden auto; overscroll-behavior: contain; background: var(--noite); color: var(--nata);
+  display: grid; grid-template-rows: auto auto 1fr auto; align-content: start; gap: 18px; padding: calc(10px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom)); }
+.vb-sonho__fundo { position: fixed; z-index: -1; inset: -10%; overflow: hidden; }
+.vb-sonho__fundo img { width: 100%; height: 100%; object-fit: cover; filter: blur(44px) brightness(.36) saturate(1.3); transition: filter 1.2s; }
+.vb-sonho.viva .vb-sonho__fundo img { filter: blur(44px) brightness(.6) saturate(1.5); }
+.vb-sonho__barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--nata-2); }
+.vb-sonho .btn { background: rgba(10, 6, 4, .5); border-color: rgba(251, 235, 208, .3); color: var(--nata); }
+.vb-sonho .btn--cheio { background: #F2B35E; border-color: #F2B35E; color: #1C0F05; }
+.vb-sonho .btn--icone { flex: none; width: 44px; height: 44px; padding: 0; }
+.vb-sonho .btn--icone svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.vb-sonho__foto { display: grid; place-items: center; min-height: 0; }
+.vb-sonho__foto img { display: block; width: auto; height: auto; max-width: 100%; max-height: 54svh; box-shadow: 0 30px 70px -18px #000; transition: box-shadow 1.2s; }
+.vb-sonho.viva .vb-sonho__foto img { box-shadow: 0 0 0 3px var(--ouro), 0 0 60px 8px rgba(242, 179, 94, .5), 0 0 160px 20px rgba(242, 179, 94, .3); }
+.vb-sonho.acendeu .vb-sonho__foto img { animation: vb-explode 1.5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes vb-explode { 0% { filter: brightness(.5); } 14% { filter: brightness(1.9); transform: scale(1.012); } 100% { filter: none; } }
+.vb-sonho__texto { max-width: 46ch; width: 100%; margin: 0 auto; }
+.vb-sonho h2 { margin: 0 0 10px; font-family: var(--serifa); font-style: italic; font-weight: 500; font-size: clamp(31px, 4.4vw, 49px); line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
+.vb-sonho__texto > p { margin: 0 0 14px; font-size: 17px; line-height: 1.5; color: #F0DFC3; text-wrap: pretty; }
+.vb-sonho__marcas { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 18px; font-size: 15px; color: var(--ouro); }
+.vb-sonho__marcas a { color: inherit; text-underline-offset: 4px; text-decoration-color: rgba(242, 179, 94, .5); }
+.vb-sonho__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.vb-sonho__viva { margin: 0; font-size: 17px; color: var(--ouro); }
+.vb-sonho__passos { display: flex; justify-content: space-between; align-self: end; }
+.vb-sonho__passos .volta svg { transform: rotate(180deg); }
+.veio-direita .vb-sonho__foto img, .veio-direita .vb-sonho__texto { animation: vb-direita .5s cubic-bezier(.2, .8, .2, 1); }
+.veio-esquerda .vb-sonho__foto img, .veio-esquerda .vb-sonho__texto { animation: vb-esquerda .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes vb-direita { from { opacity: 0; transform: translateX(34px); } }
+@keyframes vb-esquerda { from { opacity: 0; transform: translateX(-34px); } }
+
+@media (min-width: 900px) {
+  .vb-datas button { grid-template-columns: 128px 1fr auto; padding: 18px 0 16px; }
+  .vb-datas span { font-size: 20px; }
+  .vb-sonho { grid-template-columns: 1.15fr 1fr; grid-template-rows: auto 1fr auto; gap: 24px 64px; padding: 24px max(40px, calc(50vw - 600px)) 32px; }
+  .vb-sonho__barra { grid-column: 1 / -1; }
+  .vb-sonho__foto { grid-row: 2 / 4; align-self: center; justify-items: end; }
+  .vb-sonho__foto img { max-height: calc(100vh - 150px); }
+  .vb-sonho__texto { align-self: center; margin: 0; }
+  .vb-sonho__passos { justify-content: flex-start; gap: 12px; }
+}

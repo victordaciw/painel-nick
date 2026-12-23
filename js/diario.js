@@ -1,5 +1,5 @@
 /*
- * O Diário de Nós com senha (abas Nós e Lista)
+ * O Diário de Nós com senha (abas Nós, Lista e Vision Board)
  *
  * Com a senha ligada, os textos e as fotos de vocês só existem no site cifrados
  * (AES-GCM 256): nos/edicao.json e nos/*.bin. A senha não esconde a página; sem ela
@@ -8,10 +8,10 @@
  * - A senha abre a chave do jornal (PBKDF2 · SHA-256 · 1 milhão de voltas).
  * - "Lembrar neste aparelho" guarda essa chave no navegador, de um jeito que não dá
  *   para copiá-la de lá. "Trancar neste aparelho" e "Sair" apagam.
- * - As fontes (nos.js, lista.js e fotos) ficam em privado/, só no Mac, fora do git.
+ * - As fontes (nos.js, lista.js, vision.js e fotos) ficam em privado/, só no Mac, fora do git.
  *   Para mudar um texto ou uma foto: edite lá e rode  node scripts/diario.mjs
  *
- * Sem a senha ligada (js/nos.js e js/lista.js no site), o jornal abre direto, como sempre.
+ * Sem a senha ligada (js/nos.js, js/lista.js e js/vision.js no site), o jornal abre direto, como sempre.
  */
 window.Diario = (function () {
   'use strict';
@@ -66,7 +66,7 @@ window.Diario = (function () {
         document.head.appendChild(s);
         s.remove();
       });
-      if (!window.Nos || !window.Lista) throw new Error('textos');
+      if (!window.Nos || !window.Lista || !window.Vision) throw new Error('textos');
       chave = k;
     });
   }
@@ -105,7 +105,8 @@ window.Diario = (function () {
     vez++; chave = null; tentativas = 0;
     Object.keys(urls).forEach(function (a) { URL.revokeObjectURL(urls[a]); });
     urls = {}; pedidos = {};
-    window.Nos = window.Lista = undefined;
+    if (window.Vision) window.Vision.sair();
+    window.Nos = window.Lista = window.Vision = undefined;
     return esquecer();
   }
 
@@ -149,7 +150,7 @@ window.Diario = (function () {
     'Esqueceu? Pergunta pro Vi, ele sabe.'
   ];
   function tela(qual) {
-    var lista = qual === 'lista';
+    var nome = { lista: 'Lista', vision: ' 2027' }[qual] || 'Nós';
     var data = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     var miolo = verificando
       ? '<p class="diario-espera" role="status">Buscando o jornal na porta…</p>'
@@ -172,7 +173,7 @@ window.Diario = (function () {
         '</section>';
     return '<article class="nos nos--lacrado">' +
       '<header class="nos-barra"><span>Florianópolis, SC</span><span>O Diário de <i>Nós</i> · edição de assinante</span><span>' + data + '</span></header>' +
-      '<div class="nos-faixa' + (lista ? ' lista-faixa' : '') + '" aria-label="' + (lista ? 'Lista' : 'Nós') + '"><span>' + (lista ? 'Lista' : 'Nós') + '</span></div>' +
+      '<div class="nos-faixa' + (qual === 'nos' ? '' : ' lista-faixa') + '" aria-label="' + nome.trim() + '"><span>' + nome + '</span></div>' +
       '<p class="nos-linha-fina">Jornal de uma leitora só. A redação entrega na mão.</p>' + miolo + '</article>';
   }
   // no fim das páginas abertas, para quando o aparelho não for dela

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * O Diário de Nós com senha · cifra os textos e as fotos das abas Nós e Lista
+ * O Diário de Nós com senha · cifra os textos e as fotos das abas Nós, Lista e Vision Board
  *
  *   node scripts/diario.mjs          primeira vez: você escolhe a senha e o jornal é trancado
  *                                    depois: publica o que mudou em privado/ (não pede senha)
@@ -9,7 +9,7 @@
  *   node scripts/diario.mjs livre    tira a senha: o jornal volta a abrir direto
  *
  * privado/ fica só neste Mac, fora do git:
- *   nos.js, lista.js   os textos (é aqui que se edita)
+ *   nos.js, lista.js, vision.js   os textos (é aqui que se edita)
  *   fotos/             as fotos que vão para o site, com o nome usado nos textos (img/nos-1.webp -> fotos/nos-1.webp)
  *   originais/         as .jpg originais
  *   chave.json         a chave do jornal, para não pedir a senha a cada mudança
@@ -28,8 +28,9 @@ const P = (...partes) => path.join(RAIZ, ...partes);
 const { subtle } = webcrypto;
 const VOLTAS = 1_000_000;
 const TIPOS = { '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png' };
-const TEXTOS = ['nos.js', 'lista.js'];
-const IGNORAR = ['# Diário de Nós com senha: as versões abertas não vão para o site (scripts/diario.mjs)', 'js/nos.js', 'js/lista.js', 'img/nos-*'];
+const TEXTOS = ['nos.js', 'lista.js', 'vision.js'];
+const TAGS = TEXTOS.map((f) => f.replace('.js', '')).join('|');
+const IGNORAR = ['# Diário de Nós com senha: as versões abertas não vão para o site (scripts/diario.mjs)', ...TEXTOS.map((f) => 'js/' + f), 'img/nos-*'];
 
 const diz = (s = '') => console.log(s ? '  ' + s : '');
 const b64 = (b) => Buffer.from(b).toString('base64');
@@ -183,15 +184,15 @@ function trocar(arquivo, fn) { const a = ler(arquivo), d = fn(a); if (a === d) t
 const proximaVersao = (s) => s.replace(/nick-v(\d+)/, (_, n) => 'nick-v' + (+n + 1));
 const versao = (f) => parseInt(sha(readFileSync(P('js', f))).slice(0, 6), 16);
 function tirarDoSite() {
-  trocar('index.html', (s) => s.replace(/^[ \t]*<script src="js\/(?:nos|lista)\.js(?:\?v=\d+)?"><\/script>\r?\n/gm, ''));
-  trocar('sw.js', (s) => proximaVersao(s.replace(/'js\/(?:nos|lista)\.js(?:\?v=\d+)?',\s*/g, '')));
+  trocar('index.html', (s) => s.replace(new RegExp(`^[ \\t]*<script src="js/(?:${TAGS})\\.js(?:\\?v=\\d+)?"></script>\\r?\\n`, 'gm'), ''));
+  trocar('sw.js', (s) => proximaVersao(s.replace(new RegExp(`'js/(?:${TAGS})\\.js(?:\\?v=\\d+)?',\\s*`, 'g'), '')));
   const g = existsSync(P('.gitignore')) ? ler('.gitignore') : '';
   writeFileSync(P('.gitignore'), g.replace(/\n*$/, '\n') + '\n' + IGNORAR.join('\n') + '\n');
 }
 function devolverAoSite() {
-  const [n, l] = TEXTOS.map(versao);
-  trocar('index.html', (s) => s.replace(/^([ \t]*)(<script src="js\/diario\.js)/m, `$1<script src="js/nos.js?v=${n}"></script>\n$1<script src="js/lista.js?v=${l}"></script>\n$1$2`));
-  trocar('sw.js', (s) => proximaVersao(s.replace("'js/diario.js", `'js/nos.js?v=${n}', 'js/lista.js?v=${l}', 'js/diario.js`)));
+  const arqs = TEXTOS.map((f) => 'js/' + f + '?v=' + versao(f));
+  trocar('index.html', (s) => s.replace(/^([ \t]*)(<script src="js\/diario\.js)/m, (_, e, d) => arqs.map((a) => `${e}<script src="${a}"></script>\n`).join('') + e + d));
+  trocar('sw.js', (s) => proximaVersao(s.replace("'js/diario.js", arqs.map((a) => `'${a}', `).join('') + "'js/diario.js")));
   trocar('.gitignore', (s) => s.replace('\n' + IGNORAR.join('\n') + '\n', ''));
 }
 // nenhuma frase dos textos pode sobrar num arquivo que vai para o site
@@ -214,7 +215,7 @@ function exigirLimpo(...arquivos) {
   if (s) throw new Aviso('Há mudanças não publicadas em:\n' + s.replace(/^/gm, '    ') + '\n  Publique ou desfaça antes. Nada mudou.');
 }
 // no primeiro trancamento entram também o index.html e o sw.js; depois, só a pasta nos/ (nada que esteja pela metade em outro arquivo)
-const ABERTOS = ['js/nos.js', 'js/lista.js', 'img/nos-*'];
+const ABERTOS = [...TEXTOS.map((f) => 'js/' + f), 'img/nos-*'];
 const aindaAbertoNoGit = () => git('ls-files', '--', ...ABERTOS) !== '';
 async function publicar(mensagem, arquivos = aindaAbertoNoGit() ? ['nos', 'index.html', 'sw.js', '.gitignore'] : ['nos'], tirar = ABERTOS) {
   if (git('diff', '--cached', '--name-only')) { diz('Há outras mudanças preparadas no git, então deixei a publicação para você (ou peça ao Claude).'); return; }
@@ -239,8 +240,8 @@ function cofreDoMac() {
 async function trancar() {
   const fotos = fotosEm('img', (f) => /^nos-/.test(f)), publicas = fotos.filter((f) => f.endsWith('.webp')), originais = fotos.filter((f) => !f.endsWith('.webp'));
   for (const t of TEXTOS) if (!existsSync(P('js', t))) throw new Aviso('Não achei js/' + t + ' para trancar.');
-  exigirLimpo('index.html', 'sw.js', '.gitignore', 'js/nos.js', 'js/lista.js', 'js/diario.js', 'js/app.js', ...fotos.map((f) => 'img/' + f));
-  diz('A Nós e a Lista vão ficar cifradas no site: sem a senha não dá para ler nada, nem baixando os arquivos.');
+  exigirLimpo('index.html', 'sw.js', '.gitignore', ...TEXTOS.map((f) => 'js/' + f), 'js/diario.js', 'js/app.js', ...fotos.map((f) => 'img/' + f));
+  diz('A Nós, a Lista e o Vision Board vão ficar cifrados no site: sem a senha não dá para ler nada, nem baixando os arquivos.');
   const senha = await escolherSenha();
   mkdirSync(P('privado/fotos'), { recursive: true }); mkdirSync(P('privado/originais'), { recursive: true });
   for (const t of TEXTOS) copyFileSync(P('js', t), P('privado', t));
@@ -258,7 +259,7 @@ async function trancar() {
     procurarSobras();
   } catch (e) {
     // estava tudo limpo no git antes de começar: volta exatamente como era
-    git('checkout', '--', 'index.html', 'sw.js', '.gitignore', 'js/nos.js', 'js/lista.js', ...fotos.map((f) => 'img/' + f));
+    git('checkout', '--', 'index.html', 'sw.js', '.gitignore', ...TEXTOS.map((f) => 'js/' + f), ...fotos.map((f) => 'img/' + f));
     rmSync(P('nos'), { recursive: true, force: true });
     rmSync(P('privado/chave.json'), { force: true });
     diz('Desfiz tudo: o site continua como estava.');
@@ -314,7 +315,7 @@ async function livre() {
   devolverAoSite();
   rmSync(P('nos'), { recursive: true });
   diz('✓ O jornal voltou a abrir sem senha');
-  await publicar('Diário de Nós sem senha', ['js/nos.js', 'js/lista.js', 'index.html', 'sw.js', '.gitignore', ...fotos.map((f) => 'img/' + f)], ['nos']);
+  await publicar('Diário de Nós sem senha', [...TEXTOS.map((f) => 'js/' + f), 'index.html', 'sw.js', '.gitignore', ...fotos.map((f) => 'img/' + f)], ['nos']);
 }
 
 const comando = process.argv[2] || '', trancado = existsSync(P('nos/edicao.json'));

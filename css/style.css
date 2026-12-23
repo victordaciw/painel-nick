@@ -87,7 +87,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- marca ---------- */
 .marca { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; }
 .marca__nome { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-weight: 500; font-size: 30px; letter-spacing: -.01em; } /* logo: tamanho próprio, fora da escala */
-.marca__sub { text-transform: uppercase; letter-spacing: .34em; font-size: 9px; font-weight: 500; color: var(--tinta-2); margin-top: 5px; padding-left: 2px; }
+.marca__sub { white-space: nowrap; text-transform: uppercase; letter-spacing: .34em; font-size: 9px; font-weight: 500; color: var(--tinta-2); margin-top: 5px; padding-left: 2px; }
 .marca--grande { align-items: center; text-align: center; }
 .marca--grande .marca__nome { font-size: 64px; }
 .marca--grande .marca__sub { font-size: 10.5px; margin-top: 10px; }
@@ -160,7 +160,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .painel { max-width: 1200px; margin: 0 auto; padding: 20px 28px 48px; }
 .topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--linha); }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
-.nav a { text-decoration: none; font-size: var(--t-pequeno); color: var(--tinta-2); padding: 7px 12px; border-radius: 999px; transition: background .2s, color .2s; }
+.nav a { text-decoration: none; white-space: nowrap; font-size: var(--t-pequeno); color: var(--tinta-2); padding: 7px clamp(6px, .6vw, 12px); border-radius: 999px; transition: background .2s, color .2s; }
 .nav a:hover { background: var(--rosa-claro); color: var(--tinta); }
 .nav a.ativo { background: var(--tinta); color: var(--fundo); }
 .topo__acoes { display: flex; gap: 8px; align-items: center; }
@@ -385,6 +385,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* =========================================================
    RESPONSIVO
    ========================================================= */
+/* tablet: o menu ganha uma linha só para ele */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .topo { flex-wrap: wrap; row-gap: 10px; }
+  .topo .nav { order: 3; flex: 1 0 100%; gap: 2px; }
+  .nav a { padding: 6px 7px; }
+}
 @media (max-width: 1020px) {
   .w-4, .w-5, .w-7, .w-8 { grid-column: span 6; }
   .semana { grid-template-columns: repeat(4, minmax(0, 1fr)); }
