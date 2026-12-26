@@ -48,7 +48,7 @@ button.vb-peca { cursor: pointer; }
 .vb-dito--serifa { font-family: var(--serifa); font-style: italic; font-weight: 500; }
 .vb-dito--sans { font-weight: 600; letter-spacing: .01em; }
 .vb-dito--mao { font-family: var(--mao); line-height: .92; }
-.vb-dito.t, .vb-dito.te { top: 6cqw; } .vb-dito.b, .vb-dito.be, .vb-dito.bd { bottom: 7cqw; } .vb-dito.e { top: 42%; }
+.vb-dito.t, .vb-dito.te { top: 6cqw; } .vb-dito.b, .vb-dito.be, .vb-dito.bd { bottom: 7cqw; } .vb-dito.e { top: 42%; } .vb-dito.m { top: 24%; } .vb-dito.alto { bottom: 17cqw; } /* acima da marca d'água ou do ingresso de baixo */
 .vb-dito.te, .vb-dito.be, .vb-dito.e { text-align: left; right: 34cqw; } .vb-dito.e { right: 20cqw; } .vb-dito.bd { text-align: right; left: 34cqw; }
 .vb-dito--mao.te, .vb-dito--mao.be { left: 12cqw; right: 26cqw; } /* a volta do j e do a sai para a esquerda da letra */
 
@@ -76,6 +76,7 @@ button.vb-peca { cursor: pointer; }
 .vb-papel--mar { --p: #DCCBA6; --c: #1D4A50; } .vb-papel--mar p { font-family: var(--serifa); font-style: italic; font-weight: 500; }
 .vb-papel--sujo { --p: #F6F1E7; --c: #1B1512; } .vb-papel--sujo p { font-weight: 500; letter-spacing: -.01em; }
 .vb-papel--nosso { --p: #0F2147; --c: #F4E8D2; } .vb-papel--nosso p { font-family: var(--serifa); font-weight: 400; text-transform: uppercase; letter-spacing: .04em; line-height: 1.24; }
+.vb-papel--grandes { --p: #A34A2A; --c: #FCEAD3; } .vb-papel--grandes p { font-family: var(--serifa); font-weight: 500; white-space: nowrap; } .vb-papel--grandes i { display: block; margin-top: .35em; font-family: 'Jost', sans-serif; font-style: normal; font-weight: 500; font-size: max(11px, .4em); line-height: 1.1; }
 .vb-papel--palavra { --p: #1B100A; --c: #F4DDB8; } .vb-papel--palavra p { font-family: var(--serifa); font-style: italic; font-weight: 500; }
 .vb-papel--palavra::before { content: ''; position: absolute; inset: 5cqmin; border: 1.5px dashed rgba(242, 179, 94, .6); pointer-events: none; }
 .vb-papel--palavra:has(.acesa)::before { display: none; }
@@ -156,8 +157,9 @@ html.vb-trancada { overflow: hidden; }
 .vb-sonho .btn--cheio { background: #F2B35E; border-color: #F2B35E; color: #1C0F05; }
 .vb-sonho .btn--icone { flex: none; width: 44px; height: 44px; padding: 0; }
 .vb-sonho .btn--icone svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.vb-sonho__foto { display: grid; place-items: center; min-height: 0; }
-.vb-sonho__foto img { display: block; width: auto; height: auto; max-width: 100%; max-height: 54svh; box-shadow: 0 30px 70px -18px #000; transition: box-shadow 1.2s; }
+/* foto alta com texto comprido: a foto encolhe inteira até o texto caber embaixo; menos de um terço da tela ela não fica, aí a página rola */
+.vb-sonho__foto { display: flex; align-items: center; justify-content: center; min-height: min(34svh, (100vw - 40px) / var(--r, .75)); }
+.vb-sonho__foto img { display: block; flex: none; width: auto; height: auto; max-width: 100%; max-height: min(54svh, 100%); box-shadow: 0 30px 70px -18px #000; transition: box-shadow 1.2s; }
 .vb-sonho.viva .vb-sonho__foto img { box-shadow: 0 0 0 3px var(--ouro), 0 0 60px 8px rgba(242, 179, 94, .5), 0 0 160px 20px rgba(242, 179, 94, .3); }
 .vb-sonho.acendeu .vb-sonho__foto img { animation: vb-explode 1.5s cubic-bezier(.2, .8, .2, 1); }
 @keyframes vb-explode { 0% { filter: brightness(.5); } 14% { filter: brightness(1.9); transform: scale(1.012); } 100% { filter: none; } }
@@ -170,6 +172,8 @@ html.vb-trancada { overflow: hidden; }
 .vb-sonho__viva { margin: 0; font-size: 17px; color: var(--ouro); }
 .vb-sonho__passos { display: flex; justify-content: space-between; align-self: end; }
 .vb-sonho__passos .volta svg { transform: rotate(180deg); }
+/* tela baixa: as setas vão para os lados da foto e sobra altura para ela */
+@media (max-height: 760px) and (max-width: 899px) { .vb-sonho { gap: 14px; } .vb-sonho__foto, .vb-sonho__passos { grid-area: 2 / 1; } .vb-sonho__texto { grid-area: 3 / 1; } .vb-sonho__passos { align-self: center; z-index: 1; margin: 0 -8px; pointer-events: none; } .vb-sonho__passos .btn { pointer-events: auto; } }
 .veio-direita .vb-sonho__foto img, .veio-direita .vb-sonho__texto { animation: vb-direita .5s cubic-bezier(.2, .8, .2, 1); }
 .veio-esquerda .vb-sonho__foto img, .veio-esquerda .vb-sonho__texto { animation: vb-esquerda .5s cubic-bezier(.2, .8, .2, 1); }
 @keyframes vb-direita { from { opacity: 0; transform: translateX(34px); } }
@@ -180,7 +184,7 @@ html.vb-trancada { overflow: hidden; }
   .vb-datas span { font-size: 20px; }
   .vb-sonho { grid-template-columns: 1.15fr 1fr; grid-template-rows: auto 1fr auto; gap: 24px 64px; padding: 24px max(40px, calc(50vw - 600px)) 32px; }
   .vb-sonho__barra { grid-column: 1 / -1; }
-  .vb-sonho__foto { grid-row: 2 / 4; align-self: center; justify-items: end; }
+  .vb-sonho__foto { grid-row: 2 / 4; align-self: center; justify-content: flex-end; min-height: 0; }
   .vb-sonho__foto img { max-height: calc(100vh - 150px); }
   .vb-sonho__texto { align-self: center; margin: 0; }
   .vb-sonho__passos { justify-content: flex-start; gap: 12px; }

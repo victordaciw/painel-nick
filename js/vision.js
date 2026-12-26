@@ -36,6 +36,10 @@ window.Vision = (function () {
       titulo: 'O sol, de dentro do mar', texto: 'Os dois sentados na prancha esperando o sol nascer. Acordar às cinco vai ser culpa de alguém. A gente decide de quem na hora, com sono.' },
     { id: 'prancha', r: ['te ensinar a surfar', 'b', 'mao', 17], w: 736, h: 888, item: 18, alt: 'Casal em pranchas de surfe, com um morro verde ao fundo',
       titulo: 'Te ensinar a surfar', texto: 'Lição um: remar. Lição dois: cair e voltar rindo. Lição três: ficar parada na água do meu lado. Nessa você já nasceu sabendo.' },
+    { id: 'standup', r: ['stand up, só que sentado', 't', 'serifa', 11.5], w: 677, h: 1200, item: 55, alt: 'Homem sem camisa sentado numa prancha de stand up, no mar claro',
+      titulo: 'Stand up, só que sentado', texto: 'Na teoria é em pé. Na prática é sol, água clara e nenhuma pressa de levantar. Sobe na frente que eu remo e te protejo de todas as mordidas de peixe do mundo.' },
+    { id: 'arpao', r: ['buscar o jantar', 't', 'serifa', 11], w: 1080, h: 1080, alt: 'Mergulhador no azul do mar, com o arpão numa mão e um dourado grande na outra',
+      titulo: 'Buscar o jantar no fundo', texto: 'Já te falei que você é a ostra depois de anos caçando com arpão sem pegar nada. A pérola eu achei. Falta o jantar, e o peixe eu limpo bem longe, para você não chorar.' },
     { id: 'passaporte', r: ['o primeiro carimbo', 't', 'serifa', 12], w: 640, h: 853, item: 33, alt: 'Casal se beijando num piquenique na praia ao pôr do sol, com velas',
       titulo: 'O primeiro carimbo', texto: 'Primeiro o seu passaporte. Depois os Açores. Depois uma praia qualquer do outro lado do mundo, com uva, vela e ninguém que conheça a gente.' },
     { id: 'narnia', w: 1080, h: 1334, item: 62, data: '2027-02-11', alt: 'Cartaz de Nárnia: O Sobrinho do Mago',
@@ -52,10 +56,14 @@ window.Vision = (function () {
       titulo: 'O date que eu te devo', texto: 'Item 4 da Lista, agora com juros: mar na frente, chuva no vidro e dois hambúrgueres. Prometo não pegar a sua batata. Promessa sujeita a fome.' },
     { id: 'estrada', r: ['pegar a estrada', 't', 'sans', 10], w: 735, h: 959, item: 42, alt: 'Mãos prendendo a foto de uma mulher no quebra-sol do carro',
       titulo: 'A estrada até a família', texto: 'Sua foto no quebra-sol, sua playlist no som e você no banco do lado. Três de você no mesmo carro, e ainda acho pouco.' },
+    { id: 'oficina', r: ['o bigode fica', 'be alto', 'sans', 10.5], w: 736, h: 1308, alt: 'Homem de boné e bigode limpando as mãos num pano, dentro da oficina',
+      titulo: 'A caminhonete antiga', texto: 'Americana, antiga e parada há anos, até eu aparecer com a caixa de ferramentas. Chego em casa com graxa no bigode, peço um beijo e já sei a resposta: “sai daqui, cara, vai tomar um banho”.' },
     { id: 'treino', r: ['treinar juntos', 'be', 'sans', 9.2], w: 736, h: 1104, alt: 'Casal abraçado no espelho da academia, ele mostrando os braços',
       titulo: 'Treinar juntos', texto: 'Três vezes por semana, nem que uma delas seja só alongar e rir. Você escolhe a playlist e eu conto as repetições. Errado, para demorar mais.' },
     { id: 'ringue', r: ['meu canto do ringue', 'be', 'sans', 8.6], w: 736, h: 726, alt: 'Foto em preto e branco: um boxeador sentado, de luvas, e uma mulher de vestido com os braços nos ombros dele',
       titulo: 'O meu canto do ringue', texto: 'O ano vai ter uns rounds difíceis. Todo lutador tem um canto para voltar entre um e outro. O meu é você.' },
+    { id: 'tatame', r: ['a medalha é sua', 'be alto', 'serifa', 12], w: 1080, h: 1440, alt: 'Duas medalhas de ouro do Brasileiro de Jiu-Jitsu no peito de um atleta de quimono preto, com a faixa marrom no ombro',
+      titulo: 'Ouro no jiu', texto: 'Seu pai me nocauteando no treino, você sentadinha com o Bug e a minha garrafa, a Amorinha correndo pelo tatame. Se vier medalha, ela vai para o seu pescoço.' },
     { id: 'barraca', r: ['acampar', 't', 'serifa', 17], w: 736, h: 981, item: 31, alt: 'Casal comendo de frente para as montanhas, visto de dentro da barraca',
       titulo: 'Camping com vista', texto: 'Barraca, café ruim e a melhor vista do mundo bem na minha frente. As montanhas também vão estar lá.' },
     { id: 'paintball', w: 1080, h: 1440, item: 40, alt: 'Casal de máscara se beijando depois do paintball',
@@ -68,6 +76,12 @@ window.Vision = (function () {
       titulo: 'Um dia sem WhatsApp', texto: 'Em 18 de outubro de 2026 foram 7.268 mensagens. Em 2027, nesse mesmo dia, quero zero. Vou estar com a mão ocupada.' },
     { id: 'cafe', r: ['café até embaçar o vidro', 't', 'serifa', 12], w: 736, h: 1104, alt: 'Casal rindo num café, visto pelo vidro embaçado',
       titulo: 'Café até embaçar o vidro', texto: 'Frio lá fora e a gente rindo de uma coisa que a mesa do lado nunca vai entender. O café esfria. Ninguém liga.' },
+    { id: 'gauss', w: 736, h: 1308, alt: 'Caderno de física à luz do abajur, com a lei de Gauss escrita à mão',
+      titulo: 'Cada um com a sua lei', texto: 'Você já avisou que eu te distraio. Então fica assim: você com o Código, eu com a Lei de Gauss, e quem falar primeiro paga o café. Vou falir.' },
+    { id: 'estoico', w: 735, h: 1209, alt: 'Livro aberto na página “A origem do estoicismo”, com a foto de uma estátua romana de barba',
+      titulo: 'Uma das nossas palavras', texto: '“Estoicismo é uma das nossas palavras como casal”, você escreveu, um minuto depois de eu amaldiçoar quinze gerações por causa do LED branco. Em 2027 eu aprendo com a minha estoica.' },
+    { id: 'grafico', r: ['vai subir', 't', 'serifa', 15], w: 736, h: 981, alt: 'Homem de moletom branco apontando para um gráfico na tela de uma sala de reunião à noite',
+      titulo: 'Eu no gráfico, você no contrato', texto: 'Eu aponto a linha e juro que vai subir. Você lê tudo até o fim e acha a cláusula que eu ia assinar rindo. Foi você que ofereceu: “pode me usar de chatgpt jurídico”.' },
     { id: 'sinuca', r: ['sinuca sem juiz', 'te', 'sans', 9.5], w: 736, h: 869, alt: 'Mesa de sinuca à luz baixa: ela deitada no pano azul, ele com o taco na mão',
       titulo: 'Sinuca sem juiz', texto: 'Quem perde paga a próxima ficha. Se você me distrair conta como tática, e eu vou jurar que foi por isso que perdi.' },
     { id: 'blumenau', r: ['Blumenau, por sua conta', 't', 'mao', 16], w: 736, h: 981, item: 21, alt: 'Rua de Blumenau à noite, com luzinhas e mesas na calçada',
@@ -76,14 +90,24 @@ window.Vision = (function () {
       titulo: 'Feira hippie', texto: 'Domingo de manhã em Belo Horizonte. Você para em todas as barracas, eu carrego as sacolas e finjo surpresa com cada uma.' },
     { id: 'louvor', r: ['louvor na beira do mar', 't', 'serifa', 8.5], w: 731, h: 545, alt: 'Pessoas de mãos levantadas louvando na praia ao pôr do sol',
       titulo: 'Louvor na beira do mar', texto: 'Mão levantada, pé na areia e o sol indo embora devagar. Se eu desafinar, canta mais alto do meu lado.' },
+    { id: 'worship', r: ['sua red flag: worship', 't', 'sans', 9.5], w: 736, h: 1104, alt: 'Grupo louvando numa sala com luzinhas, violões e gente sentada no chão',
+      titulo: 'A sua red flag', texto: 'Segundo você mesma, é gostar de worship. Então vai ser completo: luzinha no varal, gente no chão e dois violões, o meu e o seu, que nunca tocou. Até dezembro ele toca.' },
     { id: 'missa', r: ['de véu', 'bd', 'mao', 19], w: 714, h: 894, item: 61, alt: 'Mulheres de véu com vela na mão diante de um padre, numa igreja dourada',
       titulo: 'Uma missa de véu', texto: 'Você de véu, vela na mão, e eu calado por uma hora inteira. O latim a gente aprende. Ajoelhar, a gente já sabe.' },
     { id: 'oracao', r: ['cinco minutos de silêncio', 'b', 'serifa', 11], w: 736, h: 978, alt: 'Rapaz orando de cabeça baixa num banco de igreja',
       titulo: 'Cinco minutos de silêncio', texto: 'Antes de cada decisão grande do ano, um banco de igreja e cinco minutos quietos. Depois a gente conversa.' },
+    { id: 'ombros', r: ['orar por alguém', 'b', 'serifa', 12], w: 736, h: 1103, alt: 'Casal orando de cabeça baixa, com as mãos nas costas de um homem curvado',
+      titulo: 'Orar por alguém, os dois', texto: 'Seus pedidos de oração em outubro: um lado do fone e o pompom de cetim. Em 2027 a lista cresce. A sua mão, a minha e alguém no meio que precise das duas.' },
     { id: 'morro', r: ['abrir em João', 'be', 'mao', 17], w: 736, h: 1104, item: 22, alt: 'Casal lendo a Bíblia ao ar livre, aberta em João',
       titulo: 'Devocional no morro', texto: 'Subir o Morro do Lampião com a Bíblia na mochila, abrir em João lá em cima, ler um capítulo e ficar quieto com o resto.' },
+    { id: 'cedinho', r: ['bem cedinho', 'm', 'mao', 18], w: 736, h: 981, alt: 'Duas Bíblias abertas numa canga na areia, com o sol baixo no mar',
+      titulo: 'Devocional bem cedinho', texto: 'Essa foi você que pediu: “devocional juntos bem cedinho na praia”. Duas Bíblias, uma canga e a gente chegando antes do sol. Eu levo o café, você leva a cara de sono.' },
+    { id: 'adois', r: ['todo dia, a dois', 't', 'mao', 13], w: 735, h: 490, alt: 'Casal sentado na grama, cada um com a sua Bíblia aberta, de mãos dadas',
+      titulo: 'Todo dia, a dois', texto: 'Eu perguntei: devocional comigo todo dia? Você: “prometo amo”. Está por escrito, com data, e você estuda Direito. Uma mão vira a página, a outra fica na minha.' },
     { id: 'bencao', w: 1080, h: 1453, alt: 'Pastor beijando a cabeça de um bebê no colo',
       titulo: 'Um culto com bênção', texto: 'Um domingo para chegar cedo, sentar perto e sair de mão na cabeça, como quem ganhou bênção de pai.' },
+    { id: 'orfanato', w: 799, h: 1080, alt: 'Menina rindo ao ganhar um urso de pelúcia',
+      titulo: 'O nosso orfanato', texto: 'Você sempre quis ter um. Eu já tinha até o nome: Casa Sadraque, Mesaque e Abednego. Em 2027 a gente começa pequeno, um ursinho de cada vez, e você se apaixona por todo mundo.' },
     { id: 'palavra', w: 500, h: 500, alt: 'Pregador com a Bíblia aberta na mão',
       titulo: 'A Palavra, ao vivo', texto: 'Quem a gente ouve pelo fone, desta vez de frente. Primeira fileira, Bíblia aberta, celular no silencioso.' },
     { id: 'maresia', w: 736, h: 981, alt: 'Culto num salão de madeira com luminárias de palha',
@@ -99,14 +123,15 @@ window.Vision = (function () {
     dormir: '<p>dormir<br>antes das 5h</p>',
     mar: '<p>menos tela,<br>mais mar</p>',
     sujo: '<p>“tá sujo,<br>limpa aqui”</p>',
-    nosso: '<p>Tudo isso<br>já é nosso</p>'
+    nosso: '<p>Tudo isso<br>já é nosso</p>',
+    grandes: '<p>Não nascemos<br>pra sonhos<i>pequenininhos</i></p>'
   };
 
   // o encaixe no celular, no tablet e no computador (a = árvore, p = proporção escolhida para cada papel)
   var QUADRO = {
-    cel: { a: 'v(v(h(barraca,v(palavra_ano,ringue)),h(v(feira,v(mar,hamburguer)),sala)),h(v(v(passaporte,h(v(sujo,v(guerras,v(missa,v(v(pao,reino),oracao)))),v(v(v(v(maos,palavra),djavan),date),blumenau))),v(louvor,v(h(v(fogao,nosso),v(paintball,moldura)),h(v(treino,v(show,dormir)),v(cafe,sol))))),v(v(v(v(v(doutora,v(v(v(cozinho,estrada),alvo),casa)),v(v(v(v(maresia,morro),jesuscopy),cordao),prancha)),bencao),narnia),v(pizza,sinuca))))', p: { casa: 1.2, reino: 1.55, cordao: 1.45, doutora: 1.25, dormir: 1.3, mar: 1.35, sujo: 1.6, nosso: 1.6, palavra_ano: 1.7 } },
-    tab: { a: 'v(h(v(v(h(h(h(v(v(v(sujo,v(alvo,treino)),pizza),reino),v(v(v(paintball,prancha),djavan),fogao)),v(h(v(cozinho,mar),v(moldura,show)),v(sala,h(palavra,cordao)))),v(palavra_ano,v(v(cafe,barraca),passaporte))),h(h(narnia,h(missa,maresia)),h(maos,guerras))),h(h(h(sol,estrada),h(pao,morro)),oracao)),v(v(hamburguer,v(date,nosso)),v(v(sinuca,blumenau),v(dormir,jesuscopy)))),h(h(h(h(ringue,doutora),feira),bencao),h(casa,louvor)))', p: { casa: 1, reino: 1.25, cordao: 1.2, doutora: 1, dormir: 1.3, mar: 1.35, sujo: 1.3, nosso: 1.25, palavra_ano: 1.45 } },
-    pc: { a: 'v(h(v(v(doutora,v(v(guerras,treino),sujo)),alvo),h(h(v(v(v(ringue,fogao),barraca),pao),v(v(cafe,v(palavra_ano,sinuca)),v(prancha,nosso))),h(v(v(h(passaporte,h(v(cordao,palavra),djavan)),h(sala,v(missa,sol))),h(louvor,h(casa,moldura))),h(v(v(date,v(maresia,v(mar,paintball))),show),v(v(reino,v(v(morro,jesuscopy),narnia)),dormir))))),h(h(h(cozinho,feira),maos),h(bencao,h(h(h(oracao,pizza),estrada),h(blumenau,hamburguer)))))', p: { casa: 0.85, reino: 1.55, cordao: 1.45, doutora: 1.5, dormir: 1.6, mar: 1.35, sujo: 1.6, nosso: 1.6, palavra_ano: 1.45 } }
+    cel: { a: 'v(v(h(passaporte,v(ringue,palavra_ano)),h(v(v(date,v(v(hamburguer,v(sujo,v(pizza,v(grafico,morro)))),v(oficina,guerras))),grandes),v(v(sala,v(v(h(prancha,sinuca),h(v(alvo,v(bencao,reino)),v(v(nosso,tatame),missa))),louvor)),adois))),h(v(h(arpao,gauss),h(v(v(v(v(worship,v(estrada,doutora)),v(v(v(treino,paintball),mar),v(show,standup))),v(moldura,estoico)),cordao),v(oracao,v(v(v(pao,sol),cafe),v(barraca,v(v(orfanato,fogao),cedinho)))))),v(v(jesuscopy,v(v(v(v(v(casa,feira),palavra),v(narnia,v(v(djavan,cozinho),maos))),blumenau),dormir)),v(ombros,maresia))))', p: { casa: 1, reino: 1.55, cordao: 1.2, doutora: 1, dormir: 1.3, mar: 1.35, sujo: 1.3, nosso: 1.6, grandes: 1.35, palavra_ano: 1.7 } },
+    tab: { a: 'h(v(v(v(reino,v(v(v(date,v(morro,v(v(casa,ombros),v(cedinho,cordao)))),worship),palavra)),sol),mar),v(h(louvor,h(h(adois,doutora),ringue)),v(v(h(h(missa,h(h(prancha,alvo),pao)),paintball),v(h(h(jesuscopy,barraca),h(orfanato,h(gauss,hamburguer))),h(v(h(v(maresia,cafe),sala),h(h(arpao,bencao),estoico)),h(v(sujo,v(v(guerras,maos),nosso)),v(tatame,v(cozinho,passaporte)))))),h(v(oficina,v(djavan,pizza)),h(h(h(v(oracao,v(v(grandes,blumenau),sinuca)),v(v(v(feira,fogao),narnia),dormir)),v(v(moldura,v(show,estrada)),grafico)),v(treino,v(palavra_ano,standup)))))))', p: { casa: 1.2, reino: 1.25, cordao: 1.2, doutora: 1, dormir: 1.3, mar: 1.35, sujo: 1.3, nosso: 1.25, grandes: 1.35, palavra_ano: 1.2 } },
+    pc: { a: 'v(h(h(v(v(v(sujo,v(hamburguer,gauss)),v(v(mar,standup),estoico)),doutora),v(h(passaporte,h(h(h(paintball,treino),cafe),sol)),h(h(v(v(h(v(v(estrada,alvo),maos),v(palavra_ano,v(ringue,barraca))),h(fogao,orfanato)),h(moldura,louvor)),v(sala,h(v(date,v(jesuscopy,casa)),v(v(nosso,morro),oracao)))),v(v(grandes,v(blumenau,missa)),v(worship,djavan))))),h(v(v(ombros,guerras),v(v(oficina,bencao),v(narnia,pao))),v(v(reino,v(v(v(palavra,maresia),v(prancha,cordao)),cedinho)),v(tatame,dormir)))),h(sinuca,h(pizza,h(h(arpao,adois),h(h(grafico,h(feira,show)),cozinho)))))', p: { casa: 1.2, reino: 1.55, cordao: 1.45, doutora: 1, dormir: 1.6, mar: 1.35, sujo: 1.3, nosso: 1.6, grandes: 1.35, palavra_ano: 1.7 } }
   };
 
   var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -336,7 +361,7 @@ window.Vision = (function () {
     if (s.item) marcas.push('<a href="#/lista">nº ' + s.item + ' da Lista</a>');
     return '<div class="vb-sonho__fundo" aria-hidden="true">' + imagem(s) + '</div>' +
       '<div class="vb-sonho__barra"><span>' + (i + 1) + ' de ' + t.length + '</span><button type="button" class="btn btn--icone btn--sem-beam" data-q="fechar" aria-label="Fechar">' + FECHAR + '</button></div>' +
-      '<div class="vb-sonho__foto">' + imagem(s, true) + '</div>' +
+      '<div class="vb-sonho__foto" style="--r:' + (s.w / s.h).toFixed(3) + '">' + imagem(s, true) + '</div>' +
       '<div class="vb-sonho__texto"><h2 id="vb-sonho-titulo">' + esc(s.titulo || 'Colado por você') + '</h2>' + (s.texto ? '<p>' + esc(s.texto) + '</p>' : '') +
         (marcas.length ? '<div class="vb-sonho__marcas">' + marcas.join('') + '</div>' : '') +
         '<div class="vb-sonho__acoes">' +
@@ -475,5 +500,5 @@ window.Vision = (function () {
     });
   }
 
-  return { render: render, iniciar: iniciar, sair: sair, sonhos: SONHOS };
+  return { render: render, iniciar: iniciar, sair: sair, sonhos: SONHOS, quadro: QUADRO };
 })();
