@@ -34,6 +34,8 @@ Conferido em 29/11/2026, função por função, no celular e no computador.
 | 46 | Bonito no celular e no computador | ✅ testado em 375, 390, 820, 1024, 1280 e 1440 px |
 | 47 | Publicar para ela acessar de primeira | ✅ |
 | 48 | Imagem em pé com layout próprio | ✅ |
+| 49 | Área nova para menstruação e TPM, completa como o Flo, com avisos baseados em ciência e o layout da página Nós | ✅ aba Ciclo. As datas ficam só no aparelho dela, nunca no site. ⚠️ Lembrete vai pelo Calendário, porque site não manda notificação sozinho |
+| 50 | Página para o Vi ler: como ela precisa se sentir em cada fase | ✅ Ciclo, "Para o Vi" |
 
 ## Onde cada imagem está
 
@@ -64,6 +66,7 @@ Conferido em 29/11/2026, função por função, no celular e no computador.
 | peônias | selo de Listas no início |
 | lírios na luz | caderno do Devocional |
 | lanternas | Mais |
-| tulipas | Ajustes |
+| tulipas | Ajustes, Biblioteca do Ciclo e selo do Ciclo no início |
+| cervo dormindo, lírios na luz, lírio, moça lendo, pétalas, vitral | capa do Ciclo, uma por fase |
 | tecido floral | aba Logins e senhas |
 | "N" dourado | ícone do app |

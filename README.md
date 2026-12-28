@@ -1,6 +1,6 @@
 # Planner da Nick
 
-Painel pessoal da Nicolly: faculdade, semana, tarefas, livros, devocional, listas, Gênio da Lâmpada, Nós e o Vision Board 2027.
+Painel pessoal da Nicolly: faculdade, semana, tarefas, livros, devocional, listas, Gênio da Lâmpada, Nós, Ciclo e o Vision Board 2027.
 Site estático (HTML + CSS + JS, sem build), instalável no iPhone como app (PWA).
 
 ## Endereço
@@ -64,6 +64,25 @@ node scripts/vision.mjs
 ```
 
 São três encaixes: celular, tablet e computador. Os papéis com frase ficam em `PAPEIS` (o texto em `js/vision.js`, o tamanho em `scripts/vision.mjs`), e o que deve ficar longe do quê está em `GRUPOS`.
+
+## Ciclo
+
+O caderno de menstruação e TPM, no papel do Diário de Nós: capa com a roda do dia, calendário, gráficos, consultório, biblioteca, a página do Vi e ajustes.
+
+**Nada dela mora neste repositório.** Ele é público. Datas, sintomas e notas ficam só no aparelho (`nick-dados-v1`, chave `ciclo`). Não ponha dado de ninguém em código, teste, commit ou neste arquivo. Para testar, use datas inventadas.
+
+| Arquivo | O que tem |
+|---|---|
+| `js/ciclo-textos.js` | textos, listas de sintomas e `FONTES`. Toda afirmação de saúde aponta para uma fonte |
+| `js/ciclo-motor.js` | as contas (médias, previsão, TPM, lembretes) e os códigos. Não mexe na tela |
+| `js/ciclo.js` | as telas |
+| `css/ciclo.css` | o estilo, em cima do que já existe em `.nos` |
+
+- **Previsão:** média dos últimos seis ciclos, com mais peso para os recentes, e margem pela variação. Ovulação estimada 14 dias antes da próxima. TPM pelo que foi anotado em dois ciclos, pelo número em Ajustes ou, na falta dos dois, cinco dias. Não serve como contraceptivo nem como diagnóstico.
+- **De um aparelho para outro:** Ajustes, "Gerar o código completo". No outro, Ciclo, "Tenho um código". No iPhone o app da Tela de Início e o Safari guardam dados separados, então cole dentro do app.
+- **O que o Vi vê:** ela escolhe. "Só as fases" leva datas e previsão. "Fases e como eu tenho estado" leva também os sintomas. Nota, peso e temperatura não saem.
+- **Lembretes:** saem como arquivo para o Calendário, com título discreto. Site estático não manda notificação sozinho.
+- **Senha:** a aba fica fora da senha do Diário. Sem os dados do aparelho, só existe texto geral ali.
 
 ## O Diário de Nós com senha
 

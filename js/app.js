@@ -15,6 +15,7 @@
   var PADRAO = {
     prazos: [], aulas: [], trabalhos: [], documentos: [], disciplinas: [],
     eventos: [], tarefas: [], livros: [], devocionais: [], listas: [], desejos: [], biblioteca: [], lidos: [], listaNos: {}, vision: { vividos: {}, palavra: '', meus: [] },
+    ciclo: null, // só neste aparelho (js/ciclo.js)
     cofre: null,
     config: { whatsapp: '', whatsappVi: '', emailVi: ['victordaciw', 'gmail.com'].join('@'), googleClientId: '', mediaMinima: 7, freqMinima: 75, linksIcs: [] }
   };
@@ -424,7 +425,7 @@
       '<div class="resumo"><div><b>' + pend.length + '</b><span>tarefas hoje</span></div><div><b>' + (prazos7.length + atrasados.length) + '</b><span>prazos na semana</span></div>' +
       '<div><b>' + (pl ? Math.round(pl.pct * 100) + '%' : '—') + '</b><span>do livro</span></div></div></section>' +
       '<nav class="selos" aria-label="Atalhos">' +
-      selo('vision', '2027', 8, 'coracao') + selo('genio', 'Gênio', 1, 'lampada') + selo('nos', 'Nós', 2, 'coracao') + selo('devocional', 'Devocional', 3, 'coracao') +
+      selo('vision', '2027', 8, 'coracao') + selo('genio', 'Gênio', 1, 'lampada') + selo('nos', 'Nós', 2, 'coracao') + selo('ciclo', 'Ciclo', 9, 'coracao') + selo('devocional', 'Devocional', 3, 'coracao') +
       selo('faculdade', 'Facul', 4, 'pata') + selo('diva', 'Dra. Nick', 7, 'coracao') + selo('livros', 'Livros', 5, 'pata') + selo('listas', 'Listas', 6, 'prato') +
       '</nav>' +
       '<section class="grade">' +
@@ -944,7 +945,8 @@
     5: ['img/leitura.webp', '50% 52%'],               // Livros: a moça lendo na janela
     6: ['img/peonias.webp', '50% 40%'],               // Listas: peônias
     7: ['img/facul/elle-tribunal.webp', '45% 26%'],   // Dra. Nick: rosa no tribunal
-    8: ['img/nos-vision-selo.webp', '50% 50%', 'img/lanternas.webp', '50% 60%'] // Vision Board: a janela acesa
+    8: ['img/nos-vision-selo.webp', '50% 50%', 'img/lanternas.webp', '50% 60%'], // Vision Board: a janela acesa
+    9: ['img/tulipas.webp', '50% 50%']                // Ciclo: tulipas
   };
   function carimbo() {
     var d = new Date(), txt = 'FLORIANÓPOLIS · ' + d.getDate() + ' ' + meses[d.getMonth()].slice(0, 3).toUpperCase() + ' ' + d.getFullYear();
@@ -979,6 +981,11 @@
     };
   }
   function telaVision() { return window.Vision ? Vision.render(mundoVision()) + Diario.rodape() : Diario.tela('vision'); }
+  // Ciclo: o caderno dela (js/ciclo.js). O que ela anota fica só no aparelho
+  function mundoCiclo(semEntrada) {
+    return { dados: Dados.estado, semEntrada: semEntrada, toast: toast, modal: modal, fecharModal: fecharModal,
+      salvar: function () { try { Dados.salvar(); return true; } catch (e) { return false; } } };
+  }
   function telaLista() { return window.Lista ? Lista.render(Dados.estado.listaNos) + Diario.rodape() : Diario.tela('lista'); }
 
   /* ---------- GÊNIO DA LÂMPADA ---------- */
@@ -1041,7 +1048,7 @@
   function telaMais() {
     function l(r, ic, t, s) { return '<a class="item" href="#/' + r + '" style="text-decoration:none">' + ic + '<div class="item__info"><div class="item__titulo">' + t + '</div><div class="item__meta">' + s + '</div></div></a>'; }
     return '<section class="pag">' + heroi(['img/lanternas.webp'], 'Tudo o que é seu, num lugar só.') + cabecalho('Mais', '') + '<div class="lista">' +
-      l('vision', I_VISION, 'Vision Board 2027', 'O ano que vem de vocês' + (window.Vision ? ', em ' + Vision.sonhos.length + ' fotos' : '')) + l('semana', I.cal, 'Agenda semanal', 'Aulas, prazos e compromissos') + l('lista', I.coracao, 'Lista', (window.Lista ? Lista.total + ' coisas' : 'Coisas') + ' para fazer juntos') + l('genio', I.coracao, 'Gênio da Lâmpada', 'Seus pedidos pro Vi') + l('livros', I.livro, 'Livros', 'O que você está lendo') + l('listas', I.lista, 'Listas', 'Mercado, desejos, filmes…') +
+      l('vision', I_VISION, 'Vision Board 2027', 'O ano que vem de vocês' + (window.Vision ? ', em ' + Vision.sonhos.length + ' fotos' : '')) + l('ciclo', I_CICLO, 'Ciclo', 'O seu caderno, só seu') + l('semana', I.cal, 'Agenda semanal', 'Aulas, prazos e compromissos') + l('lista', I.coracao, 'Lista', (window.Lista ? Lista.total + ' coisas' : 'Coisas') + ' para fazer juntos') + l('genio', I.coracao, 'Gênio da Lâmpada', 'Seus pedidos pro Vi') + l('livros', I.livro, 'Livros', 'O que você está lendo') + l('listas', I.lista, 'Listas', 'Mercado, desejos, filmes…') +
       l('ajustes', I.zap, 'WhatsApp e ajustes', 'Lembretes, notas mínimas, backup') + '</div></section>';
   }
 
@@ -1071,7 +1078,8 @@
   var I_NOS = ico('<path d="M4 5h13v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M17 9h3v10a2 2 0 0 1-2 2M7.5 9h6M7.5 13h6M7.5 17h3"/>');
   var I_LAMP = ico('<path d="M3 15c3 0 5-2 8-2h6c2 0 3-2 5-4M11 13c0-2 1-3.5 2.5-3.5S16 11 16 13"/><path d="M8 19h10"/>');
   var I_VISION = ico('<path d="M3.5 3.5h9v11h-9ZM12.5 3.5h8v6h-8ZM12.5 9.5h8v11h-8ZM3.5 14.5h9v6h-9Z"/>');
-  var NAV = [['', 'Início', I.casa], ['faculdade', 'Faculdade', I.cap], ['semana', 'Semana', I.cal], ['tarefas', 'Tarefas', I.check], ['livros', 'Livros', I.livro], ['devocional', 'Devocional', I.coracao], ['listas', 'Listas', I.lista], ['genio', 'Gênio', I_LAMP], ['nos', 'Nós', I_NOS], ['lista', 'Lista', I.lista], ['vision', 'Vision Board', I_VISION]];
+  var I_CICLO = ico('<path d="M12 3.2a8.8 8.8 0 1 0 8.8 8.8"/><path d="M16.4 4.4a8.8 8.8 0 0 1 3.2 3.2"/><path d="M12 8.2c1.7 2.1 2.6 3.5 2.6 4.8a2.6 2.6 0 0 1-5.2 0c0-1.3.9-2.7 2.6-4.8Z"/>');
+  var NAV = [['', 'Início', I.casa], ['faculdade', 'Faculdade', I.cap], ['semana', 'Semana', I.cal], ['tarefas', 'Tarefas', I.check], ['livros', 'Livros', I.livro], ['devocional', 'Devocional', I.coracao], ['listas', 'Listas', I.lista], ['genio', 'Gênio', I_LAMP], ['nos', 'Nós', I_NOS], ['ciclo', 'Ciclo', I_CICLO], ['lista', 'Lista', I.lista], ['vision', 'Vision Board', I_VISION]];
   var ABAS_CEL = [['', 'Início', I.casa], ['faculdade', 'Facul', I.cap], ['tarefas', 'Tarefas', I.check], ['devocional', 'Devoção', I.coracao], ['nos', 'Nós', I_NOS], ['mais', 'Mais', I.pontos]];
 
   function rota(semRolar) {
@@ -1080,10 +1088,11 @@
     login.hidden = true; painel.hidden = false; $('#abas').hidden = false;
     if (window.DivaMovimento) DivaMovimento.desligar();
     if (window.Vision) Vision.sair();
+    if (window.Ciclo) Ciclo.sair();
     var partes = location.hash.replace(/^#\/?/, '').split('/'), r = partes[0] || '';
     if (r.indexOf('faculdade') !== 0 && r !== 'faculdade') fecharCofre();
     if (partes[1] !== 'senhas') fecharCofre();
-    var telas = { '': telaInicio, faculdade: function () { return telaFaculdade(partes[1]); }, semana: telaSemana, tarefas: telaTarefas, livros: telaLivros, devocional: function () { return telaDevocional(partes[1], partes[2]); }, listas: telaListas, genio: telaGenio, nos: telaNos, lista: telaLista, vision: telaVision, diva: function () { return window.Diva ? Diva.render() : ''; }, mais: telaMais, ajustes: telaAjustes };
+    var telas = { '': telaInicio, faculdade: function () { return telaFaculdade(partes[1]); }, semana: telaSemana, tarefas: telaTarefas, livros: telaLivros, devocional: function () { return telaDevocional(partes[1], partes[2]); }, listas: telaListas, genio: telaGenio, nos: telaNos, lista: telaLista, vision: telaVision, ciclo: function () { return Ciclo.render(mundoCiclo(semRolar === true), partes[1]); }, diva: function () { return window.Diva ? Diva.render() : ''; }, mais: telaMais, ajustes: telaAjustes };
     var c = $('#conteudo');
     c.classList.toggle('sem-entrada', semRolar === true || emTransicao);
     if (semRolar !== true) fecharModal();
@@ -1091,13 +1100,14 @@
     Diario.preencher(c);
     $('#nav').innerHTML = NAV.map(function (n) { return '<a href="#/' + n[0] + '" class="' + (n[0] === r ? 'ativo' : '') + '">' + n[1] + '</a>'; }).join('');
     $('#abas').innerHTML = ABAS_CEL.map(function (n) {
-      var ativo = n[0] === r || (n[0] === 'faculdade' && r === 'diva') || (n[0] === 'mais' && ['semana', 'livros', 'listas', 'genio', 'ajustes', 'mais', 'lista', 'vision'].indexOf(r) >= 0);
+      var ativo = n[0] === r || (n[0] === 'faculdade' && r === 'diva') || (n[0] === 'mais' && ['semana', 'livros', 'listas', 'genio', 'ajustes', 'mais', 'lista', 'vision', 'ciclo'].indexOf(r) >= 0);
       return '<a href="#/' + n[0] + '" class="' + (ativo ? 'ativo' : '') + '">' + n[2] + '<span>' + n[1] + '</span></a>';
     }).join('');
     document.title = 'Nick · ' + ((NAV.filter(function (n) { return n[0] === r; })[0] || [0, 'Início'])[1]);
     document.body.dataset.pagina = r === 'vision' && !window.Vision ? 'porta' : r || 'inicio'; // o quadro escurece a página; a porta com senha, não
     if (r === 'diva') document.title = 'Nick · A Era da Dra. Nicolly';
     if (r === 'diva' && window.Diva) Diva.iniciar($('#conteudo .diva'));
+    if (r === 'ciclo') Ciclo.iniciar($('#conteudo .cc'), mundoCiclo(semRolar === true));
     if (r === 'vision' && window.Vision) Vision.iniciar($('#conteudo .vb'), mundoVision(semRolar === true));
     if (r === 'diva' && window.DivaMovimento) DivaMovimento.ligar($('#conteudo .diva'), semRolar === true);
     if (semRolar !== true) window.scrollTo(0, 0);
